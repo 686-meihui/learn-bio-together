@@ -74,6 +74,23 @@ body.kidonly .guide{display:none}
 .tag{display:inline-block;font:600 13px "Noto Sans TC",sans-serif;padding:2px 10px;border-radius:999px;background:var(--leafbg);color:var(--leaf);margin-bottom:8px}
 .guide .tag{background:var(--card);color:var(--skyink)}
 .p{margin:0 0 12px}
+.sn{cursor:pointer;border-radius:6px;padding:1px 0;transition:background .2s,box-shadow .2s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sn:hover{background:color-mix(in srgb,#ffe94d 30%,transparent)}
+.sn.sel{box-shadow:inset 0 -3px 0 var(--leaf)}
+.sn.now{background:#fff176;color:#1b1b1b;box-shadow:0 0 0 3px #fff176}
+.sn.now .k{background:transparent}
+.sn.mine::after{content:"🎤";font-size:.6em;vertical-align:super;margin-left:2px}
+.rbar{position:sticky;bottom:0;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:18px 18px 0 0;padding:10px 14px 6px;margin-top:16px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.rbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rbar .hint{margin:6px 0 0}
+.rbar .btn:disabled{opacity:.4;cursor:default}
+.rbar .sep{width:1px;align-self:stretch;background:var(--line);margin:0 4px}
+.seg{display:inline-flex;border:2px solid var(--leaf);border-radius:12px;overflow:hidden}
+.seg button{font:600 15px "Noto Sans TC",sans-serif;border:0;background:var(--card);color:var(--ink);padding:9px 12px;min-height:44px;cursor:pointer}
+.seg button.on{background:var(--leaf);color:#fff}
+.btn.rec{border-color:var(--bad);color:var(--bad)}
+.btn.rec.going{background:var(--bad);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.6}}
 .en{display:flex;gap:8px;align-items:flex-start}
 .en>span{flex:1}
 .zh{color:var(--soft);font-size:.94em;margin:4px 0 0 44px;font-family:"Noto Sans TC",sans-serif}
@@ -146,7 +163,20 @@ details.ans>summary{cursor:pointer;font-weight:700;color:var(--skyink);min-heigh
 .flash{background:var(--card);border:2px solid var(--leaf);border-radius:20px;padding:18px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:6px;cursor:pointer}
 .flash .pic{font-size:72px;line-height:1}
 .flash b{font:600 30px Fredoka,"Noto Sans TC",sans-serif}
-.vq{font:600 24px "Noto Sans TC",sans-serif;margin:8px 0 12px}
+.vq{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:8px 0 14px;padding:14px;border:2px dashed var(--leaf);border-radius:18px;background:var(--leafbg)}
+.vq .pic{font-size:54px;line-height:1}
+.zyq{font:600 40px "Noto Sans TC",sans-serif;line-height:2.1;color:var(--ink)}
+ruby{ruby-position:over}
+rt{font-size:.42em;font-weight:500;color:var(--leaf);letter-spacing:0;line-height:1}
+.vwrong rt{font-size:.5em}
+.vopts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vopts .opt{font-size:20px;min-height:56px;margin:0}
+.btn.big{font-size:20px;padding:14px 22px;width:100%}
+.vdone{text-align:center}.vdone .pic{font-size:64px}.vdone b{font:600 26px Fredoka,"Noto Sans TC",sans-serif}
+.vwrong{text-align:left;font-size:20px;line-height:2.2}
+.vcover{display:none;text-align:center;padding:60px 16px;border:2px dashed var(--line);border-radius:20px;background:var(--card)}
+.vcover .pic{font-size:80px}.vcover b{font:600 26px "Noto Sans TC",sans-serif;display:block;margin:8px 0}
+.quizon .vlist{display:none}.quizon .vcover{display:block}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:10px 0 18px}
 .stat{background:var(--leafbg);border-radius:14px;padding:12px 14px}
 .stat b{display:block;font:600 26px Fredoka,"Noto Sans TC",sans-serif;color:var(--leaf)}
@@ -167,6 +197,18 @@ details.ans>summary{cursor:pointer;font-weight:700;color:var(--skyink);min-heigh
 .pad{display:flex;flex-wrap:wrap;gap:8px}
 .pad button{width:54px;height:54px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 24px Fredoka,sans-serif;cursor:pointer}
 .yay{font:600 22px Fredoka,"Noto Sans TC",sans-serif;color:var(--or);min-height:32px}
+#kb{position:fixed;left:0;right:0;bottom:0;z-index:20;background:light-dark(#dfe6e1,#1c2620);border-top:1px solid var(--line);padding:8px max(6px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;align-items:center;box-shadow:0 -4px 16px rgba(0,0,0,.12)}
+#kb[hidden]{display:none}
+.kbr{display:flex;gap:5px;width:min(100%,900px);justify-content:center}
+.kk{display:grid;place-items:center;flex:1 1 0;min-width:0;height:52px;border:0;border-radius:10px;background:var(--card);color:var(--ink);font:600 22px Nunito,"Noto Sans TC",sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.18);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.kk:active{background:var(--leafbg)}
+.kk.wide{flex:1.6 1 0;font-size:16px}
+.kk.space{flex:4 1 0;font-size:16px}
+.kk.on{background:var(--orbg);color:var(--or)}
+.kk.go{background:var(--leaf);color:var(--bg)}
+body.kbopen{padding-bottom:260px}
+@media(max-width:600px){.kk{height:46px;font-size:19px}.kbr{gap:3px}}
+.kbsw{margin-top:6px;font-weight:400;font-size:13px}
 .route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:var(--leafbg);border-radius:16px;padding:10px 12px;margin:8px 0}
 .route b{font:600 16px Fredoka,"Noto Sans TC",sans-serif;width:100%;color:var(--leaf)}
 .grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;width:100%}
@@ -188,6 +230,7 @@ footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--soft);fo
  <button class="tb" id="b-shelf">書櫃</button>
  <button class="tb" id="b-toc">目錄</button>
  <button class="tb" id="b-slow" aria-pressed="false">慢速</button>
+ <button class="tb" id="b-kb">填空用螢幕鍵盤：開</button>
  <label class="tb">聲音 <select id="voice"><option value="">預設</option></select></label>
  <button class="tb" id="b-sm" aria-label="字變小">A−</button>
  <button class="tb" id="b-lg" aria-label="字變大">A+</button>
@@ -673,6 +716,7 @@ MORE.ch8={apages:'p.50–51',
  check:['能說出哺乳類的特徵（fur or hair、milk）','能說出 placenta、gestation、marsupials、habitats','記得 shrew 2 週、kangaroo 5 公分','能說出食蟻獸、大象怎麼照顧寶寶']};
 
 for(const k in MORE)Object.assign(BOOK5.find(x=>x.id===k),MORE[k],{ready:true});
+const ZY={"導論、介紹":[["導","ㄉㄠˇ"],["論","ㄌㄨㄣˋ"],["、",""],["介","ㄐㄧㄝˋ"],["紹","ㄕㄠˋ"]],"發現、探索":[["發","ㄈㄚ"],["現","ㄒㄧㄢˋ"],["、",""],["探","ㄊㄢˋ"],["索","ㄙㄨㄛˇ"]],"動物":[["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"成長、長大":[["成","ㄔㄥˊ"],["長","ㄓㄤˇ"],["、",""],["長","ㄓㄤˇ"],["大","ㄉㄚˋ"]],"改變":[["改","ㄍㄞˇ"],["變","ㄅㄧㄢˋ"]],"繁殖後代":[["繁","ㄈㄢˊ"],["殖","ㄓˊ"],["後","ㄏㄡˋ"],["代","ㄉㄞˋ"]],"寶寶":[["寶","ㄅㄠˇ"],["寶","ㄅㄠˇ"]],"產卵、下蛋":[["產","ㄔㄢˇ"],["卵","ㄌㄨㄢˇ"],["、",""],["下","ㄒㄧㄚˋ"],["蛋","ㄉㄢˋ"]],"旅程":[["旅","ㄌㄩˇ"],["程","ㄔㄥˊ"]],"出生":[["出","ㄔㄨ"],["生","ㄕㄥ"]],"生命週期":[["生","ㄕㄥ"],["命","ㄇㄧㄥˋ"],["週","ㄓㄡ"],["期","ㄑㄧˊ"]],"令人驚奇的":[["令","ㄌㄧㄥˋ"],["人","ㄖㄣˊ"],["驚","ㄐㄧㄥ"],["奇","ㄑㄧˊ"],["的","˙ㄉㄜ"]],"雄性的；公的":[["雄","ㄒㄩㄥˊ"],["性","ㄒㄧㄥˋ"],["的","˙ㄉㄜ"],["；",""],["公","ㄍㄨㄥ"],["的","˙ㄉㄜ"]],"配偶":[["配","ㄆㄟˋ"],["偶","ㄡˇ"]],"袋鼠":[["袋","ㄉㄞˋ"],["鼠","ㄕㄨˇ"]],"鱷魚":[["鱷","ㄜˋ"],["魚","ㄩˊ"]],"攜帶、搬運":[["攜","ㄒㄧㄝˊ"],["帶","ㄉㄞˋ"],["、",""],["搬","ㄅㄢ"],["運","ㄩㄣˋ"]],"蝌蚪":[["蝌","ㄎㄜ"],["蚪","ㄉㄡˇ"]],"長成":[["長","ㄓㄤˇ"],["成","ㄔㄥˊ"]],"動物的分類":[["動","ㄉㄨㄥˋ"],["物","ㄨˋ"],["的","˙ㄉㄜ"],["分","ㄈㄣ"],["類","ㄌㄟˋ"]],"活下去":[["活","ㄏㄨㄛˊ"],["下","ㄒㄧㄚˋ"],["去","ㄑㄩˋ"]],"繁殖":[["繁","ㄈㄢˊ"],["殖","ㄓˊ"]],"物種":[["物","ㄨˋ"],["種","ㄓㄨㄥˇ"]],"藍鯨":[["藍","ㄌㄢˊ"],["鯨","ㄐㄧㄥ"]],"脊椎、背骨":[["脊","ㄐㄧˇ"],["椎","ㄓㄨㄟ"],["、",""],["背","ㄅㄟˋ"],["骨","ㄍㄨˇ"]],"無脊椎動物":[["無","ㄨˊ"],["脊","ㄐㄧˇ"],["椎","ㄓㄨㄟ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"脊椎動物":[["脊","ㄐㄧˇ"],["椎","ㄓㄨㄟ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"節肢動物":[["節","ㄐㄧㄝˊ"],["肢","ㄓ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"軟體動物":[["軟","ㄖㄨㄢˇ"],["體","ㄊㄧˇ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"海綿動物":[["海","ㄏㄞˇ"],["綿","ㄇㄧㄢˊ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"刺胞動物":[["刺","ㄘˋ"],["胞","ㄅㄠ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"棘皮動物":[["棘","ㄐㄧˊ"],["皮","ㄆㄧˊ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"扁形動物":[["扁","ㄅㄧㄢˇ"],["形","ㄒㄧㄥˊ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"線形動物":[["線","ㄒㄧㄢˋ"],["形","ㄒㄧㄥˊ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"環節動物":[["環","ㄏㄨㄢˊ"],["節","ㄐㄧㄝˊ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"魚類":[["魚","ㄩˊ"],["類","ㄌㄟˋ"]],"兩棲類":[["兩","ㄌㄧㄤˇ"],["棲","ㄑㄧ"],["類","ㄌㄟˋ"]],"爬蟲類":[["爬","ㄆㄚˊ"],["蟲","ㄔㄨㄥˊ"],["類","ㄌㄟˋ"]],"鳥類":[["鳥","ㄋㄧㄠˇ"],["類","ㄌㄟˋ"]],"哺乳類":[["哺","ㄅㄨˇ"],["乳","ㄖㄨˇ"],["類","ㄌㄟˋ"]],"肉食性動物":[["肉","ㄖㄡˋ"],["食","ㄕˊ"],["性","ㄒㄧㄥˋ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"草食性動物":[["草","ㄘㄠˇ"],["食","ㄕˊ"],["性","ㄒㄧㄥˋ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"雜食性動物":[["雜","ㄗㄚˊ"],["食","ㄕˊ"],["性","ㄒㄧㄥˋ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"掠食者":[["掠","ㄌㄩㄝˋ"],["食","ㄕˊ"],["者","ㄓㄜˇ"]],"打獵、獵捕":[["打","ㄉㄚˇ"],["獵","ㄌㄧㄝˋ"],["、",""],["獵","ㄌㄧㄝˋ"],["捕","ㄅㄨˇ"]],"污染":[["污","ㄨ"],["染","ㄖㄢˇ"]],"加拉巴哥象龜":[["加","ㄐㄧㄚ"],["拉","ㄌㄚ"],["巴","ㄅㄚ"],["哥","ㄍㄜ"],["象","ㄒㄧㄤˋ"],["龜","ㄍㄨㄟ"]],"蜉蝣":[["蜉","ㄈㄨˊ"],["蝣","ㄧㄡˊ"]],"雄性／雌性":[["雄","ㄒㄩㄥˊ"],["性","ㄒㄧㄥˋ"],["／",""],["雌","ㄘ"],["性","ㄒㄧㄥˋ"]],"受精":[["受","ㄕㄡˋ"],["精","ㄐㄧㄥ"]],"生產、生下":[["生","ㄕㄥ"],["產","ㄔㄢˇ"],["、",""],["生","ㄕㄥ"],["下","ㄒㄧㄚˋ"]],"孵化":[["孵","ㄈㄨ"],["化","ㄏㄨㄚˋ"]],"昆蟲":[["昆","ㄎㄨㄣ"],["蟲","ㄔㄨㄥˊ"]],"幼蟲與若蟲":[["幼","ㄧㄡˋ"],["蟲","ㄔㄨㄥˊ"],["與","ㄩˇ"],["若","ㄖㄨㄛˋ"],["蟲","ㄔㄨㄥˊ"]],"長大":[["長","ㄓㄤˇ"],["大","ㄉㄚˋ"]],"尋找配偶":[["尋","ㄒㄩㄣˊ"],["找","ㄓㄠˇ"],["配","ㄆㄟˋ"],["偶","ㄡˇ"]],"產卵":[["產","ㄔㄢˇ"],["卵","ㄌㄨㄢˇ"]],"蝴蝶":[["蝴","ㄏㄨˊ"],["蝶","ㄉㄧㄝˊ"]],"甲蟲":[["甲","ㄐㄧㄚˇ"],["蟲","ㄔㄨㄥˊ"]],"蜜蜂":[["蜜","ㄇㄧˋ"],["蜂","ㄈㄥ"]],"螞蟻":[["螞","ㄇㄚˇ"],["蟻","ㄧˇ"]],"卵、蛋":[["卵","ㄌㄨㄢˇ"],["、",""],["蛋","ㄉㄢˋ"]],"幼蟲（長得不像爸媽）":[["幼","ㄧㄡˋ"],["蟲","ㄔㄨㄥˊ"],["（",""],["長","ㄓㄤˇ"],["得","ㄉㄜˊ"],["不","ㄅㄨˋ"],["像","ㄒㄧㄤˋ"],["爸","ㄅㄚˋ"],["媽","ㄇㄚ"],["）",""]],"若蟲（長得像爸媽）":[["若","ㄖㄨㄛˋ"],["蟲","ㄔㄨㄥˊ"],["（",""],["長","ㄓㄤˇ"],["得","ㄉㄜˊ"],["像","ㄒㄧㄤˋ"],["爸","ㄅㄚˋ"],["媽","ㄇㄚ"],["）",""]],"蝗蟲":[["蝗","ㄏㄨㄤˊ"],["蟲","ㄔㄨㄥˊ"]],"外骨骼":[["外","ㄨㄞˋ"],["骨","ㄍㄨˇ"],["骼","ㄍㄜˊ"]],"蛻皮、換殼":[["蛻","ㄊㄨㄟˋ"],["皮","ㄆㄧˊ"],["、",""],["換","ㄏㄨㄢˋ"],["殼","ㄎㄜˊ"]],"翅膀":[["翅","ㄔˋ"],["膀","ㄅㄤˇ"]],"不完全變態（沒有蛹）":[["不","ㄅㄨˋ"],["完","ㄨㄢˊ"],["全","ㄑㄩㄢˊ"],["變","ㄅㄧㄢˋ"],["態","ㄊㄞˋ"],["（",""],["沒","ㄇㄟˊ"],["有","ㄧㄡˇ"],["蛹","ㄩㄥˇ"],["）",""]],"完全變態（有蛹）":[["完","ㄨㄢˊ"],["全","ㄑㄩㄢˊ"],["變","ㄅㄧㄢˋ"],["態","ㄊㄞˋ"],["（",""],["有","ㄧㄡˇ"],["蛹","ㄩㄥˇ"],["）",""]],"蛹":[["蛹","ㄩㄥˇ"]],"毛毛蟲":[["毛","ㄇㄠˊ"],["毛","ㄇㄠˊ"],["蟲","ㄔㄨㄥˊ"]],"配偶；交配":[["配","ㄆㄟˋ"],["偶","ㄡˇ"],["；",""],["交","ㄐㄧㄠ"],["配","ㄆㄟˋ"]],"蟋蟀／蟬":[["蟋","ㄒㄧ"],["蟀","ㄕㄨㄞˋ"],["／",""],["蟬","ㄔㄢˊ"]],"蚱蜢":[["蚱","ㄓㄚˋ"],["蜢","ㄇㄥˇ"]],"蛾":[["蛾","ㄜˊ"]],"費洛蒙":[["費","ㄈㄟˋ"],["洛","ㄌㄨㄛˋ"],["蒙","ㄇㄥˊ"]],"螢火蟲":[["螢","ㄧㄥˊ"],["火","ㄏㄨㄛˇ"],["蟲","ㄔㄨㄥˊ"]],"蟑螂":[["蟑","ㄓㄤ"],["螂","ㄌㄤˊ"]],"枯木":[["枯","ㄎㄨ"],["木","ㄇㄨˋ"]],"偽裝的、有保護色的":[["偽","ㄨㄟˋ"],["裝","ㄓㄨㄤ"],["的","˙ㄉㄜ"],["、",""],["有","ㄧㄡˇ"],["保","ㄅㄠˇ"],["護","ㄏㄨˋ"],["色","ㄙㄜˋ"],["的","˙ㄉㄜ"]],"白蟻":[["白","ㄅㄞˊ"],["蟻","ㄧˇ"]],"其他無脊椎動物":[["其","ㄑㄧˊ"],["他","ㄊㄚ"],["無","ㄨˊ"],["脊","ㄐㄧˇ"],["椎","ㄓㄨㄟ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"蚯蚓":[["蚯","ㄑㄧㄡ"],["蚓","ㄧㄣˇ"]],"章魚":[["章","ㄓㄤ"],["魚","ㄩˊ"]],"蜘蛛":[["蜘","ㄓ"],["蛛","ㄓㄨ"]],"龍蝦":[["龍","ㄌㄨㄥˊ"],["蝦","ㄒㄧㄚ"]],"絲（蜘蛛絲）":[["絲","ㄙ"],["（",""],["蜘","ㄓ"],["蛛","ㄓㄨ"],["絲","ㄙ"],["）",""]],"蜘蛛網":[["蜘","ㄓ"],["蛛","ㄓㄨ"],["網","ㄨㄤˇ"]],"抓、捕捉":[["抓","ㄓㄨㄚ"],["、",""],["捕","ㄅㄨˇ"],["捉","ㄓㄨㄛ"]],"卵囊、繭":[["卵","ㄌㄨㄢˇ"],["囊","ㄋㄤˊ"],["、",""],["繭","ㄐㄧㄢˇ"]],"小蜘蛛、幼蛛":[["小","ㄒㄧㄠˇ"],["蜘","ㄓ"],["蛛","ㄓㄨ"],["、",""],["幼","ㄧㄡˋ"],["蛛","ㄓㄨ"]],"雌性":[["雌","ㄘ"],["性","ㄒㄧㄥˋ"]],"尾巴":[["尾","ㄨㄟˇ"],["巴","˙ㄅㄚ"]],"漂浮":[["漂","ㄆㄧㄠ"],["浮","ㄈㄨˊ"]],"海洋":[["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"]],"洋流、水流":[["洋","ㄧㄤˊ"],["流","ㄌㄧㄡˊ"],["、",""],["水","ㄕㄨㄟˇ"],["流","ㄌㄧㄡˊ"]],"底部":[["底","ㄉㄧˇ"],["部","ㄅㄨˋ"]],"殼、甲殼":[["殼","ㄎㄜˊ"],["、",""],["甲","ㄐㄧㄚˇ"],["殼","ㄎㄜˊ"]],"雌雄同體的動物":[["雌","ㄘ"],["雄","ㄒㄩㄥˊ"],["同","ㄊㄨㄥˊ"],["體","ㄊㄧˇ"],["的","˙ㄉㄜ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"精子／卵":[["精","ㄐㄧㄥ"],["子","˙ㄗ"],["／",""],["卵","ㄌㄨㄢˇ"]],"使受精":[["使","ㄕˇ"],["受","ㄕㄡˋ"],["精","ㄐㄧㄥ"]],"環":[["環","ㄏㄨㄢˊ"]],"一串":[["一","ㄧ"],["串","ㄔㄨㄢˋ"]],"氧氣":[["氧","ㄧㄤˇ"],["氣","ㄑㄧˋ"]],"洞穴、窩":[["洞","ㄉㄨㄥˋ"],["穴","ㄒㄩㄝˊ"],["、",""],["窩","ㄨㄛ"]],"卵":[["卵","ㄌㄨㄢˇ"]],"小魚":[["小","ㄒㄧㄠˇ"],["魚","ㄩˊ"]],"冷血的（變溫的）":[["冷","ㄌㄥˇ"],["血","ㄒㄩㄝˋ"],["的","˙ㄉㄜ"],["（",""],["變","ㄅㄧㄢˋ"],["溫","ㄨㄣ"],["的","˙ㄉㄜ"],["）",""]],"呼吸":[["呼","ㄏㄨ"],["吸","ㄒㄧ"]],"卵黃":[["卵","ㄌㄨㄢˇ"],["黃","ㄏㄨㄤˊ"]],"還沒出生的":[["還","ㄏㄞˊ"],["沒","ㄇㄟˊ"],["出","ㄔㄨ"],["生","ㄕㄥ"],["的","˙ㄉㄜ"]],"藏":[["藏","ㄘㄤˊ"]],"海馬":[["海","ㄏㄞˇ"],["馬","ㄇㄚˇ"]],"育兒袋":[["育","ㄩˋ"],["兒","ㄦˊ"],["袋","ㄉㄞˋ"]],"鯊魚":[["鯊","ㄕㄚ"],["魚","ㄩˊ"]],"卵鞘":[["卵","ㄌㄨㄢˇ"],["鞘","ㄑㄧㄠˋ"]],"魚鰭":[["魚","ㄩˊ"],["鰭","ㄑㄧˊ"]],"海豹":[["海","ㄏㄞˇ"],["豹","ㄅㄠˋ"]],"鮪魚":[["鮪","ㄨㄟˇ"],["魚","ㄩˊ"]],"鯨鯊":[["鯨","ㄐㄧㄥ"],["鯊","ㄕㄚ"]],"公尺／公噸":[["公","ㄍㄨㄥ"],["尺","ㄔˇ"],["／",""],["公","ㄍㄨㄥ"],["噸","ㄉㄨㄣ"]],"三刺魚":[["三","ㄙㄢ"],["刺","ㄘˋ"],["魚","ㄩˊ"]],"巢":[["巢","ㄔㄠˊ"]],"鮭魚":[["鮭","ㄍㄨㄟ"],["魚","ㄩˊ"]],"河流":[["河","ㄏㄜˊ"],["流","ㄌㄧㄡˊ"]],"瀑布":[["瀑","ㄆㄨˋ"],["布","ㄅㄨˋ"]],"銀色／紅色":[["銀","ㄧㄣˊ"],["色","ㄙㄜˋ"],["／",""],["紅","ㄏㄨㄥˊ"],["色","ㄙㄜˋ"]],"變態":[["變","ㄅㄧㄢˋ"],["態","ㄊㄞˋ"]],"卵和幼體":[["卵","ㄌㄨㄢˇ"],["和","ㄏㄜˊ"],["幼","ㄧㄡˋ"],["體","ㄊㄧˇ"]],"變成成體":[["變","ㄅㄧㄢˋ"],["成","ㄔㄥˊ"],["成","ㄔㄥˊ"],["體","ㄊㄧˇ"]],"蠑螈":[["蠑","ㄖㄨㄥˊ"],["螈","ㄩㄢˊ"]],"蟾蜍":[["蟾","ㄔㄢˊ"],["蜍","ㄔㄨˊ"]],"青蛙":[["青","ㄑㄧㄥ"],["蛙","ㄨㄚ"]],"在陸地上／在水裡":[["在","ㄗㄞˋ"],["陸","ㄌㄨˋ"],["地","ㄉㄧˋ"],["上","ㄕㄤˋ"],["／",""],["在","ㄗㄞˋ"],["水","ㄕㄨㄟˇ"],["裡","ㄌㄧˇ"]],"鰓":[["鰓","ㄙㄞ"]],"肺":[["肺","ㄈㄟˋ"]],"黏黏的":[["黏","ㄋㄧㄢˊ"],["黏","ㄋㄧㄢˊ"],["的","˙ㄉㄜ"]],"產婆蟾":[["產","ㄔㄢˇ"],["婆","ㄆㄛˊ"],["蟾","ㄔㄢˊ"]],"達爾文蛙":[["達","ㄉㄚˊ"],["爾","ㄦˇ"],["文","ㄨㄣˊ"],["蛙","ㄨㄚ"]],"喉嚨":[["喉","ㄏㄡˊ"],["嚨","ㄌㄨㄥˊ"]],"皮膚":[["皮","ㄆㄧˊ"],["膚","ㄈㄨ"]],"濕的":[["濕","ㄕ"],["的","˙ㄉㄜ"]],"冬眠":[["冬","ㄉㄨㄥ"],["眠","ㄇㄧㄢˊ"]],"草食／肉食動物":[["草","ㄘㄠˇ"],["食","ㄕˊ"],["／",""],["肉","ㄖㄡˋ"],["食","ㄕˊ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"池塘／湖／小溪":[["池","ㄔˊ"],["塘","ㄊㄤˊ"],["／",""],["湖","ㄏㄨˊ"],["／",""],["小","ㄒㄧㄠˇ"],["溪","ㄒㄧ"]],"（蛙）呱呱叫":[["（",""],["蛙","ㄨㄚ"],["）",""],["呱","ㄍㄨㄚ"],["呱","ㄍㄨㄚ"],["叫","ㄐㄧㄠˋ"]],"保護自己":[["保","ㄅㄠˇ"],["護","ㄏㄨˋ"],["自","ㄗˋ"],["己","ㄐㄧˇ"]],"冷血的":[["冷","ㄌㄥˇ"],["血","ㄒㄩㄝˋ"],["的","˙ㄉㄜ"]],"乾的":[["乾","ㄍㄢ"],["的","˙ㄉㄜ"]],"鱗片":[["鱗","ㄌㄧㄣˊ"],["片","ㄆㄧㄢˋ"]],"蜥蜴":[["蜥","ㄒㄧ"],["蜴","ㄧˋ"]],"蛇":[["蛇","ㄕㄜˊ"]],"短吻鱷":[["短","ㄉㄨㄢˇ"],["吻","ㄨㄣˇ"],["鱷","ㄜˋ"]],"烏龜":[["烏","ㄨ"],["龜","ㄍㄨㄟ"]],"蟒蛇":[["蟒","ㄇㄤˇ"],["蛇","ㄕㄜˊ"]],"泥巴／葉子":[["泥","ㄋㄧˊ"],["巴","ㄅㄚ"],["／",""],["葉","ㄧㄝˋ"],["子","˙ㄗ"]],"尼羅鱷":[["尼","ㄋㄧˊ"],["羅","ㄌㄨㄛˊ"],["鱷","ㄜˋ"]],"嘴巴":[["嘴","ㄗㄨㄟˇ"],["巴","ㄅㄚ"]],"（蛇）蛻皮":[["（",""],["蛇","ㄕㄜˊ"],["）",""],["蛻","ㄊㄨㄟˋ"],["皮","ㄆㄧˊ"]],"泡泡":[["泡","ㄆㄠˋ"],["泡","ㄆㄠˋ"]],"氣味":[["氣","ㄑㄧˋ"],["味","ㄨㄟˋ"]],"巨蜥":[["巨","ㄐㄩˋ"],["蜥","ㄒㄧ"]],"打架":[["打","ㄉㄚˇ"],["架","ㄐㄧㄚˋ"]],"鞭尾蜥":[["鞭","ㄅㄧㄢ"],["尾","ㄨㄟˇ"],["蜥","ㄒㄧ"]],"逃走":[["逃","ㄊㄠˊ"],["走","ㄗㄡˇ"]],"麝香龜":[["麝","ㄕㄜˋ"],["香","ㄒㄧㄤ"],["龜","ㄍㄨㄟ"]],"偽裝":[["偽","ㄨㄟˋ"],["裝","ㄓㄨㄤ"]],"變色龍":[["變","ㄅㄧㄢˋ"],["色","ㄙㄜˋ"],["龍","ㄌㄨㄥˊ"]],"葉尾守宮":[["葉","ㄧㄝˋ"],["尾","ㄨㄟˇ"],["守","ㄕㄡˇ"],["宮","ㄍㄨㄥ"]],"求偶":[["求","ㄑㄧㄡˊ"],["偶","ㄡˇ"]],"雛鳥":[["雛","ㄔㄨˊ"],["鳥","ㄋㄧㄠˇ"]],"羽毛":[["羽","ㄩˇ"],["毛","ㄇㄠˊ"]],"軍艦鳥":[["軍","ㄐㄩㄣ"],["艦","ㄐㄧㄢˋ"],["鳥","ㄋㄧㄠˇ"]],"氣球":[["氣","ㄑㄧˋ"],["球","ㄑㄧㄡˊ"]],"藍腳鰹鳥":[["藍","ㄌㄢˊ"],["腳","ㄐㄧㄠˇ"],["鰹","ㄐㄧㄢ"],["鳥","ㄋㄧㄠˇ"]],"鳴禽":[["鳴","ㄇㄧㄥˊ"],["禽","ㄑㄧㄣˊ"]],"園丁鳥":[["園","ㄩㄢˊ"],["丁","ㄉㄧㄥ"],["鳥","ㄋㄧㄠˇ"]],"細樹枝":[["細","ㄒㄧˋ"],["樹","ㄕㄨˋ"],["枝","ㄓ"]],"草／泥巴":[["草","ㄘㄠˇ"],["／",""],["泥","ㄋㄧˊ"],["巴","ㄅㄚ"]],"懸崖":[["懸","ㄒㄩㄢˊ"],["崖","ㄧㄚˊ"]],"地面":[["地","ㄉㄧˋ"],["面","ㄇㄧㄢˋ"]],"有斑點的":[["有","ㄧㄡˇ"],["斑","ㄅㄢ"],["點","ㄉㄧㄢˇ"],["的","˙ㄉㄜ"]],"蛋殼":[["蛋","ㄉㄢˋ"],["殼","ㄎㄜˊ"]],"鳥喙":[["鳥","ㄋㄧㄠˇ"],["喙","ㄏㄨㄟˋ"]],"杜鵑鳥":[["杜","ㄉㄨˋ"],["鵑","ㄐㄩㄢ"],["鳥","ㄋㄧㄠˇ"]],"鴕鳥":[["鴕","ㄊㄨㄛˊ"],["鳥","ㄋㄧㄠˇ"]],"公斤":[["公","ㄍㄨㄥ"],["斤","ㄐㄧㄣ"]],"遷徙":[["遷","ㄑㄧㄢ"],["徙","ㄒㄧˇ"]],"生寶寶":[["生","ㄕㄥ"],["寶","ㄅㄠˇ"],["寶","ㄅㄠˇ"]],"哺乳類寶寶":[["哺","ㄅㄨˇ"],["乳","ㄖㄨˇ"],["類","ㄌㄟˋ"],["寶","ㄅㄠˇ"],["寶","ㄅㄠˇ"]],"有袋類":[["有","ㄧㄡˇ"],["袋","ㄉㄞˋ"],["類","ㄌㄟˋ"]],"毛皮／毛髮":[["毛","ㄇㄠˊ"],["皮","ㄆㄧˊ"],["／",""],["毛","ㄇㄠˊ"],["髮","ㄈㄚˋ"]],"奶":[["奶","ㄋㄞˇ"]],"長頸鹿":[["長","ㄔㄤˊ"],["頸","ㄐㄧㄥˇ"],["鹿","ㄌㄨˋ"]],"熊":[["熊","ㄒㄩㄥˊ"]],"大象":[["大","ㄉㄚˋ"],["象","ㄒㄧㄤˋ"]],"花豹":[["花","ㄏㄨㄚ"],["豹","ㄅㄠˋ"]],"爪子":[["爪","ㄓㄨㄚˇ"],["子","˙ㄗ"]],"胎盤":[["胎","ㄊㄞ"],["盤","ㄆㄢˊ"]],"妊娠期、懷孕期":[["妊","ㄖㄣˋ"],["娠","ㄕㄣ"],["期","ㄑㄧˊ"],["、",""],["懷","ㄏㄨㄞˊ"],["孕","ㄩㄣˋ"],["期","ㄑㄧˊ"]],"鼩鼱":[["鼩","ㄑㄩˊ"],["鼱","ㄐㄧㄥ"]],"北極熊":[["北","ㄅㄟˇ"],["極","ㄐㄧˊ"],["熊","ㄒㄩㄥˊ"]],"窩、洞穴":[["窩","ㄨㄛ"],["、",""],["洞","ㄉㄨㄥˋ"],["穴","ㄒㄩㄝˊ"]],"大猩猩":[["大","ㄉㄚˋ"],["猩","ㄒㄧㄥ"],["猩","ㄒㄧㄥ"]],"袋鼠／無尾熊":[["袋","ㄉㄞˋ"],["鼠","ㄕㄨˇ"],["／",""],["無","ㄨˊ"],["尾","ㄨㄟˇ"],["熊","ㄒㄩㄥˊ"]],"公分":[["公","ㄍㄨㄥ"],["分","ㄈㄣ"]],"食蟻獸":[["食","ㄕˊ"],["蟻","ㄧˇ"],["獸","ㄕㄡˋ"]],"棲息地":[["棲","ㄑㄧ"],["息","ㄒㄧ"],["地","ㄉㄧˋ"]]};
 
 {
 
@@ -690,7 +734,7 @@ const today=()=>dkey(now());
 let voices=[],slow=store.get('slow',false);
 function loadVoices(){try{voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const s=$('voice');const cur=store.get('voice','');s.innerHTML='<option value="">預設</option>'+voices.map(v=>`<option value="${esc(v.name)}"${v.name===cur?' selected':''}>${esc(v.name.replace(/Microsoft |Google /,'').slice(0,22))}</option>`).join('')}catch(e){}}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.62:.88;const n=store.get('voice','');const v=voices.find(x=>x.name===n)||voices.find(x=>/en-US/i.test(x.lang)&&/Samantha|Google|Natural|Aria|Jenny/i.test(x.name))||voices.find(x=>/en-US/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){if(typeof stopRead==='function'&&rdRun)stopRead();try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=slow?.62:.88;const n=store.get('voice','');const v=voices.find(x=>x.name===n)||voices.find(x=>/en-US/i.test(x.lang)&&/Samantha|Google|Natural|Aria|Jenny/i.test(x.name))||voices.find(x=>/en-US/i.test(x.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 const say=t=>`<button class="say" data-t="${esc(t)}" aria-label="播放英文">${ICON}</button>`;
 
 /* ---------- stars ---------- */
@@ -723,6 +767,7 @@ const PARTS=[['cover','目錄'],['vocab','（一）重要單字'],['read','（�
 let L=null,part='cover',ans={};
 function go(h){if(location.hash!=='#'+h)location.hash=h;else route()}
 function route(){
+ if(rdRun)stopRead();
  const h=location.hash.slice(1)||'shelf';
  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
  if(h==='shelf'){L=null;$('v-shelf').classList.add('on');drawShelf();setTitle('生物英語書櫃','書櫃');scrollTo(0,0);return}
@@ -753,6 +798,8 @@ function drawBook(){
 /* ---------- lesson ---------- */
 const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 const hi=t=>{let s=esc(t);Object.keys(L.voc||{}).sort((a,b)=>b.length-a.length).forEach(w=>{s=s.replace(new RegExp('\\b('+w+')\\b(?![^<]*>)','i'),'<span class="k" data-w="$1" title="'+L.voc[w]+'">$1</span>')});return s};
+function splitS(t){const out=[];let cur='';const parts=t.split(/(\s+)/);for(let i=0;i<parts.length;i++){cur+=parts[i];const w=parts[i];const nx=parts[i+2]||'';if(/[.!?]["'”’)]*$/.test(w)&&!/^(e\.g\.|i\.e\.|Mr\.|Mrs\.|Dr\.|St\.|etc\.)$/i.test(w)&&(nx===''||/^["“'(]?[A-Z0-9]/.test(nx))){out.push(cur.trim());cur=''}}if(cur.trim())out.push(cur.trim());return out}
+const PR=(en,zh,k)=>`<div class="p"><div class="en"><button class="say rdp" data-p="${k}" aria-label="朗讀這段">${ICON}</button><span>${splitS(en).map((x,n)=>`<span class="sn" data-s="${k}|${n}">${hi(x)}</span>`).join(' ')}</span></div><div class="zh">${esc(zh)}</div></div>`;
 const P=(en,zh)=>`<div class="p"><div class="en">${say(en)}<span>${hi(en)}</span></div><div class="zh">${esc(zh)}</div></div>`;
 const spk=w=>w.replace(/\(.*?\)/g,'').replace(' / ',', ');
 function showPart(){
@@ -781,18 +828,24 @@ function drawLesson(){
  drawVocab();drawRead();drawPrac()}
 
 /* (一) vocab */
-let fc=0,vq={right:0,total:0};
+let fc=0,vq=null;
+function zy(t){const a=(typeof ZY!=='undefined')&&ZY[t];if(!a)return esc(t);return a.map(([c,z])=>z?`<ruby>${esc(c)}<rt>${z}</rt></ruby>`:esc(c)).join('')}
 function drawVocab(){
- const V=L.vocab;fc=0;vq={right:0,total:0};
- $('p-vocab').innerHTML=`<div class="sec"><div class="kid"><span class="tag">重要單字 ${V.length} 個</span><h2>Key Words</h2><p class="hint">點圖片或喇叭聽發音。<span class="vtag t" style="position:static">標題</span> 是課文大小標題，<span class="vtag" style="position:static">考</span> 是練習題會考的字。</p>
+ const V=L.vocab;fc=0;vq=null;
+ $('p-vocab').innerHTML=`<div class="sec"><div class="kid"><div class="vlist"><span class="tag">重要單字 ${V.length} 個</span><h2>Key Words</h2><p class="hint">點圖片或喇叭聽發音。<span class="vtag t" style="position:static">標題</span> 是課文大小標題，<span class="vtag" style="position:static">考</span> 是練習題會考的字。</p>
   <div class="vgrid">${V.map((v,i)=>`<div class="vc">${v[6]?`<span class="vtag ${v[6]==='T'?'t':''}">${v[6]==='T'?'標題':'考'}</span>`:''}<div class="pic" data-t="${esc(spk(v[0]))}">${v[3]}</div><div class="en">${say(spk(v[0]))}<span><b>${esc(v[0])}</b> <span class="pos">${v[1]}</span></span></div><div class="vzh zhw">${esc(v[2])}</div><div class="vex">${esc(v[4])}<span class="zhw"><br>${esc(v[5])}</span></div></div>`).join('')}</div></div>
- <div class="guide"><span class="tag">家長手冊</span><h3>翻卡片</h3><p class="hint">先看圖和英文，請孩子說中文，再點卡片翻面。</p><div class="flash" id="flash"></div><div class="row"><button class="btn alt" id="fc-prev">上一張</button><button class="btn" id="fc-next">下一張</button><button class="btn alt" id="fc-say">念一次</button></div>
-  <h3 style="margin-top:20px">生字小考：看中文選英文</h3><p class="hint">每個字每天第一次答對得一顆星。</p><div id="vquiz"></div>
-  <h3 style="margin-top:20px">背誦建議</h3><ul><li>每天 10 分鐘：先聽，再跟讀三次。</li><li>單複數變化常考，要特別練。</li><li>考前關掉「顯示中文翻譯」，請孩子看英文說中文。</li></ul></div></div>`;
- drawFlash(false);vround()}
+  <div class="vcover"><div class="pic">🙈</div><b>單字小考進行中</b><p>單字表先收起來囉！<br>考完再打開來看。</p></div></div>
+ <div class="guide"><span class="tag">家長手冊</span><div class="vlist"><h3>翻卡片</h3><p class="hint">先看圖和英文，請孩子說中文，再點卡片翻面。</p><div class="flash" id="flash"></div><div class="row"><button class="btn alt" id="fc-prev">上一張</button><button class="btn" id="fc-next">下一張</button><button class="btn alt" id="fc-say">念一次</button></div></div>
+  <h3 style="margin-top:20px">生字小考：看中文選英文</h3><p class="hint">按下開始後，左邊單字表和翻卡片會先藏起來，孩子不能偷看。中文有注音，孩子可以自己讀題。每個字每天第一次答對得一顆星。</p><div id="vquiz"></div>
+  <div class="vlist"><h3 style="margin-top:20px">背誦建議</h3><ul><li>每天 10 分鐘：先聽，再跟讀三次。</li><li>單複數變化常考，要特別練。</li><li>考前關掉「顯示中文翻譯」，請孩子看英文說中文。</li></ul></div></div></div>`;
+ drawFlash(false);vstartBox()}
+function vstartBox(){$('p-vocab').classList.remove('quizon');const n=Math.min(10,L.vocab.length);$('vquiz').innerHTML=`<button class="btn big" id="vq-start">▶ 開始單字小考（${n} 題）</button>`}
+function vbegin(){const V=L.vocab;const order=V.map((_,i)=>i).sort(()=>Math.random()-.5).slice(0,Math.min(10,V.length));vq={list:order,i:0,right:0,wrong:[]};$('p-vocab').classList.add('quizon');$('p-vocab').scrollIntoView({block:'start'});vround()}
+function vround(){const box=$('vquiz');const V=L.vocab;
+ if(vq.i>=vq.list.length){const n=vq.list.length,r=vq.right;box.innerHTML=`<div class="vdone"><div class="pic">${r===n?'🏆':r>=n*.8?'🌟':'💪'}</div><b>答對 ${r} / ${n}</b>${vq.wrong.length?`<p>要再練習的字：</p><ul class="vwrong">${vq.wrong.map(a=>`<li>${V[a][3]} <b>${esc(V[a][0])}</b>　${zy(V[a][2])}</li>`).join('')}</ul>`:'<p>全部答對，太棒了！</p>'}<div class="row"><button class="btn" id="vq-start">再考一次</button><button class="btn alt" id="vq-end">結束小考，看單字表</button></div></div>`;return}
+ const a=vq.list[vq.i];const others=V.map((_,i)=>i).filter(i=>i!==a&&V[i][0].toLowerCase()!==V[a][0].toLowerCase()).sort(()=>Math.random()-.5).slice(0,3);const opts=[a,...others].sort(()=>Math.random()-.5);
+ box.innerHTML=`<p class="score">第 ${vq.i+1} / ${vq.list.length} 題　答對 ${vq.right}</p><div class="vq"><span class="pic">${V[a][3]}</span><span class="zyq">${zy(V[a][2])}</span></div><div class="vopts">${opts.map(o=>`<button class="opt" data-o="${o}" data-a="${a}">${esc(V[o][0])}</button>`).join('')}</div><div class="row"><button class="btn alt" id="vq-end">中途結束</button></div>`}
 function drawFlash(back){const v=L.vocab[fc];$('flash').innerHTML=back?`<div class="pic">${v[3]}</div><b>${esc(v[2])}</b><span>${esc(v[0])}</span><span class="hint">${esc(v[5])}</span>`:`<div class="pic">${v[3]}</div><b>${esc(v[0])}</b><span class="hint">${fc+1} / ${L.vocab.length}　點卡片看中文</span>`;$('flash').dataset.back=back?1:''}
-function vround(){const box=$('vquiz');const V=L.vocab;const order=V.map((_,i)=>i).sort(()=>Math.random()-.5);const a=order[0];const opts=order.slice(0,4).sort(()=>Math.random()-.5);
- box.innerHTML=`<div class="vq">${V[a][3]} ${esc(V[a][2])}</div><div>${opts.map(o=>`<button class="opt" data-o="${o}" data-a="${a}">${esc(V[o][0])}</button>`).join('')}</div><p class="score" id="vs">答對 ${vq.right} / ${vq.total}</p>`}
 
 /* (二) reading */
 const qk=(si,pi,qi)=>`${L.id}|${si}|${pi}|${qi}`;
@@ -801,15 +854,45 @@ function drawRead(){
  $('p-read').innerHTML=L.read.map((s,si)=>{
   const head=`<span class="tag">課本 ${s.page}</span><h2>${s.title} <span class="zhw" style="font-size:19px;color:var(--soft)">${s.zt}</span></h2>${s.pic?PIC[s.pic]:''}${s.cap?`<p class="hint">${esc(s.cap)}</p>`:''}`;
   const ghead=`<span class="tag">家長手冊</span><h3>這段在講什麼</h3><p class="p">${s.g.key}</p><h3>文法與單字小提醒</h3><ul>${s.g.gram.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="hint">${esc(s.g.tip)}</p><h3 style="margin-top:12px">讀完問孩子</h3>`;
-  return s.paras.map((p,pi)=>`<div class="sec"><div class="kid">${pi===0?head:''}${P(p[0],p[1])}</div><div class="guide">${pi===0?ghead:'<span class="tag">讀完這段問孩子</span>'}${p[2].map((q,qi)=>qHTML(q,si,pi,qi)).join('')}</div></div>`).join('')+
-  (s.disc?`<div class="sec"><div class="kid"><div class="disc"><div class="lbl">Discover! 探索一下</div>${P(s.disc[0],s.disc[1])}</div></div><div class="guide">${s.disc[2]?`<span class="tag">讀完這段問孩子</span>${s.disc[2].map((q,qi)=>qHTML(q,si,'d',qi)).join('')}`:'<p class="hint">這段是補充知識，念給孩子聽就好。</p>'}</div></div>`:'')}).join('')}
+  return s.paras.map((p,pi)=>`<div class="sec"><div class="kid">${pi===0?head:''}${PR(p[0],p[1],L.id+'|'+si+'|'+pi)}</div><div class="guide">${pi===0?ghead:'<span class="tag">讀完這段問孩子</span>'}${p[2].map((q,qi)=>qHTML(q,si,pi,qi)).join('')}</div></div>`).join('')+
+  (s.disc?`<div class="sec"><div class="kid"><div class="disc"><div class="lbl">Discover! 探索一下</div>${PR(s.disc[0],s.disc[1],L.id+'|'+si+'|d')}</div></div><div class="guide">${s.disc[2]?`<span class="tag">讀完這段問孩子</span>${s.disc[2].map((q,qi)=>qHTML(q,si,'d',qi)).join('')}`:'<p class="hint">這段是補充知識，念給孩子聽就好。</p>'}</div></div>`:'')}).join('')+RBAR;rdSel(null);recMarks()}
+
+/* reading aloud with highlight + own recordings */
+const RBAR=`<div class="rbar" id="rbar"><div class="row"><button class="btn" id="rd-all">▶ 朗讀本頁</button><span class="seg"><button id="rd-std" class="on">標準朗讀</button><button id="rd-me">我的聲音</button></span><span class="sep"></span><button class="btn alt rec" id="rc-rec" disabled>🎤 錄這句</button><button class="btn alt" id="rc-play" disabled>▶ 聽我的</button><button class="btn alt" id="rc-up" disabled>📁 上傳</button><button class="btn alt" id="rc-del" disabled aria-label="刪除錄音">🗑</button><input type="file" id="rc-file" accept="audio/*" hidden></div><p class="hint" id="rd-msg">點一句課文，就能聽、能錄那一句。錄好的聲音存在這台裝置的瀏覽器裡。</p></div>`;
+let rdTok=0,rdSelK=null,rdMe=false,rdAudio=null,mrec=null,mchunks=[],RECS=new Set();
+const IDB=(()=>{let d;const open=()=>d||(d=new Promise((ok,no)=>{const r=indexedDB.open('alc-rec',1);r.onupgradeneeded=()=>r.result.createObjectStore('r');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}));
+ const tx=(m,f)=>open().then(db=>new Promise((ok,no)=>{const t=db.transaction('r',m);const q=f(t.objectStore('r'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}));
+ return{get:k=>tx('readonly',o=>o.get(k)),put:(k,v)=>tx('readwrite',o=>o.put(v,k)),del:k=>tx('readwrite',o=>o.delete(k)),keys:()=>tx('readonly',o=>o.getAllKeys())}})();
+function recMarks(){IDB.keys().then(ks=>{RECS=new Set(ks||[]);document.querySelectorAll('#p-read .sn').forEach(x=>x.classList.toggle('mine',RECS.has(x.dataset.s)));rdBtns()}).catch(()=>{})}
+function rdMsg(t){const m=$('rd-msg');if(m)m.textContent=t}
+function rdBtns(){const on=!!rdSelK,has=on&&RECS.has(rdSelK);if(!$('rc-rec'))return;$('rc-rec').disabled=!on;$('rc-up').disabled=!on||!!mrec;$('rc-play').disabled=!has||!!mrec;$('rc-del').disabled=!has||!!mrec;$('rc-rec').textContent=mrec?'■ 停止錄音':'🎤 錄這句';$('rc-rec').classList.toggle('going',!!mrec);$('rd-all').textContent=rdTok&&rdRun?'■ 停止':'▶ 朗讀本頁'}
+let rdRun=false;
+function rdSel(k){rdSelK=k;document.querySelectorAll('#p-read .sn.sel').forEach(x=>x.classList.remove('sel'));if(k){const el=document.querySelector(`#p-read .sn[data-s="${k}"]`);if(el)el.classList.add('sel')}rdBtns()}
+function rdHi(el){document.querySelectorAll('#p-read .sn.now').forEach(x=>x.classList.remove('now'));if(el){el.classList.add('now');const r=el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-130)el.scrollIntoView({block:'center',behavior:'smooth'})}}
+function stopRead(){rdTok++;rdRun=false;try{speechSynthesis.cancel()}catch(e){}if(rdAudio){rdAudio.pause();rdAudio=null}rdHi(null);rdBtns()}
+function sayOne(el,tok,me){return new Promise(done=>{const k=el.dataset.s;const fin=()=>{if(tok===rdTok)done()};
+ if(me&&RECS.has(k)){IDB.get(k).then(b=>{if(tok!==rdTok||!b)return fin();const a=new Audio(URL.createObjectURL(b));rdAudio=a;a.onended=a.onerror=fin;a.play().catch(fin)});return}
+ try{const u=new SpeechSynthesisUtterance(el.textContent);u.lang='en-US';u.rate=slow?.62:.88;const n=store.get('voice','');const v=voices.find(x=>x.name===n)||voices.find(x=>/en-US/i.test(x.lang)&&/Samantha|Google|Natural|Aria|Jenny/i.test(x.name))||voices.find(x=>/en-US/i.test(x.lang));if(v)u.voice=v;u.onend=u.onerror=fin;speechSynthesis.speak(u)}catch(e){fin()}})}
+async function readList(els,me){stopRead();const tok=++rdTok;rdRun=true;rdBtns();for(const el of els){if(tok!==rdTok)return;rdHi(el);await sayOne(el,tok,me);if(tok!==rdTok)return;await new Promise(r=>setTimeout(r,250))}if(tok===rdTok){rdRun=false;rdHi(null);rdBtns()}}
+async function recToggle(){
+ if(mrec){mrec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){rdMsg('這個瀏覽器不能錄音。可以先用平板的錄音 App 錄好，再按「📁 上傳」。');return}
+ stopRead();let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){rdMsg('沒辦法打開麥克風。請允許麥克風權限；如果是在預覽頁，請改用上傳到您網站的 index.html。也可以按「📁 上傳」放入錄好的音檔。');return}
+ const k=rdSelK;mchunks=[];mrec=new MediaRecorder(st);mrec.ondataavailable=e=>e.data.size&&mchunks.push(e.data);
+ mrec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(mchunks,{type:mrec.mimeType||'audio/webm'});mrec=null;IDB.put(k,b).then(()=>{rdMsg('錄好了！按「▶ 聽我的」聽聽看。');recMarks()}).catch(()=>rdMsg('存檔失敗，請再試一次。'))};
+ mrec.start();rdMsg('🔴 錄音中…念完這句再按「■ 停止錄音」。');rdBtns()}
 
 /* (三) practice */
 const kw=(v,ks)=>ks.every(k=>k.split('|').some(x=>v.includes(norm(x)||x)));
 let res={};
 const bank=b=>b?`<div class="bank">${b.map(w=>w[0]==='~'?`<span><s>${esc(w.slice(1))}</s></span>`:`<span>${esc(w)}</span>`).join('')}</div>`:'';
 const sel=(id,opts)=>`<select class="fill" id="${id}"><option value="">選一個…</option>${opts.map(o=>`<option${ans[id]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
-const txt=(id,area)=>area?`<textarea class="fill" id="${id}" spellcheck="false">${esc(ans[id]||'')}</textarea>`:`<input class="fill" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[id]||'')}">`;
+let kbOn=store.get('kb',true);
+let KBF=store.get('kbf',{});
+const useScr=(id,area)=>KBF[id]?KBF[id]==='scr':(area?false:kbOn);
+const im=(id,area)=>useScr(id,area)?' inputmode="none"':'';
+const kbsw=id=>{const scr=useScr(id,1);return `<button type="button" class="mini kbsw" data-kbsw="${id}">${scr?'⌨️ 螢幕鍵盤（點這裡改用平板鍵盤／語音輸入）':'🎤 平板鍵盤，可用語音輸入（點這裡改用螢幕鍵盤）'}</button>`};
+const txt=(id,area)=>area?`<textarea class="fill" id="${id}" spellcheck="false"${im(id,1)}>${esc(ans[id]||'')}</textarea><div>${kbsw(id)}</div>`:`<input class="fill" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false"${im(id,0)} value="${esc(ans[id]||'')}">`;
 const exl=e=>e?`<p class="ex">Example：${esc(e[0])}<span class="zhw">（${esc(e[1])}）</span></p>`:'';
 function actKid(a,n){const id=i=>`${L.id}-${n}-${i}`;let h='';
  if(a.type==='fill')h=a.items.map((q,i)=>`<div class="q"><div><span class="n">${i+(a.ex?2:1)}.</span>${esc(q[0])}</div><div class="zh">${esc(q[1])}</div>${txt(id(i))}<span class="mark" id="m-${id(i)}"></span></div>`).join('');
@@ -825,7 +908,7 @@ function actKid(a,n){const id=i=>`${L.id}-${n}-${i}`;let h='';
   if(t==='choice')return `<div class="q" id="q-${id(i)}">${lab}${[0,1].map(k=>`<button class="opt${ans[id(i)]===k?' pick':''}" data-id="${id(i)}" data-k="${k}">${esc(q[k+3])}</button>`).join('')}<span class="mark" id="m-${id(i)}"></span></div>`;
   return `<div class="q">${lab}${txt(id(i),1)}<span class="mark" id="m-${id(i)}"></span><div class="model" id="md-${id(i)}">參考答案：<b>${esc(q[4])}</b><br><span class="hint">${esc(q[5])}</span></div></div>`}).join('');
  const grid=a.grid?`<pre class="lgrid">${a.grid.map(esc).join('\n')}</pre>`:'';
- return `<div class="kid"><span class="tag">${a.tag}</span><h2>${a.h}</h2><p class="zh">${a.zh}</p>${bank(a.bank)}${grid}${exl(a.ex)}${h}<div class="row"><button class="btn" data-chk="${n}">批改</button><span class="score" id="s-${L.id}-${n}"></span></div></div>`}
+ return `<div class="kid" id="act-${n}"><span class="tag">${a.tag}</span><h2>${a.h}</h2><p class="zh">${a.zh}</p>${bank(a.bank)}${grid}${exl(a.ex)}${h}<div class="row"><button class="btn" data-chk="${n}">批改</button><button class="btn alt" data-redo="${n}">重新練習</button><span class="score" id="s-${L.id}-${n}"></span></div></div>`}
 function actAns(a){
  if(a.type==='free')return a.items.map(q=>`<div class="ask" style="display:block"><b>${esc(q[0])}</b> ${esc(q[2])}<br>${esc(q[3])}</div>`).join('');
  if(a.type==='mix')return `<ul>${a.items.map(q=>{const t=q[0];const an=t==='choice'?q[q[5]+3]:q[4];const nt=t==='choice'?q[6]:q[5];return `<li>${esc(q[1])} → <b>${esc(an)}</b>　${esc(nt||'')}</li>`}).join('')}</ul>`;
@@ -836,7 +919,7 @@ function actAns(a){
  return a.items.map((q,i)=>`<div class="ask" style="display:block"><b>${i+(a.ex?2:1)}. ${esc(q[3])}</b><br>${esc(q[4])}</div>`).join('')}
 function drawPrac(){
  $('p-prac').innerHTML=(L.note?`<div class="warn">${esc(L.note)}</div>`:'')+L.acts.map((a,n)=>`<div class="sec">${actKid(a,n)}<div class="guide"><span class="tag">家長手冊</span><h3>${esc(a.tag.split('｜')[1])} 答案與講解</h3><p>${esc(a.gtxt)}</p><details class="ans"><summary>顯示答案（請先讓孩子自己寫）</summary>${actAns(a)}</details>${n===0&&L.workbook?L.workbook:''}${n===L.acts.length-1?`<h3 style="margin-top:16px">考前檢查表</h3><ul>${L.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div></div>`).join('')+
-  `<div class="row" style="justify-content:flex-end"><span class="score" id="tot"></span><button class="btn alt" id="reset">清除本課作答</button></div>`}
+  `<div class="row" style="justify-content:flex-end"><span class="score" id="tot"></span><button class="btn alt" id="reset">全部清除，整課重新練習</button></div><p class="hint" style="text-align:right">清除只會擦掉作答，星星和學習紀錄都會保留。</p>`}
 const saveAns=()=>store.set('ans-'+L.id,ans);
 const setM=(id,ok)=>{const m=$('m-'+id);if(m){m.textContent=ok?'✓':'✗';m.className='mark '+(ok?'ok':'bad')}const el=$(id);if(el&&el.classList.contains('fill'))el.className='fill '+(ok?'ok':'bad')};
 function chk(n){const a=L.acts[n];let r=0,t=0,gained=0;const id=i=>`${L.id}-${n}-${i}`;
@@ -937,9 +1020,38 @@ function sudInput(v){const s=SZ;if(!s||!s.sel||s.done)return;const[r,c]=s.sel;if
  if(s.cur.every((row,r)=>row.every((x,c)=>x===s.sol[r][c]))){s.done=true;const d=today();let i=0;while(i<5&&STAR.e['s|'+d+'|'+i])i++;const got=i<5&&earn('s|'+d+'|'+i,3);drawSud();$('yay').textContent='完成了，太厲害了！'+(got?' +3 ★':'');const f=$('p-fun').querySelector('h2');if(f)f.textContent='我的星星：★ '+starTotal();return}
  drawSud()}
 
+/* ---------- on-screen keyboard ---------- */
+const kb=document.createElement('div');kb.id='kb';kb.hidden=true;document.body.appendChild(kb);
+let kbT=null,caps=false,nums=false;
+function drawKb(){const rows=nums?['1234567890',"-/:;()$&@'",'.,?!%#']:['qwertyuiop','asdfghjkl','zxcvbnm'];
+ const key=c=>`<button type="button" class="kk" data-k="${esc(caps&&!nums?c.toUpperCase():c)}">${esc(caps&&!nums?c.toUpperCase():c)}</button>`;
+ kb.innerHTML=`<div class="kbr">${[...rows[0]].map(key).join('')}</div><div class="kbr">${[...rows[1]].map(key).join('')}</div><div class="kbr"><button type="button" class="kk wide${caps?' on':''}" data-f="caps">${nums?'':'⇧ 大寫'}</button>${[...rows[2]].map(key).join('')}<button type="button" class="kk wide" data-f="bs">⌫</button></div>
+ <div class="kbr"><button type="button" class="kk wide" data-f="nums">${nums?'ABC':'123'}</button><button type="button" class="kk" data-k=",">,</button><button type="button" class="kk space" data-k=" ">空白</button><button type="button" class="kk" data-k=".">.</button><button type="button" class="kk" data-k="’">’</button><button type="button" class="kk wide go" data-f="done">完成</button></div>`}
+function showKb(el){kbT=el;drawKb();kb.hidden=false;document.body.classList.add('kbopen');setTimeout(()=>{const r=el.getBoundingClientRect();const top=innerHeight-kb.offsetHeight;if(r.bottom>top-10)scrollBy({top:r.bottom-top+40,behavior:'smooth'})},30)}
+function hideKb(){kb.hidden=true;kbT=null;document.body.classList.remove('kbopen')}
+function kbInsert(t){const el=kbT;if(!el)return;const a=el.selectionStart??el.value.length,b=el.selectionEnd??el.value.length;el.value=el.value.slice(0,a)+t+el.value.slice(b);const p=a+t.length;try{el.setSelectionRange(p,p)}catch(e){}el.dispatchEvent(new Event('input',{bubbles:true}))}
+function kbBack(){const el=kbT;if(!el)return;let a=el.selectionStart??el.value.length,b=el.selectionEnd??el.value.length;if(a===b){if(!a)return;a--}el.value=el.value.slice(0,a)+el.value.slice(b);try{el.setSelectionRange(a,a)}catch(e){}el.dispatchEvent(new Event('input',{bubbles:true}))}
+kb.addEventListener('pointerdown',e=>{e.stopPropagation();const b=e.target.closest('.kk');if(!b)return;e.preventDefault();
+ if(b.dataset.k!==undefined){kbInsert(b.dataset.k);if(caps&&!nums){caps=false;drawKb()}}
+ else if(b.dataset.f==='bs')kbBack();else if(b.dataset.f==='caps'){caps=!caps;drawKb()}else if(b.dataset.f==='nums'){nums=!nums;drawKb()}else if(b.dataset.f==='done'){kbT&&kbT.blur();hideKb()}});
+document.addEventListener('focusin',e=>{const el=e.target;if(el.matches&&el.matches('input.fill,textarea.fill')&&useScr(el.id,el.tagName==='TEXTAREA')){showKb(el)}else if(!kb.contains(el))hideKb()});
+document.addEventListener('pointerdown',e=>{if(!kb.hidden&&!kb.contains(e.target)&&!e.target.closest('input.fill,textarea.fill'))hideKb()});
+const kbBtn=$('b-kb');const drawKbBtn=()=>{kbBtn.classList.toggle('on',kbOn);kbBtn.textContent=kbOn?'填空用螢幕鍵盤：開':'填空用螢幕鍵盤：關'};drawKbBtn();
+const applyIm=()=>document.querySelectorAll('input.fill,textarea.fill').forEach(x=>{if(useScr(x.id,x.tagName==='TEXTAREA'))x.setAttribute('inputmode','none');else x.removeAttribute('inputmode')});
+kbBtn.onclick=()=>{kbOn=!kbOn;store.set('kb',kbOn);drawKbBtn();applyIm();hideKb()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kbsw]');if(!b)return;const id=b.dataset.kbsw;KBF[id]=useScr(id,1)?'sys':'scr';store.set('kbf',KBF);hideKb();const el=$(id);applyIm();b.outerHTML=kbsw(id);if(el){el.blur();setTimeout(()=>el.focus(),60)}});
+
 /* ---------- events ---------- */
 document.body.addEventListener('click',e=>{
  const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
+ const rp=e.target.closest('.rdp');if(rp){const els=[...document.querySelectorAll(`#p-read .sn[data-s^="${rp.dataset.p}|"]`)];rdSel(els[0].dataset.s);readList(els,rdMe);return}
+ const sn=e.target.closest('#p-read .sn');if(sn&&!e.target.closest('.k')&&!mrec){rdSel(sn.dataset.s);readList([sn],rdMe)}
+ if(e.target.id==='rd-all'){if(rdRun){stopRead();return}const all=[...document.querySelectorAll('#p-read .sn')];const i=rdSelK?all.findIndex(x=>x.dataset.s===rdSelK):0;readList(all.slice(Math.max(0,i)),rdMe)}
+ if(e.target.id==='rd-std'||e.target.id==='rd-me'){rdMe=e.target.id==='rd-me';$('rd-std').classList.toggle('on',!rdMe);$('rd-me').classList.toggle('on',rdMe);rdMsg(rdMe?'「我的聲音」：有錄音的句子放孩子的聲音，沒錄的句子用標準朗讀。':'「標準朗讀」：用電腦的英文語音。')}
+ if(e.target.id==='rc-rec'&&rdSelK)recToggle();
+ if(e.target.id==='rc-play'&&rdSelK){const el=document.querySelector(`#p-read .sn[data-s="${rdSelK}"]`);readList([el],true)}
+ if(e.target.id==='rc-up'&&rdSelK)$('rc-file').click();
+ if(e.target.id==='rc-del'&&rdSelK){stopRead();IDB.del(rdSelK).then(()=>{rdMsg('這句的錄音刪掉了。');recMarks()})}
  const s=e.target.closest('.say,.pic[data-t]');if(s)speak(s.dataset.t);
  const k=e.target.closest('.k');if(k)speak(k.dataset.w);
  if(e.target.closest('[data-show]')){e.target.closest('.ask').classList.toggle('show')}
@@ -949,11 +1061,14 @@ document.body.addEventListener('click',e=>{
  if(e.target.id==='fc-next'){fc=(fc+1)%L.vocab.length;drawFlash(false);speak(spk(L.vocab[fc][0]))}
  if(e.target.id==='fc-prev'){fc=(fc-1+L.vocab.length)%L.vocab.length;drawFlash(false);speak(spk(L.vocab[fc][0]))}
  if(e.target.id==='fc-say')speak(spk(L.vocab[fc][0]));
- const vo=e.target.closest('#vquiz .opt');if(vo&&!vo.disabled){const ok=vo.dataset.o===vo.dataset.a;vq.total++;if(ok){vq.right++;earn('v|'+L.id+'|'+vo.dataset.a+'|'+today())}
-  document.querySelectorAll('#vquiz .opt').forEach(x=>{x.disabled=true;if(x.dataset.o===x.dataset.a)x.classList.add('ok')});if(!ok)vo.classList.add('bad');speak(spk(L.vocab[+vo.dataset.a][0]));$('vs').textContent=`答對 ${vq.right} / ${vq.total}`;setTimeout(vround,1300)}
+ if(e.target.id==='vq-start')vbegin();
+ if(e.target.id==='vq-end'){vq=null;vstartBox()}
+ const vo=e.target.closest('#vquiz .opt');if(vo&&!vo.disabled&&vq){const ok=vo.dataset.o===vo.dataset.a;if(ok){vq.right++;earn('v|'+L.id+'|'+vo.dataset.a+'|'+today())}else vq.wrong.push(+vo.dataset.a);
+  document.querySelectorAll('#vquiz .opt').forEach(x=>{x.disabled=true;if(x.dataset.o===x.dataset.a)x.classList.add('ok')});if(!ok)vo.classList.add('bad');speak(spk(L.vocab[+vo.dataset.a][0]));vq.i++;setTimeout(()=>{if(vq)vround()},ok?1200:2200)}
  // practice
  const o=e.target.closest('.opt[data-id]');if(o){const q=o.dataset.id;ans[q]=+o.dataset.k;saveAns();document.querySelectorAll(`#q-${q} .opt`).forEach(b=>b.classList.toggle('pick',b===o));$('m-'+q).textContent=''}
  const c=e.target.closest('[data-chk]');if(c)chk(+c.dataset.chk);
+ const rd=e.target.closest('[data-redo]');if(rd){const n=+rd.dataset.redo;const pre=`${L.id}-${n}-`;Object.keys(ans).forEach(k=>{if(k.startsWith(pre))delete ans[k]});saveAns();delete res[n];const y=scrollY;drawPrac();scrollTo(0,y);const f=document.querySelector(`#act-${n} .fill,#act-${n} .opt`);hideKb()}
  if(e.target.id==='reset'){const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次確認清除';return}ans={};saveAns();res={};drawPrac()}
  // log
  if(e.target.id==='lg-csv'){const lines=['日期,開始,結束,分鐘,課次'];LOG.s.forEach(x=>{if(tot(x)>=30)lines.push([dkey(x.start),hm(x.start),hm(x.end),Math.round(tot(x)/60),Object.keys(x.sec).join(' ')].join(','))});lines.push('','時間,課次,練習,答對,題數');LOG.q.forEach(q=>lines.push([dkey(q.t)+' '+hm(q.t),q.l,'Activity '+(q.a+1),q.r,q.n].join(',')));const csv=lines.join('\n');
@@ -981,6 +1096,7 @@ const cz=$('c-zh'),cg=$('c-guide');cz.checked=store.get('zh',true);cg.checked=st
 const apply=()=>{document.body.classList.toggle('nozh',!cz.checked);document.body.classList.toggle('kidonly',!cg.checked);store.set('zh',cz.checked);store.set('guide',cg.checked)};
 cz.addEventListener('change',apply);cg.addEventListener('change',apply);apply();
 drawStars();route();
+document.addEventListener('change',e=>{if(e.target.id==='rc-file'&&rdSelK){const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>15e6){rdMsg('檔案太大了（超過 15MB），請只錄這一句。');return}IDB.put(rdSelK,f).then(()=>{rdMsg('上傳好了！按「▶ 聽我的」聽聽看。');recMarks()}).catch(()=>rdMsg('存檔失敗，請再試一次。'))}});
 
 }
 </script>
