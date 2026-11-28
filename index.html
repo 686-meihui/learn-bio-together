@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動物生命週期點子書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a child and a parent sitting side by side
+   IDEA a two-page field notebook: left page is the child's reading, right page is the parent's guide
+   PICTURE the metamorphosis routes (egg to larva to pupa to adult, and egg to nymph to adult) drawn as stations
+   COLOUR white paper, leaf green lead, sky support, monarch orange accent
+   TYPE Fredoka headings + Nunito / Noto Sans TC text
+   LAYOUT two columns per section on laptop, stacked (child then parent) on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111a14);--ink:light-dark(#18261c,#e8efe9);--soft:light-dark(#5b6b60,#a6b5aa);--leaf:light-dark(#2e7d32,#7cc882);--leafbg:light-dark(#e9f5e9,#18301c);--sky:light-dark(#e6f1fb,#14222f);--skyink:light-dark(#145a9c,#8cc1f2);--or:light-dark(#e2700b,#ffa64d);--orbg:light-dark(#fff1e2,#33220f);--line:light-dark(#d8e2da,#2b3a2f);--card:light-dark(#ffffff,#16211a);--ok:light-dark(#1f7a2e,#7fd88a);--bad:light-dark(#c0261c,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Noto Sans TC",sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(30px,5vw,46px);text-wrap:balance}
+h2{font-size:28px;margin-bottom:6px}
+h3{font-size:20px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+header{background:var(--leaf);color:#fff;padding:26px 0 0}
+:root[data-theme=dark] header{color:#0c1a0f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#0c1a0f}}
+.sub{font-size:16px;opacity:.92;margin:6px 0 16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:10px}
+.tab{font:600 16px Fredoka,"Noto Sans TC",sans-serif;border:2px solid var(--leaf);color:var(--leaf);background:transparent;border-radius:999px;padding:8px 18px;min-height:44px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--leaf);color:var(--bg)}
+.sw{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:15px}
+.sw label{display:flex;gap:6px;align-items:center;cursor:pointer;min-height:44px}
+.sw input{width:20px;height:20px;accent-color:var(--leaf)}
+.cycle{display:grid;gap:14px;padding:18px 0 26px}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:color-mix(in srgb,#fff 14%,transparent);border-radius:18px;padding:12px 14px}
+.route b{font:600 17px Fredoka,"Noto Sans TC",sans-serif;width:100%}
+.st{display:flex;flex-direction:column;align-items:center;background:var(--card);color:var(--ink);border-radius:16px;padding:8px 12px;min-width:96px;text-align:center;font-size:14px;line-height:1.25}
+.st svg{width:64px;height:48px}
+.st strong{font-size:15px}
+.arr{font:700 22px Fredoka;opacity:.9}
+.pane{display:none;padding:28px 0 60px}
+.pane.on{display:block}
+.sec{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;margin-bottom:34px;align-items:start}
+body.kidonly .sec{grid-template-columns:minmax(0,1fr)}
+body.kidonly .guide{display:none}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.guide{background:var(--sky);border-radius:18px;padding:20px 22px;font-size:16px}
+.guide h3{color:var(--skyink);margin-bottom:8px}
+.tag{display:inline-block;font:600 13px "Noto Sans TC",sans-serif;padding:2px 10px;border-radius:999px;background:var(--leafbg);color:var(--leaf);margin-bottom:8px}
+.guide .tag{background:var(--card);color:var(--skyink)}
+.p{margin:0 0 14px}
+.en{display:flex;gap:8px;align-items:flex-start}
+.en span{flex:1}
+.zh{color:var(--soft);font-size:16px;margin:4px 0 0 44px;font-family:"Noto Sans TC",sans-serif}
+body.nozh .zh,body.nozh .zhw{display:none}
+.say{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--leafbg);color:var(--leaf);cursor:pointer;display:grid;place-items:center;margin-top:1px}
+.say:focus-visible,.tab:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.say svg{width:18px;height:18px}
+.k{background:var(--orbg);color:var(--or);font-weight:700;border-radius:6px;padding:0 4px;cursor:pointer}
+.disc{background:var(--orbg);border-radius:14px;padding:12px 14px;margin-top:8px}
+.disc .lbl{font:600 15px Fredoka;color:var(--or)}
+.guide ul{margin:6px 0 10px;padding-left:20px}
+.guide li{margin-bottom:6px}
+.ask{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ask .a{color:var(--ok);font-size:15px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 15px "Noto Sans TC",sans-serif;color:var(--soft)}
+.q{margin:0 0 14px}
+.q .n{font-weight:700;color:var(--leaf);margin-right:4px}
+.fill{font:16px Nunito,sans-serif;border:2px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+textarea.fill{width:100%;min-height:64px;resize:vertical}
+.fill.ok{border-color:var(--ok)}.fill.bad{border-color:var(--bad)}
+.hint{font-size:14px;color:var(--soft);font-family:"Noto Sans TC",sans-serif}
+.opt{font:16px Nunito,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer;margin:2px}
+.opt.pick{border-color:var(--leaf);background:var(--leafbg)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.mark{font-weight:700;margin-left:6px}
+.mark.ok{color:var(--ok)}.mark.bad{color:var(--bad)}
+.btn{font:600 16px Fredoka,"Noto Sans TC",sans-serif;border:0;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;background:var(--leaf);color:var(--bg)}
+.btn.alt{background:var(--leafbg);color:var(--leaf)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.score{font:600 18px Fredoka,"Noto Sans TC",sans-serif;color:var(--or)}
+.secret{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.secret span{width:30px;height:36px;border:2px solid var(--or);border-radius:8px;display:grid;place-items:center;font:600 18px Fredoka}
+details.ans>summary{cursor:pointer;font-weight:700;color:var(--skyink);min-height:44px;display:flex;align-items:center}
+.model{background:var(--card);border-radius:10px;padding:8px 12px;margin-top:6px;font-size:15px;display:none}
+.model.on{display:block}
+.vq{font:600 26px "Noto Sans TC",sans-serif;margin:8px 0 12px}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--soft);font-size:14px}
+@media(max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}.sw{margin-left:0}}
+@media(max-width:600px){.zh{margin-left:0}.st{min-width:80px}.arr{font-size:18px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+@media(prefers-reduced-motion:no-preference){.st{transition:transform .2s}.st:hover{transform:translateY(-3px)}}
+.lsel{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.lbtn{font:600 15px Fredoka,"Noto Sans TC",sans-serif;border:2px solid rgba(255,255,255,.7);background:transparent;color:inherit;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:left}
+.lbtn[aria-pressed=true]{background:var(--card);color:var(--leaf);border-color:var(--card)}
+.lbtn small{display:block;font:400 13px "Noto Sans TC",sans-serif;opacity:.85}
+.chip{background:var(--card);color:var(--ink);border-radius:12px;padding:6px 10px;font-size:14px;line-height:1.25;text-align:center}
+.chip strong{display:block;font-size:15px}
+.grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;width:100%}
+select.fill{width:auto;min-width:150px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.bank span{background:var(--orbg);color:var(--or);border-radius:8px;padding:2px 10px;font-weight:700}
+.bank s{opacity:.6}
+.ex{color:var(--soft);font-style:italic}
+.chart td{vertical-align:middle}
+.chart th{background:var(--leafbg);color:var(--leaf)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:10px 0 18px}
+.stat{background:var(--leafbg);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font:600 26px Fredoka,"Noto Sans TC",sans-serif;color:var(--leaf)}
+.due{font-weight:700;color:var(--or)}
+.num{text-align:right;white-space:nowrap}
+#csv{width:100%;min-height:120px;font:13px monospace;display:none;margin-top:10px}
+.warn{background:var(--orbg);border-radius:12px;padding:10px 14px;margin:10px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Animal Life Cycles 動物的生命週期</h1>
+  <div class="lsel" id="lsel"></div>
+  <p class="sub" id="lsub"></p>
+  <div class="cycle" id="cycle"></div>
+ </div>
+</header>
+<div class="bar"><div class="wrap">
+ <button class="tab" id="t-read" aria-selected="true" data-p="read">課文 Reading</button>
+ <button class="tab" id="t-vocab" aria-selected="false" data-p="vocab">生字 Vocabulary</button>
+ <button class="tab" id="t-prac" aria-selected="false" data-p="prac">練習題 Activities</button>
+ <button class="tab" id="t-log" aria-selected="false" data-p="log">學習紀錄</button>
+ <div class="sw">
+  <label><input type="checkbox" id="c-zh" checked>顯示中文翻譯</label>
+  <label><input type="checkbox" id="c-guide" checked>顯示家長手冊</label>
+ </div>
+</div></div>
+
+<main class="wrap">
+ <section class="pane on" id="p-read"></section>
+ <section class="pane" id="p-vocab"></section>
+ <section class="pane" id="p-prac"></section>
+ <section class="pane" id="p-log"></section>
+</main>
+<footer><div class="wrap">左欄給孩子讀、右欄給家長看。點喇叭可聽英文發音（使用瀏覽器內建語音）；點橘色字可聽單字。作答會自動存在這台裝置的瀏覽器裡。考前練習時，可關掉「顯示中文翻譯」和「顯示家長手冊」。</div></footer>
+
+<script>
+{
+const ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let voice=null;
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang)&&/Samantha|Google|Natural/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('alc-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('alc-'+k,JSON.stringify(v))}catch(e){}}};
+const say=t=>`<button class="say" data-t="${esc(t)}" aria-label="播放英文">${ICON}</button>`;
+
+/* ---------- pictures ---------- */
+const ART={
+ egg:'<svg viewBox="0 0 64 48"><ellipse cx="22" cy="28" rx="9" ry="11" fill="#f6e7a8" stroke="#b9962b" stroke-width="2"/><ellipse cx="40" cy="30" rx="8" ry="10" fill="#f6e7a8" stroke="#b9962b" stroke-width="2"/></svg>',
+ larva:'<svg viewBox="0 0 64 48"><g fill="#8bc34a" stroke="#4e7d1e" stroke-width="2">'+[10,19,28,37,46].map((x,i)=>`<circle cx="${x}" cy="${30-(i%2)*3}" r="6"/>`).join('')+'<circle cx="54" cy="24" r="7" fill="#a5d66b"/></g><circle cx="56" cy="22" r="1.6" fill="#18261c"/></svg>',
+ pupa:'<svg viewBox="0 0 64 48"><path d="M32 4v6" stroke="#6d4c2f" stroke-width="2"/><path d="M32 10c10 4 11 22 0 34c-11-12-10-30 0-34z" fill="#7cb342" stroke="#4e7d1e" stroke-width="2"/><path d="M27 22h10M27 30h10" stroke="#c5e1a5" stroke-width="2"/></svg>',
+ fly:'<svg viewBox="0 0 64 48"><path d="M32 24C22 4 6 8 10 20c2 6 12 6 22 4z" fill="#f28c18" stroke="#3a2410" stroke-width="2"/><path d="M32 24C42 4 58 8 54 20c-2 6-12 6-22 4z" fill="#f28c18" stroke="#3a2410" stroke-width="2"/><path d="M32 26c-8 2-16 10-10 16c4 2 8-6 10-12zM32 26c8 2 16 10 10 16c-4 2-8-6-10-12z" fill="#f5a54a" stroke="#3a2410" stroke-width="2"/><rect x="30" y="14" width="4" height="22" rx="2" fill="#3a2410"/></svg>',
+ nymph:'<svg viewBox="0 0 64 48"><ellipse cx="30" cy="28" rx="14" ry="6" fill="#9ccc65" stroke="#4e7d1e" stroke-width="2"/><circle cx="46" cy="25" r="6" fill="#aed581" stroke="#4e7d1e" stroke-width="2"/><circle cx="48" cy="23" r="1.5" fill="#18261c"/><path d="M22 32l-6 10M30 33l-2 9M38 32l10 10" stroke="#4e7d1e" stroke-width="2" fill="none"/></svg>',
+ adult:'<svg viewBox="0 0 64 48"><path d="M14 22c10-8 26-8 32-2" fill="#c5e1a5" stroke="#4e7d1e" stroke-width="2"/><ellipse cx="30" cy="28" rx="18" ry="6" fill="#7cb342" stroke="#33691e" stroke-width="2"/><circle cx="50" cy="25" r="6" fill="#8bc34a" stroke="#33691e" stroke-width="2"/><circle cx="52" cy="23" r="1.5" fill="#18261c"/><path d="M20 32l-8 12M30 34l-2 10M40 32l14 12M54 20l6-12" stroke="#33691e" stroke-width="2" fill="none"/></svg>'
+};
+const st=(a,en,zh)=>`<div class="st">${ART[a]}<strong>${en}</strong><span>${zh}</span></div>`;
+const chip=(g,gz,ex,exz)=>`<div class="chip"><strong>${g}</strong>${gz}<br><span class="hint">${ex} ${exz}</span></div>`;
+const PIC={
+ groups:`<div class="route"><b>Invertebrates 無脊椎動物：沒有脊椎（backbone），佔所有動物物種 95% 以上</b><div class="grp">${[['Arthropods','節肢動物','spider','蜘蛛'],['Mollusks','軟體動物','snail','蝸牛'],['Sponges','海綿動物','sponge','海綿'],['Cnidarians','刺胞動物','jellyfish','水母'],['Echinoderms','棘皮動物','starfish','海星'],['Flatworms','扁形動物','ocean flatworm','海扁蟲'],['Roundworms','線形動物','threadworm','線蟲'],['Annelids','環節動物','earthworm','蚯蚓']].map(x=>chip(...x)).join('')}</div></div>`+
+  `<div class="route"><b>Vertebrates 脊椎動物：有脊椎，只佔百分之幾，分成五大類</b><div class="grp">${[['Fish','魚類','tuna fish','鮪魚'],['Amphibians','兩棲類','frog','青蛙'],['Reptiles','爬蟲類','snake','蛇'],['Birds','鳥類','hummingbird','蜂鳥'],['Mammals','哺乳類','lion','獅子']].map(x=>chip(...x)).join('')}</div></div>`,
+ insects:`<div class="route"><b>Complete metamorphosis 完全變態（例：蝴蝶、蜜蜂、甲蟲）</b>${st('egg','egg','卵')}<span class="arr">→</span>${st('larva','larva','幼蟲（毛毛蟲）')}<span class="arr">→</span>${st('pupa','pupa','蛹')}<span class="arr">→</span>${st('fly','adult','成蟲（蝴蝶）')}</div>`+
+  `<div class="route"><b>Incomplete metamorphosis 不完全變態（例：蝗蟲、蚱蜢）</b>${st('egg','egg','卵')}<span class="arr">→</span>${st('nymph','nymph','若蟲（蛻皮好幾次）')}<span class="arr">→</span>${st('adult','adult','成蟲（有翅膀）')}</div>`
+};
+
+/* ---------- lessons ---------- */
+const INTRO={page:'p.3',title:'Introduction',zt:'導論',p:[
+  ['Animals grow and change during their life. To produce young, some animals have babies, and others lay eggs. These young animals then grow up and produce young, too. This journey from being born to producing young is called a life cycle. Animal life cycles are amazing.','動物在一生中會成長和改變。為了繁殖後代，有些動物會生寶寶，有些動物會產卵。這些小動物長大以後，也會繁殖自己的後代。從出生到繁殖後代的這段旅程，就叫做「生命週期」。動物的生命週期真是太神奇了。'],
+  ['How do male birds find a mate?','公鳥怎麼找到配偶？'],
+  ['How big is a baby kangaroo when it’s born?','袋鼠寶寶出生時有多大？'],
+  ['How does a crocodile carry her babies?','鱷魚媽媽怎麼搬運她的寶寶？'],
+  ['What does a tadpole grow into?','蝌蚪會長成什麼？']],
+  disc:['Now read and discover more about some amazing animal life cycles!','現在來閱讀，探索更多神奇的動物生命週期吧！'],
+  g:{key:'本書主題就是 life cycle（生命週期）：出生 → 長大 → 找配偶 → 生寶寶或產卵 → 下一代再重來一次。像一個圓圈。',
+   gram:['have babies（生寶寶）vs. lay eggs（產卵）：哺乳類 have babies，鳥、魚、昆蟲 lay eggs。','some animals…, and others…：「有些動物……，另一些動物……」，是課本常用句型。'],
+   ask:[['What is a life cycle?','什麼是生命週期？','It is the journey from being born to producing young.'],['Do all animals lay eggs?','所有動物都產卵嗎？','No. Some animals have babies, and others lay eggs.']],
+   tip:'四個問題的答案在後面章節（鳥 p.28、袋鼠 p.34、鱷魚 p.25、蝌蚪 p.22），現在只要讀懂題目、猜猜看即可。'}};
+
+const LESSONS=[
+{id:'ch1',btn:'第 1 章 Life Cycles',bz:'生命週期（本週）',sub:'Introduction 導論＋ Chapter 1 Life Cycles 生命週期（課本 p.3–7；練習 p.36–37）',pic:'groups',
+ voc:{'life cycle':'生命週期','produce young':'繁殖後代','species':'物種','invertebrates':'無脊椎動物','vertebrates':'脊椎動物','backbone':'脊椎','arthropods':'節肢動物','carnivores':'肉食性動物','herbivores':'草食性動物','omnivores':'雜食性動物','predators':'掠食者','pollution':'污染','fertilization':'受精','sperm':'精子','hatch':'孵化','give birth':'生產'},
+ read:[INTRO,
+ {page:'p.4',title:'1. Life Cycles',zt:'生命週期',p:[
+  ['There are millions of different species of animal in the world. Some animals, like the blue whale, are very big. Others are so small that we almost can’t see them. These animals all have very different life cycles.','世界上有數百萬種不同的動物。有些動物非常大，像是藍鯨；有些動物小到我們幾乎看不見。這些動物的生命週期都很不一樣。']],
+  g:{key:'這一章先教「動物怎麼分類」，後面每一章就是一個類別（昆蟲、魚、兩棲類……）。',
+   gram:['so small that…「小到……」：so + 形容詞 + that 表示「如此……以致於……」。','millions of…「數百萬的……」。'],
+   ask:[['Name a very big animal.','說出一種很大的動物。','The blue whale.']],
+   tip:'blue whale 藍鯨是世界上最大的動物，可以順便問孩子知不知道。'}},
+ {page:'p.4',title:'Animal Groups',zt:'動物的分類',p:[
+  ['Scientists put animals into groups. The animals in each group are the same in many ways, and they often have very similar life cycles. The two biggest animal groups are invertebrates and vertebrates.','科學家把動物分成不同的類群。同一群的動物在很多方面都相同，而且牠們的生命週期通常也很相似。最大的兩個動物類群是「無脊椎動物」和「脊椎動物」。'],
+  ['Invertebrates are animals that have no backbone. More than 95% of the animal species in the world are invertebrates, and most of them are very small. There are many different groups of invertebrates. The biggest group is called arthropods. Insects, spiders, and animals like crabs that have a hard shell, are all arthropods.','無脊椎動物是沒有脊椎（背骨）的動物。世界上超過 95% 的動物物種都是無脊椎動物，而且大部分都非常小。無脊椎動物有很多不同的類群，最大的一群叫做「節肢動物」。昆蟲、蜘蛛，還有像螃蟹這樣有硬殼的動物，都是節肢動物。'],
+  ['Animals that have a backbone are called vertebrates. Only a few percent of the animals in the world are vertebrates, and most of them are much bigger than invertebrates. Because of this, we see vertebrates more often than invertebrates. Scientists put vertebrates into five big groups – they are called fish, amphibians, reptiles, birds, and mammals.','有脊椎的動物叫做「脊椎動物」。世界上只有百分之幾的動物是脊椎動物，而且牠們大多比無脊椎動物大得多。因為這樣，我們比較常看到脊椎動物。科學家把脊椎動物分成五大類，分別是：魚類、兩棲類、爬蟲類、鳥類和哺乳類。']],
+  g:{key:'考試重點：<br>• 沒有脊椎 = invertebrates（95% 以上，大多很小）；最大的一群是 arthropods（昆蟲、蜘蛛、螃蟹）。<br>• 有脊椎 = vertebrates（只有百分之幾，大多比較大），分五類：fish, amphibians, reptiles, birds, mammals。',
+   gram:['in- 是「沒有、不」的字首：vertebrates 脊椎動物 → invertebrates 無脊椎動物。','Because of this…「因為這樣……」用來說明原因。'],
+   ask:[['How do scientists put animals into groups?','科學家怎麼把動物分組？','When animals are the same in many ways.'],['What is the biggest group of invertebrates?','無脊椎動物最大的一群是什麼？','Arthropods.'],['What are the five groups of vertebrates?','脊椎動物的五大類是什麼？','Fish, amphibians, reptiles, birds, and mammals.']],
+   tip:'記憶法：伸手摸孩子的背，「有這條骨頭的是 vertebrates，像我們人類」。'}},
+ {page:'p.5',title:'Animal Groups (chart)',zt:'動物分類圖',p:[
+  ['Some invertebrate groups: arthropods – spider, mollusks – snail, sponges – sponge, cnidarians – jellyfish, echinoderms – starfish, flatworms – ocean flatworm, roundworms – threadworm, annelids – earthworm.','一些無脊椎動物類群：節肢動物—蜘蛛、軟體動物—蝸牛、海綿動物—海綿、刺胞動物—水母、棘皮動物—海星、扁形動物—海扁蟲、線形動物—線蟲、環節動物—蚯蚓。'],
+  ['Vertebrate groups: fish – tuna fish, amphibians – frog, reptiles – snake, birds – hummingbird, mammals – lion.','脊椎動物類群：魚類—鮪魚、兩棲類—青蛙、爬蟲類—蛇、鳥類—蜂鳥、哺乳類—獅子。']],
+  cap:'這一頁在課本上是分類圖，網頁最上方有同樣的圖可以對照。',
+  g:{key:'練習題 Activity 2 就是把這張圖填回去。請孩子看著頁首的圖，一個類別配一個例子，念三遍。',
+   gram:['類別名稱都是複數（Mollusks、Sponges…），例子是單數（snail、sponge…）。'],
+   ask:[['Which group is a snail in?','蝸牛屬於哪一類？','Mollusks.'],['Which group is a lion in?','獅子屬於哪一類？','Mammals.']],
+   tip:'這 13 個類別名稱很難念，多用喇叭聽發音：Cnidarians 的 C 不發音（nai-DAIR-ee-ans）。'}},
+ {page:'p.6',title:'Staying Alive',zt:'活下去',p:[
+  ['All animals need to find food to stay alive. Some animals are carnivores. This means that they eat other animals. Herbivores eat plants, and omnivores eat plants and animals.','所有動物都需要找食物才能活下去。有些動物是「肉食性動物」，意思是牠們吃其他動物。「草食性動物」吃植物，「雜食性動物」則植物和動物都吃。'],
+  ['There are many dangers for animals. They have to keep safe from predators – animals that hunt and eat other animals. People hunt birds and other animals. People also cut down trees and build houses and roads on land. When they do this, animals lose their homes and their food. Many animals also become sick or die because of pollution of the land, oceans, rivers, and air. Life is very dangerous for animals. Many animals die before they are old enough to produce young.','動物會遇到很多危險。牠們必須躲避「掠食者」，也就是會捕食其他動物的動物。人類會獵捕鳥類和其他動物。人類也會砍伐樹木，在陸地上蓋房子和道路。人類這樣做的時候，動物就失去了牠們的家和食物。很多動物也會因為陸地、海洋、河流和空氣的污染而生病或死掉。動物的生活非常危險，很多動物還沒長大到可以繁殖後代就死了。']],
+  cap:'圖片：A Galapagos Tortoise 加拉巴哥象龜｜An Adult Mayfly 成年的蜉蝣',
+  disc:['Different animals live for different amounts of time. A Galapagos tortoise can live for 150 years, but an adult mayfly usually lives for just a few hours.','不同的動物壽命長短不同。加拉巴哥象龜可以活 150 年，但成年的蜉蝣通常只活幾個小時。'],
+  g:{key:'三種吃法（Activity 3 會考）：<br>• carnivores 肉食：吃動物<br>• herbivores 草食：吃植物<br>• omnivores 雜食：植物和動物都吃<br>人類對動物的危險：打獵、砍樹蓋房子和道路（動物失去家和食物）、污染。',
+   gram:['This means that…「意思是……」用來解釋前面的字。','cut down（砍倒）、build（建造）是常考動詞片語。'],
+   ask:[['Why are people dangerous for animals?','為什麼人類對動物很危險？','People hunt animals. They cut down trees and build houses and roads, so animals lose their homes and food. Pollution makes animals sick.'],['How long can a Galapagos tortoise live for?','加拉巴哥象龜可以活多久？','It can live for 150 years.'],['How long does a mayfly usually live for?','蜉蝣通常活多久？','Just a few hours.']],
+   tip:'記憶法：carni- 想成「肉（carne）」，herbi- 想成「草藥 herb」，omni- 是「全部」。'}},
+ {page:'p.7',title:'Breeding',zt:'繁殖',p:[
+  ['Most species of animal have males and females. Males produce sperm, and females produce eggs. Baby animals are made when sperm from the male joins together with an egg from the female. This is called fertilization.','大多數動物物種都有雄性和雌性。雄性製造精子，雌性製造卵子。當雄性的精子和雌性的卵子結合在一起，就產生了動物寶寶。這叫做「受精」。'],
+  ['Some animals give birth to baby animals. Other animals, like reptiles and birds, lay eggs. Their babies hatch – they break the egg open and come out.','有些動物會直接生下動物寶寶；其他動物，像爬蟲類和鳥類，則是產卵。牠們的寶寶會孵化，也就是把蛋殼打破，從裡面出來。'],
+  ['Most reptiles and birds care for their babies. Most insects and fish do not care for their eggs or their babies. All mammals care for their babies and feed them milk. Some big mammals stay with their babies for many years.','大多數爬蟲類和鳥類會照顧牠們的寶寶。大多數昆蟲和魚類不會照顧自己的卵或寶寶。所有哺乳類都會照顧寶寶，並餵牠們喝奶。有些大型哺乳類會和寶寶在一起很多年。']],
+  cap:'圖片：A Tiger with Her Babies 老虎媽媽和牠的寶寶',
+  g:{key:'• males 雄性 → sperm 精子；females 雌性 → eggs 卵子；兩者結合 = fertilization 受精。<br>• give birth 直接生寶寶（哺乳類） vs. lay eggs 產卵（爬蟲類、鳥類）。<br>• 哺乳類一定照顧寶寶、餵奶；昆蟲和魚大多不照顧。',
+   gram:['hatch 的定義課本寫得很清楚：break the egg open and come out（把蛋打破、走出來）。','Some… Other…「有些……其他的……」。'],
+   ask:[['Do birds and reptiles give birth to baby animals?','鳥和爬蟲類會直接生寶寶嗎？','No, they don’t. They lay eggs.'],['How do mammals care for their babies?','哺乳類怎麼照顧寶寶？','They feed them milk. Some big mammals stay with their babies for many years.']],
+   tip:'這段是生物知識，孩子問起時用「爸爸的細胞和媽媽的卵結合才有寶寶」簡單說明即可。'}}],
+ vocab:[['life cycle','n.','生命週期','This journey is called a life cycle.'],['produce young','phr.','繁殖後代','Many animals die before they produce young.'],['species','n.','物種','There are millions of species of animal.'],['blue whale','n.','藍鯨','The blue whale is very big.'],['backbone','n.','脊椎、背骨','Vertebrates have a backbone.'],['invertebrate','n.','無脊椎動物','Invertebrates have no backbone.'],['vertebrate','n.','脊椎動物','Vertebrates have a backbone.'],['arthropod','n.','節肢動物','Insects and spiders are arthropods.'],['mollusk','n.','軟體動物','A snail is a mollusk.'],['sponge','n.','海綿動物','A sponge is an invertebrate.'],['cnidarian','n.','刺胞動物','A jellyfish is a cnidarian.'],['echinoderm','n.','棘皮動物','A starfish is an echinoderm.'],['flatworm','n.','扁形動物','An ocean flatworm is a flatworm.'],['roundworm','n.','線形動物','A threadworm is a roundworm.'],['annelid','n.','環節動物','An earthworm is an annelid.'],['amphibian','n.','兩棲類','A frog is an amphibian.'],['reptile','n.','爬蟲類','A snake is a reptile.'],['mammal','n.','哺乳類','A lion is a mammal.'],['hummingbird','n.','蜂鳥','A hummingbird is a bird.'],['carnivore','n.','肉食性動物','Carnivores eat other animals.'],['herbivore','n.','草食性動物','Herbivores eat plants.'],['omnivore','n.','雜食性動物','Omnivores eat plants and animals.'],['predator','n.','掠食者','Animals keep safe from predators.'],['pollution','n.','污染','Pollution makes animals sick.'],['Galapagos tortoise','n.','加拉巴哥象龜','It can live for 150 years.'],['mayfly','n.','蜉蝣','An adult mayfly lives for a few hours.'],['male / female','n.','雄性／雌性','Males produce sperm, and females produce eggs.'],['fertilization','n.','受精','Sperm joins with an egg. This is fertilization.'],['give birth','phr.','生產、生下','Some animals give birth to baby animals.'],['hatch','v.','孵化','They break the egg open and come out.']],
+ acts:[
+  {tag:'課本 p.36｜Activity 1',h:'Complete the sentences.',zh:'用框裡的字完成句子。',type:'fill',bank:['vertebrates','~backbone','invertebrates','small','arthropods'],
+   ex:['Animals that have no backbone are invertebrates.','沒有脊椎的動物是無脊椎動物。'],
+   items:[['Most invertebrates are very ____.','大多數無脊椎動物都非常＿＿。',['small'],'small','小，p.4'],['The biggest group of invertebrates is the ____.','無脊椎動物最大的一群是＿＿。',['arthropods'],'arthropods','節肢動物，p.4'],['95% of the animal species in the world are ____.','世界上 95% 的動物物種是＿＿。',['invertebrates'],'invertebrates','無脊椎動物，p.4'],['Animals that have a backbone are ____.','有脊椎的動物是＿＿。',['vertebrates'],'vertebrates','脊椎動物，p.4']],
+   gtxt:'第 1 題是範例（backbone 已經劃掉）。注意拼字：invertebrates、vertebrates 結尾都要有 s。'},
+  {tag:'課本 p.36｜Activity 2',h:'Complete the chart.',zh:'完成表格：選出空格裡的類別或動物。',type:'chart',bank:['threadworm','Mammals','~Echinoderms','sponge','snail','Reptiles','Flatworms','frog','Arthropods'],
+   rows:[['Invertebrates','*Arthropods','spider'],['Invertebrates','Mollusks','*snail'],['Invertebrates','Sponges','*sponge'],['Invertebrates','Cnidarians','jellyfish'],['Invertebrates','Echinoderms','starfish'],['Invertebrates','*Flatworms','ocean flatworm'],['Invertebrates','Roundworms','*threadworm'],['Invertebrates','Annelids','earthworm'],['Vertebrates','Fish','tuna fish'],['Vertebrates','Amphibians','*frog'],['Vertebrates','*Reptiles','snake'],['Vertebrates','Birds','hummingbird'],['Vertebrates','*Mammals','lion']],
+   gtxt:'答案就是 p.5 的分類圖（頁首也有）。Echinoderms 是範例。'},
+  {tag:'課本 p.37｜Activity 3',h:'Match.',zh:'配對：每個說明選一個字。',type:'match',opts:['carnivores','invertebrates','herbivores','arthropods','omnivores','fertilization','males','reptiles','females','vertebrates'],
+   items:[['animals that eat plants and animals','植物和動物都吃的動物','omnivores'],['when sperm joins with an egg','精子和卵結合','fertilization'],['animals that have a backbone','有脊椎的動物','vertebrates'],['animals that produce sperm','製造精子的動物','males'],['animals that eat plants','吃植物的動物','herbivores'],['an important group of invertebrates','一個重要的無脊椎動物類群','arthropods'],['an important group of vertebrates','一個重要的脊椎動物類群','reptiles'],['animals that eat other animals','吃其他動物的動物','carnivores','ex'],['animals that produce eggs','製造卵子的動物','females'],['animals that have no backbone','沒有脊椎的動物','invertebrates']],
+   gtxt:'第 8 題是範例（carnivores）。第 6、7 題用「剩下的字」判斷：arthropods 是無脊椎的、reptiles 是脊椎的。'},
+  {tag:'課本 p.37｜Activity 4',h:'Answer the questions.',zh:'回答問題（請寫完整句子）。',type:'open',
+   ex:['How do scientists put animals into groups? When animals are the same in many ways.','科學家怎麼分組？同一組的動物在很多方面都相同。'],
+   items:[['Why are people dangerous for animals?','為什麼人類對動物很危險？',['hunt'],'People hunt animals. They cut down trees and build houses and roads, so animals lose their homes and their food. Pollution also makes animals sick or die.','人類會獵捕動物；砍樹、蓋房子和道路，讓動物失去家和食物；污染也會讓動物生病或死亡。（寫出 hunt 加上任一項即可）'],
+    ['How long can a Galapagos tortoise live for?','加拉巴哥象龜可以活多久？',['150'],'It can live for 150 years.','牠可以活 150 年。'],
+    ['How long does a mayfly usually live for?','蜉蝣通常活多久？',['few hours'],'An adult mayfly usually lives for just a few hours.','成年蜉蝣通常只活幾個小時。'],
+    ['Do birds and reptiles give birth to baby animals?','鳥和爬蟲類會生下動物寶寶嗎？',['no','eggs'],'No, they don’t. They lay eggs.','不會，牠們產卵。'],
+    ['How do mammals care for their babies?','哺乳類怎麼照顧寶寶？',['milk'],'They feed them milk. Some big mammals stay with their babies for many years.','牠們餵寶寶喝奶，有些大型哺乳類會陪寶寶很多年。']],
+   gtxt:'第 1 題是範例。第 1 題答案在 p.6；第 2、3 題在 p.6 的 Discover；第 4、5 題在 p.7。'}],
+ workbook:'<div class="warn"><b>課本上已寫的答案（依您上傳的照片）需要訂正：</b><ul><li>Activity 1 第 4 題：拼字要寫 <b>invertebrates</b>。</li><li>Activity 2：spider 那一格要寫 <b>Arthropods</b>（不是 snail）；Mollusks 那一格要寫 <b>snail</b>（不是 Arthropods）；sponde → <b>sponge</b>；ocean flatworm 前面要寫 <b>Flatworms</b>（不是 Reptiles）；theadworm → <b>threadworm</b>；snake 前面是 <b>Reptiles</b>、lion 前面是 <b>Mammals</b>。</li><li>Activity 3 和 4 還沒寫，可以先在網頁上練習。</li></ul><span class="hint">照片上的手寫字是我判讀的，若和課本實際不同請以課本為準。</span></div>',
+ check:['能說出 invertebrates 和 vertebrates 的差別（有沒有 backbone）','能說出脊椎動物五大類','能分辨 carnivores、herbivores、omnivores','能說出 fertilization 的意思','Activity 2 的 13 個類別能配對正確']},
+
+{id:'ch2',btn:'第 2 章 Insects',bz:'昆蟲',sub:'Chapter 2 Insects 昆蟲（課本 p.8–11；練習 p.38–39）',pic:'insects',
+ voc:{'insects':'昆蟲','species':'物種','larvae':'幼蟲（複數）','nymphs':'若蟲（複數）','hatches':'孵化','exoskeleton':'外骨骼','molting':'蛻皮','incomplete metamorphosis':'不完全變態','complete metamorphosis':'完全變態','pupa':'蛹','mate':'配偶；交配','breed':'繁殖','pheromones':'費洛蒙','camouflaged':'偽裝的'},
+ read:[
+ {page:'p.8',title:'2. Insects',zt:'昆蟲',p:[
+  ['Insects are small animals like butterflies, beetles, flies, bees, and ants. There are more than a million species of insect in the world. Many insects change in amazing ways during their life.','昆蟲是小型動物，像是蝴蝶、甲蟲、蒼蠅、蜜蜂和螞蟻。世界上有超過一百萬種昆蟲。許多昆蟲在一生中會有驚人的變化。']],
+  g:{key:'昆蟲種類超過「一百萬種」（a million species）。練習題 Activity 2 第 1 題會考：答案是 insect，不是 butterfly。昆蟲屬於第 1 章教的 arthropods（節肢動物）。',
+   gram:['複數變化：butterfly → butterflies，fly → flies（y 改 ies）。','species 單複數同形：one species、a million species。'],
+   ask:[['Name three insects.','說出三種昆蟲。','butterflies, beetles, flies, bees, ants（任三種）'],['How many species of insect are there?','昆蟲有幾種？','More than a million.']],
+   tip:'可以讓孩子在家附近找找看螞蟻、蒼蠅，用英文說出來。'}},
+ {page:'p.8',title:'Larvae and Nymphs',zt:'幼蟲與若蟲',p:[
+  ['Almost all insects start their life in an egg. The young insect grows inside the egg and then it hatches. Some baby insects, like bees, look very different from their parents. These baby insects are called larvae. Other baby insects, like locusts, look more like their parents. These baby insects are called nymphs. Larvae and nymphs are very small when they hatch.','幾乎所有昆蟲的生命都從一顆卵開始。小昆蟲在卵裡面長大，然後孵化出來。有些昆蟲寶寶，像是蜜蜂，長得和爸媽很不一樣，這種昆蟲寶寶叫做「幼蟲」。另一些昆蟲寶寶，像是蝗蟲，長得比較像爸媽，這種昆蟲寶寶叫做「若蟲」。幼蟲和若蟲剛孵化時都非常小。']],
+  g:{key:'考試重點：長得「不像」爸媽 = larva（幼蟲，例：蜜蜂）；長得「像」爸媽 = nymph（若蟲，例：蝗蟲）。',
+   gram:['larva 是單數，larvae 是複數（念作 LAR-vee）。','look different from…（和……看起來不同）；look like…（看起來像……）。'],
+   ask:[['What is a baby bee called?','蜜蜂寶寶叫什麼？','A baby bee is called a larva.'],['What is a baby locust called?','蝗蟲寶寶叫什麼？','A baby locust is called a nymph.']],
+   tip:'記憶法：nymph 的 n 想成「nearly the same（幾乎一樣）」，長得像爸媽。'}},
+ {page:'p.9',title:'Growing Up',zt:'長大',p:[
+  ['A young insect eats a lot of food and grows very quickly. It has a hard cover, called an exoskeleton. When the exoskeleton is too small for the young insect, it breaks open and comes off. A new exoskeleton grows under the old one. This is called molting.','小昆蟲吃很多食物，長得非常快。牠有一層硬硬的外殼，叫做「外骨骼」。當外骨骼對小昆蟲來說太小時，它就會裂開並脫落。新的外骨骼會在舊的下面長出來。這就叫做「蛻皮」。'],
+  ['Some insects grow wings that get bigger every time they molt. After the insect molts for the last time, it becomes an adult that can fly and produce young. This is called incomplete metamorphosis.','有些昆蟲會長出翅膀，每蛻一次皮，翅膀就變大一些。昆蟲最後一次蛻皮後，就變成會飛、能繁殖後代的成蟲。這叫做「不完全變態」。'],
+  ['Most insects change by complete metamorphosis. When the larva is ready to change into an adult, its exoskeleton comes off. Under the exoskeleton there’s a pupa – it’s like a closed case. Inside the pupa, an amazing change happens. The larva changes into an adult that looks completely different!','大多數昆蟲是經由「完全變態」來改變的。當幼蟲準備好要變成成蟲時，牠的外骨骼會脫落。外骨骼下面是一個「蛹」，它就像一個密封的盒子。在蛹裡面會發生驚人的變化：幼蟲變成一隻長得完全不一樣的成蟲！']],
+  cap:'圖片：A Grasshopper Molting 蚱蜢在蛻皮｜The Life Cycle of a Butterfly 蝴蝶的生命週期：egg → larva (caterpillar) → pupa → butterfly',
+  g:{key:'本課最重要的觀念（頁首有圖）：<br>• 不完全變態 incomplete：卵 → 若蟲（每次蛻皮翅膀變大）→ 成蟲，「沒有蛹」。<br>• 完全變態 complete：卵 → 幼蟲 → 蛹 → 成蟲，「有蛹」，長得完全不一樣。',
+   gram:['molt = 蛻皮（動詞）；molting = 蛻皮這件事。','When…, it breaks open and comes off.「當……時，它就裂開並脫落」。'],
+   ask:[['What happens to an insect’s exoskeleton when it molts?','昆蟲蛻皮時，外骨骼會怎樣？','It breaks open and comes off. A new exoskeleton grows under the old one.'],['Does a butterfly have a pupa?','蝴蝶有蛹嗎？','Yes. A butterfly changes by complete metamorphosis.']],
+   tip:'記憶法：complete（完整）＝四個階段都有，含 pupa；incomplete（不完整）＝少了 pupa 這一步。'}},
+ {page:'p.10',title:'Finding a Mate',zt:'尋找配偶',p:[
+  ['When insects become adults, they are ready to breed and produce young. First they need to find a mate. Male crickets, cicadas, and grasshoppers sing to find females that they can mate with.','昆蟲變成成蟲後，就準備好要繁殖、產下後代了。首先，牠們需要找到配偶。雄性的蟋蟀、蟬和蚱蜢會唱歌，來尋找可以交配的雌性。'],
+  ['Female butterflies and moths produce special chemicals called pheromones that have a strong smell. Male butterflies and moths can smell the pheromones from up to 2 kilometers away. They then fly toward the smell.','雌蝴蝶和雌蛾會製造一種特別的化學物質，叫做「費洛蒙」，它有很強烈的氣味。雄蝴蝶和雄蛾在遠達 2 公里外就能聞到費洛蒙，然後朝著氣味飛過去。']],
+  disc:['Male fireflies make special lights in their body. They turn these lights on and off so that female fireflies know that they are looking for a mate.','雄螢火蟲的身體會發出特別的光。牠們把光一亮一暗，讓雌螢火蟲知道牠們正在找配偶。'],
+  g:{key:'三種找配偶的方法：<br>• 唱歌 sing：蟋蟀 crickets、蟬 cicadas、蚱蜢 grasshoppers<br>• 氣味 pheromones：蝴蝶、蛾（2 公里外聞得到）<br>• 發光 lights：螢火蟲 fireflies',
+   gram:['male 雄性 / female 雌性。','so that…「為了讓……」，課本很常出現。'],
+   ask:[['How do male crickets, cicadas, and grasshoppers find a mate?','雄蟋蟀、蟬、蚱蜢怎麼找配偶？','They sing to find females that they can mate with.'],['How far away can male moths smell pheromones?','雄蛾在多遠就能聞到費洛蒙？','Up to 2 kilometers away.']],
+   tip:'fireflies 是練習題 Activity 1 第 10 題的答案。'}},
+ {page:'p.11',title:'Laying Eggs',zt:'產卵',p:[
+  ['Some insects only lay a few eggs during their life, but others lay thousands. Many insects are careful to keep their eggs safe. The cardinal beetle makes a hole in dead wood and lays her eggs inside. When the eggs hatch, you can’t see the larvae very well. Cockroaches lay their eggs in a special case, and beetle eggs are usually yellow, green, or black so that they are camouflaged. When these insect eggs hatch, the life cycle starts again!','有些昆蟲一生只產幾顆卵，有些卻產上千顆。許多昆蟲會很小心地保護自己的卵。紅翅甲蟲會在枯木上挖一個洞，把卵產在裡面。卵孵化後，你很難看清楚那些幼蟲。蟑螂把卵產在一個特別的卵鞘裡；甲蟲的卵通常是黃色、綠色或黑色，這樣就能偽裝起來。當這些昆蟲卵孵化時，生命週期就又重新開始了！']],
+  cap:'圖片：A Beetle with Her Eggs 甲蟲和牠的卵',
+  disc:['Termite queens lay up to 30,000 eggs every day!','白蟻蟻后每天可以產下多達 30,000 顆卵！'],
+  g:{key:'保護卵的方法：紅翅甲蟲把卵藏在枯木洞裡；蟑螂把卵放在特別的卵鞘（case）裡；甲蟲卵的顏色是保護色（camouflaged）。',
+   gram:['a few（幾個）vs. thousands（上千個）。','30,000 讀作 thirty thousand。練習題會考 3,000 還是 30,000，答案是 30,000。'],
+   ask:[['Where does a cardinal beetle lay her eggs?','紅翅甲蟲把卵產在哪裡？','She makes a hole in dead wood and lays her eggs inside.'],['Why are beetle eggs usually yellow, green, or black?','為什麼甲蟲卵通常是黃、綠、黑色？','So that they are camouflaged.']],
+   tip:'cardinal beetle 字面是「紅衣主教甲蟲」，因為牠是鮮紅色的，中文常叫紅翅甲蟲。'}}],
+ vocab:[['insect','n.','昆蟲','Insects are small animals.'],['species','n.','物種','There are more than a million species of insect.'],['hatch','v.','孵化','The young insect grows inside the egg and then it hatches.'],['larva (pl. larvae)','n.','幼蟲（長得不像爸媽）','Baby bees are called larvae.'],['nymph','n.','若蟲（長得像爸媽）','Baby locusts are called nymphs.'],['exoskeleton','n.','外骨骼','It has a hard cover, called an exoskeleton.'],['molt','v.','蛻皮、換殼','Insects molt when the exoskeleton is too small.'],['incomplete metamorphosis','n.','不完全變態（沒有蛹）','A locust changes by incomplete metamorphosis.'],['complete metamorphosis','n.','完全變態（有蛹）','Most insects change by complete metamorphosis.'],['pupa','n.','蛹','Under the exoskeleton there’s a pupa.'],['caterpillar','n.','毛毛蟲（蝴蝶的幼蟲）','A butterfly larva is called a caterpillar.'],['mate','n./v.','配偶；交配','First they need to find a mate.'],['breed','v.','繁殖','They are ready to breed.'],['pheromone','n.','費洛蒙','Female moths produce pheromones.'],['locust / grasshopper','n.','蝗蟲／蚱蜢','A baby locust is called a nymph.'],['cricket / cicada','n.','蟋蟀／蟬','Male crickets and cicadas sing.'],['firefly (pl. fireflies)','n.','螢火蟲','Male fireflies make special lights.'],['termite','n.','白蟻','Termite queens lay up to 30,000 eggs every day.'],['cockroach','n.','蟑螂','Cockroaches lay their eggs in a special case.'],['beetle','n.','甲蟲','Beetle eggs are yellow, green, or black.'],['camouflaged','adj.','偽裝的、有保護色的','The eggs are camouflaged.']],
+ acts:[
+  {tag:'課本 p.38｜Activity 1',h:'Complete the puzzle.',zh:'完成填字，再寫出秘密單字。',type:'fill',
+   items:[['An insect larva changes into an adult inside a ____.','昆蟲幼蟲在＿＿裡變成成蟲。',['pupa'],'pupa','蛹，p.9'],['A baby insect ____ from an egg.','昆蟲寶寶從卵裡＿＿。',['hatches','hatch'],'hatches','孵化，p.8（主詞是單數，所以加 es）'],['Insects have a hard cover called an ____.','昆蟲有一層硬殼叫做＿＿。',['exoskeleton'],'exoskeleton','外骨骼，p.9'],['____ are baby insects that look very different from their parents.','＿＿是長得和爸媽很不一樣的昆蟲寶寶。',['larvae'],'larvae','幼蟲（複數），p.8'],['____ lay their eggs in a special case.','＿＿把卵產在特別的卵鞘裡。',['cockroaches'],'cockroaches','蟑螂，p.11'],['Insects ____ when their exoskeleton becomes too small.','當外骨骼變太小時，昆蟲會＿＿。',['molt'],'molt','蛻皮，p.9'],['____ is when a larva or nymph changes into an adult insect.','＿＿是幼蟲或若蟲變成成蟲的過程。',['metamorphosis'],'metamorphosis','變態，p.9'],['____ are baby insects that often look like their parents.','＿＿是常常長得像爸媽的昆蟲寶寶。',['nymphs'],'nymphs','若蟲（複數），p.8'],['A butterfly larva is called a ____.','蝴蝶的幼蟲叫做＿＿。',['caterpillar'],'caterpillar','毛毛蟲，p.9 圖'],['____ turn on lights in their body when they are looking for a mate.','＿＿找配偶時會讓身體發光。',['fireflies'],'fireflies','螢火蟲，p.10'],['The secret word is:','秘密單字是：',['exoskeleton'],'exoskeleton','答案本給的秘密單字。若課本格子數和字母數對不上，以老師課堂說明為準。']],
+   gtxt:'這題考本課最重要的 10 個單字。拼字要完全正確，特別注意複數：larvae、nymphs、cockroaches、fireflies。'},
+  {tag:'課本 p.39｜Activity 2',h:'Circle the correct words.',zh:'圈出正確的字。',type:'choice',
+   items:[['There are more than a million species of','insect','butterfly',0,'世界上有超過一百萬種「昆蟲」。'],['Most insects start their life in','a pupa','an egg',1,'大多數昆蟲的生命從「卵」開始。'],['During ___ metamorphosis, an insect becomes more like an adult every time it molts.','complete','incomplete',1,'「不完全變態」時，昆蟲每蛻一次皮就更像成蟲。'],['During ___ metamorphosis, an insect changes into an adult inside a pupa.','complete','incomplete',0,'「完全變態」時，昆蟲在蛹裡變成成蟲。'],['Termite queens can lay up to ___ eggs every day.','3,000','30,000',1,'白蟻蟻后每天可產多達 30,000 顆卵。']],
+   gtxt:'第 3、4 題最容易混淆：看到 molts（每次蛻皮更像成蟲）選 incomplete；看到 pupa（蛹）選 complete。'},
+  {tag:'課本 p.39｜Activity 3',h:'Answer the questions.',zh:'回答問題（請寫完整句子）。',type:'open',
+   items:[['What is a baby bee called?','蜜蜂寶寶叫什麼？',['larva'],'A baby bee is called a larva.','蜜蜂寶寶叫做幼蟲。'],['What is a baby locust called?','蝗蟲寶寶叫什麼？',['nymph'],'A baby locust is called a nymph.','蝗蟲寶寶叫做若蟲。'],['What happens to an insect’s exoskeleton when it molts?','昆蟲蛻皮時，外骨骼會怎樣？',['break','off'],'It breaks open and comes off. A new exoskeleton grows under the old one.','它會裂開並脫落，新的外骨骼在舊的下面長出來。'],['How do male crickets, cicadas, and grasshoppers find a mate?','雄蟋蟀、蟬、蚱蜢怎麼找配偶？',['sing'],'They sing to find females that they can mate with.','牠們唱歌來尋找可以交配的雌性。'],['Where does a cardinal beetle lay her eggs?','紅翅甲蟲把卵產在哪裡？',['dead wood','hole'],'She makes a hole in dead wood and lays her eggs inside.','她在枯木上挖洞，把卵產在裡面。'],['Why are beetle eggs usually yellow, green, or black?','為什麼甲蟲卵通常是黃、綠、黑色？',['camouflage'],'So that they are camouflaged.','為了偽裝（保護色），不被發現。']],
+   gtxt:'寫句子的訣竅：把題目改成答案的開頭。例如 What is a baby bee called? → A baby bee is called a larva.'}],
+ check:['能說出 larva 和 nymph 的差別','能說出完全變態四階段：egg → larva → pupa → adult','能說出三種昆蟲找配偶的方法','Activity 1 的 10 個單字拼字正確']}
+];
+
+/* ---------- render ---------- */
+let L=LESSONS[0],ans={};
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
+const hi=t=>{let s=esc(t);Object.keys(L.voc).sort((a,b)=>b.length-a.length).forEach(w=>{s=s.replace(new RegExp('\\b('+w+')\\b(?![^<]*>)','i'),'<span class="k" data-w="$1" title="'+L.voc[w]+'">$1</span>')});return s};
+const P=(en,zh)=>`<div class="p"><div class="en">${say(en)}<span>${hi(en)}</span></div><div class="zh">${esc(zh)}</div></div>`;
+const spk=w=>w.replace(/\(.*?\)/g,'').replace(' / ',', ');
+const bank=b=>b?`<div class="bank">${b.map(w=>w[0]==='~'?`<span><s>${esc(w.slice(1))}</s></span>`:`<span>${esc(w)}</span>`).join('')}</div>`:'';
+const sel=(id,opts)=>`<select class="fill" id="${id}"><option value="">選一個…</option>${opts.map(o=>`<option${ans[id]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const txt=(id,area)=>area?`<textarea class="fill" id="${id}" spellcheck="false">${esc(ans[id]||'')}</textarea>`:`<input class="fill" id="${id}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(ans[id]||'')}">`;
+const exl=e=>e?`<p class="ex">Example：${esc(e[0])}<span class="zhw">（${esc(e[1])}）</span></p>`:'';
+
+function actKid(a,n){const id=i=>`${L.id}-${n}-${i}`;let h='';
+ if(a.type==='fill')h=a.items.map((q,i)=>`<div class="q"><div><span class="n">${i+(a.ex?2:1)}.</span>${esc(q[0])}</div><div class="zh">${esc(q[1])}</div>${txt(id(i))}<span class="mark" id="m-${id(i)}"></span></div>`).join('');
+ if(a.type==='choice')h=a.items.map((q,i)=>`<div class="q" id="q-${id(i)}"><span class="n">${i+1}.</span>${esc(q[0])} ${[0,1].map(k=>`<button class="opt${ans[id(i)]===k?' pick':''}" data-id="${id(i)}" data-k="${k}">${esc(q[k+1])}</button>`).join('')}<span class="mark" id="m-${id(i)}"></span></div>`).join('');
+ if(a.type==='chart'){const words=a.bank.filter(w=>w[0]!=='~');let last='';
+  h=`<div class="scroll"><table class="chart"><tbody>${a.rows.map((r,i)=>{const head=r[0]!==last?`<tr><th colspan="2">${r[0]}</th></tr>`:'';last=r[0];const cell=c=>c[0]==='*'?`${sel(id(i),words)}<span class="mark" id="m-${id(i)}"></span>`:esc(c);return head+`<tr><td>${cell(r[1])}</td><td>${cell(r[2])}</td></tr>`}).join('')}</tbody></table></div>`}
+ if(a.type==='match')h=a.items.map((q,i)=>q[3]?`<div class="q ex"><span class="n">${i+1}.</span>${esc(q[0])} → ${esc(q[2])}（範例）</div>`:`<div class="q"><div><span class="n">${i+1}.</span>${esc(q[0])}</div><div class="zh">${esc(q[1])}</div>${sel(id(i),a.opts)}<span class="mark" id="m-${id(i)}"></span></div>`).join('');
+ if(a.type==='open')h=a.items.map((q,i)=>`<div class="q"><div><span class="n">${i+(a.ex?2:1)}.</span>${esc(q[0])} <button class="say" style="display:inline-grid;vertical-align:middle" data-t="${esc(q[0])}" aria-label="播放題目">${ICON}</button></div><div class="zh">${esc(q[1])}</div>${txt(id(i),1)}<span class="mark" id="m-${id(i)}"></span><div class="model" id="md-${id(i)}">參考答案：<b>${esc(q[3])}</b><br><span class="hint">${esc(q[4])}</span></div></div>`).join('')+'<p class="hint">句子題會檢查有沒有寫到關鍵字，再顯示參考答案。請家長對照確認拼字和句子是否完整。</p>';
+ return `<div class="kid"><span class="tag">${a.tag}</span><h2>${a.h}</h2><p class="zh">${a.zh}</p>${bank(a.bank)}${exl(a.ex)}${h}<div class="row"><button class="btn" data-chk="${n}">批改</button><span class="score" id="s-${L.id}-${n}"></span></div></div>`}
+function actAns(a){
+ if(a.type==='fill')return `<ul>${a.items.map((q,i)=>`<li><b>${i+(a.ex?2:1)}. ${esc(q[3])}</b>：${esc(q[4])}</li>`).join('')}</ul>`;
+ if(a.type==='choice')return `<ul>${a.items.map((q,i)=>`<li><b>${i+1}. ${esc(q[q[3]+1])}</b>：${esc(q[4])}</li>`).join('')}</ul>`;
+ if(a.type==='chart')return `<ul>${a.rows.filter(r=>r.join().includes('*')).map(r=>`<li>${esc(r[1].replace('*',''))} — ${esc(r[2].replace('*',''))}</li>`).join('')}</ul>`;
+ if(a.type==='match')return `<ul>${a.items.map((q,i)=>`<li><b>${i+1}. ${esc(q[2])}</b>：${esc(q[1])}</li>`).join('')}</ul>`;
+ return a.items.map((q,i)=>`<div class="ask"><b>${i+(a.ex?2:1)}. ${esc(q[3])}</b><br>${esc(q[4])}</div>`).join('')}
+
+function render(){
+ ans=store.get('ans-'+L.id,{});
+ document.getElementById('lsel').innerHTML=LESSONS.map(x=>`<button class="lbtn" data-l="${x.id}" aria-pressed="${x===L}">${x.btn}<small>${x.bz}</small></button>`).join('');
+ document.getElementById('lsub').textContent=L.sub;
+ document.getElementById('cycle').innerHTML=PIC[L.pic];
+ document.getElementById('p-read').innerHTML=L.read.map(s=>`
+<div class="sec">
+ <div class="kid"><span class="tag">課本 ${s.page}</span><h2>${s.title} <span class="zhw" style="font-size:20px;color:var(--soft)">${s.zt}</span></h2>
+  ${s.p.map(x=>P(x[0],x[1])).join('')}
+  ${s.cap?`<p class="hint">${esc(s.cap)}</p>`:''}
+  ${s.disc?`<div class="disc"><div class="lbl">Discover! 探索一下</div>${P(s.disc[0],s.disc[1])}</div>`:''}
+ </div>
+ <div class="guide"><span class="tag">家長手冊</span><h3>這段在講什麼</h3><p class="p">${s.g.key}</p>
+  <h3>文法與單字小提醒</h3><ul>${s.g.gram.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h3>可以這樣問孩子</h3>${s.g.ask.map(a=>`<div class="ask"><div class="en">${say(a[0])}<span><b>${esc(a[0])}</b><br>${esc(a[1])}</span></div><div class="a">參考答案：${esc(a[2])}</div></div>`).join('')}
+  <p class="hint" style="margin-top:10px">${esc(s.g.tip)}</p></div>
+</div>`).join('');
+ document.getElementById('p-vocab').innerHTML=`
+<div class="sec">
+ <div class="kid"><span class="tag">生字 ${L.vocab.length} 個</span><h2>Vocabulary</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th></th><th>English</th><th>詞性</th><th class="zhw">中文</th></tr></thead><tbody>
+  ${L.vocab.map(v=>`<tr><td><button class="say" data-t="${esc(spk(v[0]))}" aria-label="播放 ${esc(v[0])}">${ICON}</button></td><td><b>${esc(v[0])}</b><div class="hint">${esc(v[3])}</div></td><td>${v[1]}</td><td class="zhw">${esc(v[2])}</td></tr>`).join('')}
+  </tbody></table></div></div>
+ <div class="guide"><span class="tag">家長手冊</span><h3>生字小考：看中文選英文</h3>
+  <p class="hint">讓孩子點選答案，或您念中文、孩子說英文。</p><div id="vquiz"></div>
+  <h3 style="margin-top:20px">背誦建議</h3><ul><li>每天 10 分鐘：先點喇叭聽，再讓孩子跟讀三次。</li><li>單複數變化常考，要特別練。</li><li>考前把「顯示中文翻譯」關掉，請孩子看英文說中文意思。</li></ul></div>
+</div>`;
+ vq={right:0,total:0};vround();
+ document.getElementById('p-prac').innerHTML=L.acts.map((a,n)=>`<div class="sec">${actKid(a,n)}<div class="guide"><span class="tag">家長手冊</span><h3>${a.tag.split('｜')[1]} 答案與講解</h3><p>${esc(a.gtxt)}</p><details class="ans"><summary>顯示答案（請先讓孩子自己寫）</summary>${actAns(a)}</details>${n===0&&L.workbook?L.workbook:''}${n===L.acts.length-1?`<h3 style="margin-top:16px">考前檢查表</h3><ul>${L.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div></div>`).join('')+
+  `<div class="row" style="justify-content:flex-end"><span class="score" id="tot"></span><button class="btn alt" id="reset">清除本章作答</button></div>`;
+ res={};
+}
+let vq={right:0,total:0},res={};
+function vround(){const box=document.getElementById('vquiz');if(!box)return;const V=L.vocab;const order=V.map((_,i)=>i).sort(()=>Math.random()-.5);const a=order[0];const opts=order.slice(0,4).sort(()=>Math.random()-.5);
+ box.innerHTML=`<div class="vq">${esc(V[a][2])}</div><div>${opts.map(o=>`<button class="opt" data-o="${o}" data-a="${a}">${esc(V[o][0])}</button>`).join('')}</div><p class="score" id="vs">答對 ${vq.right} / ${vq.total}</p>`}
+document.getElementById('p-vocab').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const ok=b.dataset.o===b.dataset.a;vq.total++;if(ok)vq.right++;
+ document.querySelectorAll('#vquiz .opt').forEach(x=>{x.disabled=true;if(x.dataset.o===x.dataset.a)x.classList.add('ok')});if(!ok)b.classList.add('bad');speak(spk(L.vocab[+b.dataset.a][0]));
+ document.getElementById('vs').textContent=`答對 ${vq.right} / ${vq.total}`;setTimeout(vround,1300)});
+
+const save=()=>store.set('ans-'+L.id,ans);
+const setM=(id,ok)=>{const m=document.getElementById('m-'+id);if(m){m.textContent=ok?'✓':'✗';m.className='mark '+(ok?'ok':'bad')}const el=document.getElementById(id);if(el&&el.classList.contains('fill'))el.className='fill '+(ok?'ok':'bad')};
+function chk(n){const a=L.acts[n];let r=0,t=0;const id=i=>`${L.id}-${n}-${i}`;
+ const items=a.type==='chart'?a.rows:a.items;
+ items.forEach((q,i)=>{let ok;
+  if(a.type==='fill')ok=q[2].includes(norm(ans[id(i)]||''));
+  else if(a.type==='choice'){ok=ans[id(i)]===q[3];document.querySelectorAll(`#q-${id(i)} .opt`).forEach(b=>{b.classList.remove('ok','bad');if(+b.dataset.k===ans[id(i)])b.classList.add(ok?'ok':'bad')})}
+  else if(a.type==='chart'){const c=[q[1],q[2]].find(x=>x[0]==='*');if(!c)return;ok=ans[id(i)]===c.slice(1)}
+  else if(a.type==='match'){if(q[3])return;ok=ans[id(i)]===q[2]}
+  else{const v=norm(ans[id(i)]||'');ok=v.split(' ').length>=3&&q[2].every(k=>v.includes(k));document.getElementById('md-'+id(i)).classList.add('on')}
+  setM(id(i),ok);r+=ok;t++});
+ res[n]=[r,t];logScore(n,r,t);document.getElementById(`s-${L.id}-${n}`).textContent=`${r} / ${t} 題正確`+(r===t?'，太棒了！':'');
+ const all=Object.values(res).reduce((x,y)=>[x[0]+y[0],x[1]+y[1]],[0,0]);document.getElementById('tot').textContent=`目前總分：${all[0]} / ${all[1]}`}
+const pr=document.getElementById('p-prac');
+pr.addEventListener('input',e=>{if(e.target.id){ans[e.target.id]=e.target.value;save()}});
+pr.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){ans[e.target.id]=e.target.value;save()}});
+pr.addEventListener('click',e=>{const o=e.target.closest('.opt[data-id]');if(o){const q=o.dataset.id;ans[q]=+o.dataset.k;save();document.querySelectorAll(`#q-${q} .opt`).forEach(b=>b.classList.toggle('pick',b===o));document.getElementById('m-'+q).textContent='';return}
+ const c=e.target.closest('[data-chk]');if(c)chk(+c.dataset.chk);
+ if(e.target.id==='reset'){if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='再按一次確認清除';return}
+  ans={};save();render();}});
+
+
+/* ---------- learning log ---------- */
+const LOGK='log';
+let LOG=store.get(LOGK,{s:[],q:[]});
+const now=()=>Date.now();
+const sess={id:now(),start:now(),end:now(),sec:{}};
+LOG.s.push(sess);
+let lastAct=now();
+['click','keydown','scroll','input','touchstart'].forEach(ev=>addEventListener(ev,()=>{lastAct=now()},{passive:true}));
+const saveLog=()=>{if(LOG.s.length>2000)LOG.s=LOG.s.slice(-2000);if(LOG.q.length>3000)LOG.q=LOG.q.slice(-3000);LOG.s=LOG.s.filter(x=>x===sess||Object.values(x.sec).reduce((a,b)=>a+b,0)>=30);store.set(LOGK,LOG)};
+const ticker=setInterval(()=>{if(document.visibilityState==='visible'&&now()-lastAct<180000){sess.sec[L.id]=(sess.sec[L.id]||0)+15;sess.end=now();saveLog();if(document.getElementById('p-log').classList.contains('on'))drawLog()}},15000);
+function logScore(n,r,t){LOG.q.push({t:now(),l:L.id,a:n,r,n:t});saveLog()}
+const pad=x=>String(x).padStart(2,'0');
+const dkey=t=>{const d=new Date(t);return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const hm=t=>{const d=new Date(t);return `${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const mins=s=>s<60?'不到 1 分鐘':Math.round(s/60)+' 分鐘';
+const GAP=[1,2,4,7,14,30];
+function lessonStat(id){
+ const ss=LOG.s.filter(x=>(x.sec[id]||0)>=60);
+ const days=[...new Set(ss.map(x=>dkey(x.start)))].sort();
+ const total=LOG.s.reduce((a,x)=>a+(x.sec[id]||0),0);
+ const qs=LOG.q.filter(x=>x.l===id);
+ const latest={};qs.forEach(x=>{latest[x.a]=x});
+ const lv=Object.values(latest);const pct=lv.length?Math.round(100*lv.reduce((a,x)=>a+x.r,0)/lv.reduce((a,x)=>a+x.n,0)):null;
+ let next=null;if(days.length){const last=new Date(days[days.length-1]+'T00:00');let g=GAP[Math.min(days.length-1,GAP.length-1)];if(pct!==null&&pct<80)g=1;next=new Date(last.getTime()+g*864e5)}
+ return {days,total,qs,latest,pct,next}}
+function drawLog(){
+ const box=document.getElementById('p-log');const today=new Date(dkey(now())+'T00:00');
+ const cards=LESSONS.map(x=>{const st=lessonStat(x.id);let due='還沒開始複習';
+  if(st.next){const d=Math.round((st.next-today)/864e5);due=d<=0?'今天該複習了':`${st.next.getMonth()+1}/${st.next.getDate()}（再 ${d} 天）`}
+  return `<div class="kid" style="margin-bottom:16px"><h2>${esc(x.btn)}</h2><div class="stats">
+   <div class="stat"><b>${st.days.length}</b>複習天數</div><div class="stat"><b>${Math.round(st.total/60)}</b>累計分鐘</div>
+   <div class="stat"><b>${st.pct===null?'—':st.pct+'%'}</b>最近一次練習正確率</div><div class="stat"><b class="due" style="font-size:20px">${due}</b>建議下次複習</div></div>
+   ${st.days.length?`<p class="hint">複習過的日子：${st.days.map(d=>d.slice(5).replace('-','/')).join('、')}</p>`:''}
+   ${Object.keys(st.latest).length?`<div class="scroll"><table><thead><tr><th>練習</th><th class="num">最近成績</th><th class="num">做過次數</th><th class="num">最好成績</th></tr></thead><tbody>${x.acts.map((a,i)=>{const all=st.qs.filter(q=>q.a===i);if(!all.length)return `<tr><td>${esc(a.tag.split('｜')[1])}</td><td class="num">還沒做</td><td class="num">0</td><td class="num">—</td></tr>`;const l=st.latest[i];const best=Math.max(...all.map(q=>q.r/q.n));return `<tr><td>${esc(a.tag.split('｜')[1])}</td><td class="num">${l.r} / ${l.n}</td><td class="num">${all.length}</td><td class="num">${Math.round(best*100)}%</td></tr>`}).join('')}</tbody></table></div>`:''}
+  </div>`}).join('');
+ const rows=LOG.s.filter(x=>Object.values(x.sec).reduce((a,b)=>a+b,0)>=30).slice().reverse().slice(0,60).map(x=>{const tot=Object.values(x.sec).reduce((a,b)=>a+b,0);const ls=LESSONS.filter(l=>x.sec[l.id]).map(l=>l.btn.split(' ').slice(0,3).join(' ')).join('、');const q=LOG.q.filter(y=>y.t>=x.start&&y.t<=x.end+20000);return `<tr><td>${dkey(x.start).slice(5).replace('-','/')}</td><td>${hm(x.start)}–${hm(x.end)}</td><td class="num">${mins(tot)}</td><td>${esc(ls)}</td><td class="num">${q.length?q.length+' 次':'—'}</td></tr>`}).join('');
+ box.innerHTML=`<div class="sec"><div>${cards}
+  <div class="kid"><h2>每次複習紀錄</h2><p class="hint">只算孩子真的在操作的時間（3 分鐘沒動作就暫停計時），少於 30 秒的不記錄。</p>
+  ${rows?`<div class="scroll"><table><thead><tr><th>日期</th><th>時間</th><th class="num">時長</th><th>課次</th><th class="num">批改</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p>目前還沒有紀錄。孩子開始讀課文或做練習後，這裡就會出現。</p>'}
+  <div class="row"><button class="btn alt" id="lg-csv">匯出紀錄（CSV）</button><button class="btn alt" id="lg-clr">清除所有紀錄</button></div><textarea id="csv" class="fill" readonly></textarea></div></div>
+ <div class="guide"><span class="tag">家長手冊</span><h3>怎麼看這頁</h3><ul><li><b>複習天數</b>：同一天讀超過 1 分鐘算一天。</li><li><b>建議下次複習</b>：依「越複習、間隔越長」的原則：第 1 次後隔 1 天、再隔 2 天、4 天、7 天、14 天、30 天。若最近一次練習正確率低於 80%，就建議隔天再複習。</li><li><b>最近成績</b>：每大題最後一次按「批改」的結果。</li></ul>
+ <h3>紀錄存在哪裡</h3><p>紀錄只存在<b>這台裝置的這個瀏覽器</b>裡。換手機、換電腦、換瀏覽器，或清除瀏覽器資料，紀錄就看不到了。建議固定用同一台裝置複習，並偶爾按「匯出紀錄」備份。</p></div></div>`;
+ document.getElementById('lg-csv').onclick=()=>{const lines=['日期,開始,結束,分鐘,課次'];LOG.s.forEach(x=>{const tot=Object.values(x.sec).reduce((a,b)=>a+b,0);if(tot>=30)lines.push([dkey(x.start),hm(x.start),hm(x.end),Math.round(tot/60),Object.keys(x.sec).join(' ')].join(','))});lines.push('','時間,課次,練習,答對,題數');LOG.q.forEach(q=>lines.push([dkey(q.t)+' '+hm(q.t),q.l,'Activity '+(q.a+1),q.r,q.n].join(',')));const csv=lines.join('\n');
+  const ta=document.getElementById('csv');ta.style.display='block';ta.value=csv;ta.select();
+  try{navigator.clipboard.writeText(csv).then(()=>{document.getElementById('lg-csv').textContent='已複製，也可從下面框框複製'},()=>{})}catch(e){}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='學習紀錄-'+dkey(now())+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+ document.getElementById('lg-clr').onclick=e=>{const b=e.target;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='再按一次確認清除';return}LOG={s:[sess],q:[]};sess.sec={};store.set(LOGK,LOG);drawLog()};
+}
+
+/* ---------- global ---------- */
+document.body.addEventListener('click',e=>{const s=e.target.closest('.say');if(s)speak(s.dataset.t);const k=e.target.closest('.k');if(k)speak(k.dataset.w);
+ const lb=e.target.closest('.lbtn');if(lb){L=LESSONS.find(x=>x.id===lb.dataset.l)||LESSONS[0];store.set('lesson',L.id);render();if(document.getElementById('p-log').classList.contains('on'))drawLog()}});
+const tabs=[...document.querySelectorAll('.tab')];
+function show(p){if(!['read','vocab','prac','log'].includes(p))p='read';if(p==='log')drawLog();tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));store.set('tab',p)}
+tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.p);window.scrollTo({top:document.querySelector('.bar').offsetTop})}));
+L=LESSONS.find(x=>x.id===store.get('lesson','ch1'))||LESSONS[0];
+render();show(store.get('tab','read'));
+const cz=document.getElementById('c-zh'),cg=document.getElementById('c-guide');
+cz.checked=store.get('zh',true);cg.checked=store.get('guide',true);
+const apply=()=>{document.body.classList.toggle('nozh',!cz.checked);document.body.classList.toggle('kidonly',!cg.checked);store.set('zh',cz.checked);store.set('guide',cg.checked)};
+cz.addEventListener('change',apply);cg.addEventListener('change',apply);apply();
+}
+</script>
+</body>
+</html>
