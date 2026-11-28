@@ -718,7 +718,7 @@ MORE.ch8={apages:'p.50–51',
 for(const k in MORE)Object.assign(BOOK5.find(x=>x.id===k),MORE[k],{ready:true});
 BOOK5.find(x=>x.id==='ch1').acts.push(
  {tag:'老師學習單｜Life Cycles ①',h:'Label the life cycles. (1–12)',zh:'學習單上半部：寫出每個階段的名稱。可以用右邊 Color Key 裡的字。',type:'fill',
-  bank:['egg','larva (caterpillar)','pupa (chrysalis)','adult butterfly','tadpole','froglet','frog','turtle eggs','baby turtle','adult turtle'],
+  bank:['egg','larva (caterpillar)','pupa (chrysalis)','adult butterfly','tadpole','froglet','frog','turtle eggs','baby turtle','young turtle','adult turtle'],
   items:[
    ['🦋 Butterfly – box 1: tiny round eggs on a leaf','蝴蝶第 1 格：葉子上一顆顆小小的圓東西',['egg','eggs','butterfly egg','butterfly eggs'],'egg(s)','卵。蝴蝶媽媽把卵產在葉子上。'],
    ['🦋 Butterfly – box 2: a long, hungry baby that eats leaves','蝴蝶第 2 格：長長的、一直吃葉子的寶寶',['larva','caterpillar','larva caterpillar','a caterpillar','a larva'],'larva (caterpillar)','幼蟲（毛毛蟲）。寫 larva 或 caterpillar 都對。'],
@@ -729,9 +729,10 @@ BOOK5.find(x=>x.id==='ch1').acts.push(
    ['🐸 Frog – box 7: it has legs AND a tail','青蛙第 7 格：有腳也還有尾巴',['froglet','a froglet'],'froglet','幼蛙（長出腳、尾巴還沒消失）。'],
    ['🐸 Frog – box 8: no tail, sits on a rock','青蛙第 8 格：沒有尾巴、坐在石頭上',['frog','adult frog','a frog','an adult frog'],'(adult) frog','成蛙。'],
    ['🐢 Turtle – box 9: eggs in a sand nest','海龜第 9 格：沙堆裡的蛋',['turtle eggs','turtle egg','eggs','egg'],'turtle eggs','海龜蛋。海龜把蛋埋在沙灘裡。'],
-   ['🐢 Turtle – box 10: a baby coming out of the egg','海龜第 10 格：剛從蛋裡爬出來的寶寶',['baby turtle','hatchling','a baby turtle','a hatchling','baby turtles'],'baby turtle','小海龜（也可以寫 hatchling）。學習單上沒有第 11 格，直接跳到 12。'],
+   ['🐢 Turtle – box 10: a baby coming out of the egg','海龜第 10 格：剛從蛋裡爬出來的寶寶',['baby turtle','hatchling','a baby turtle','a hatchling','baby turtles'],'baby turtle','小海龜（也可以寫 hatchling）。'],
+   ['🐢 Turtle – box 11: (not printed on the sheet) a young turtle growing bigger in the ocean','海龜第 11 格（學習單漏印）：在海裡慢慢長大的年輕海龜',['young turtle','juvenile','juvenile turtle','a young turtle','teenage turtle','young sea turtle'],'young turtle (juvenile)','年輕的海龜（juvenile 幼年期）。海龜的生命週期是：蛋 → 小海龜 → 年輕海龜 → 成年海龜。'],
    ['🐢 Turtle – box 12: a big turtle swimming','海龜第 12 格：在游泳的大海龜',['adult turtle','turtle','sea turtle','an adult turtle','adult sea turtle'],'adult turtle','成年海龜。']],
-  gtxt:'蝴蝶是「完全變態」：卵 → 幼蟲 → 蛹 → 成蟲，四個樣子都不一樣。青蛙要經過蝌蚪、幼蛙才變成青蛙。海龜和爬蟲類一樣，小海龜一出生就長得像大海龜，只是比較小。學習單上沒有第 11 格。'},
+  gtxt:'蝴蝶是「完全變態」：卵 → 幼蟲 → 蛹 → 成蟲，四個樣子都不一樣。青蛙要經過蝌蚪、幼蛙才變成青蛙。海龜和爬蟲類一樣，小海龜一出生就長得像大海龜，只是比較小。學習單上的圖漏印了第 11 格（10 和 12 之間），這裡補上「年輕海龜 young turtle」，讓 1–20 題都齊全。'},
  {tag:'老師學習單｜Life Cycles ②',h:'Find and Color: name the animals. (13–20)',zh:'學習單下半部：寫出每隻動物的英文名字。',type:'fill',
   bank:['bird','tiger','snake','fish','snail','spider','dragonfly','lion'],
   items:[
