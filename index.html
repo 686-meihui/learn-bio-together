@@ -154,6 +154,10 @@ details.ans>summary{cursor:pointer;font-weight:700;color:var(--skyink);min-heigh
 .wrongonly .q.isok,.wrongonly tr.isok{display:none}
 .wrongonly .q.ex{display:none}
 .btn.warn2{background:var(--or);color:#fff;border-color:var(--or)}
+.embed{margin-bottom:16px;border:2px solid var(--leaf);border-radius:16px;padding:10px 12px;background:var(--leafbg)}
+.embed .ifr:not(:empty){margin-top:8px}
+#p-vocab.wwon .vcover{display:none}
+.ifr{max-width:500px}.ifr iframe{display:block;width:100%;max-width:100%;aspect-ratio:500/380;height:auto;border:0;border-radius:12px;background:var(--bg)}
 .mini.go{background:var(--leaf);color:#fff;border-color:var(--leaf)}
 #p-prac .wp .mark{margin-left:auto}
 .cues li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--card)}
@@ -809,6 +813,8 @@ BOOK5.find(x=>x.id==='ch1').acts.push(
   gtxt:'句子順序和範文一樣，九句連起來就是整篇作文。提示孩子：句子第一個字的開頭是大寫，最後一個字後面有句點。每排好一句就按「批改這句」，排錯會顯示正確句子，按「重排這句」馬上再排一次。九句都對再進第二關。'},
  {tag:'老師寫作作業｜第二關：背誦打字',h:'Level 2: Write each sentence from memory.',zh:'看圖片，把每一句背出來，用打字或平板鍵盤的語音輸入寫。每寫完一句就按「批改這句」，全部字都對才過關，錯了可以馬上改或重寫。',type:'recite',items:P,
   gtxt:'這一格預設用平板鍵盤，可以按鍵盤上的麥克風念出來，語音轉成文字（像「上傳」一樣），或從別的地方貼上。每寫完一句就按「批改這句」：綠色是寫對的字，紅色是漏掉或寫錯的字，要每個字都對才過關（大小寫和標點不扣分）。錯了可以直接改，或按「重寫這句」清空重來。卡住時先按「💡 第一個字母」，真的想不起來再按「👀 偷看 5 秒」。九句都過關後，可以請孩子不看圖，把整篇念一次給您聽。語音輸入常見問題：句點、逗號要念 period、comma；metamorphosis、chrysalis 這種長字常被聽錯，請孩子念完檢查一下再批改。'});})();
+
+BOOK5.find(x=>x.id==='ch1').embeds=[{t:'🎮 單字遊戲（Wordwall）',h:'媽媽做的線上單字練習（需要網路）。按「開始遊戲」後，下面的單字表會先收起來，玩完再按「結束遊戲」。',src:'https://wordwall.net/embed/636f1dca9ea84751b08f46ae69d79286?themeId=1&templateId=22&fontStackId=0'}];
 const BOOK4=[
 {id:'o0',no:1,lab:'Introduction',t:'Introduction',zt:'導論',pages:'p.3',apages:'',col:'#0369a1',art:'🌊',genre:'Ocean Life · Introduction',ready:true,
  note:'課本導論這一頁沒有練習題。（三）練習題是依照 p.3 自編的小練習，幫孩子先熟悉海洋的名字。',
@@ -1357,7 +1363,7 @@ let fc=0,vq=null;
 function zy(t){const a=(typeof ZY!=='undefined')&&ZY[t];if(!a)return esc(t);return a.map(([c,z])=>z?`<ruby>${esc(c)}<rt>${z}</rt></ruby>`:esc(c)).join('')}
 function drawVocab(){
  const V=L.vocab;fc=0;vq=null;
- $('p-vocab').innerHTML=`<div class="sec"><div class="kid"><div class="vlist"><span class="tag">重要單字 ${V.length} 個</span><h2>Key Words</h2><p class="hint">點圖片或喇叭聽發音。<span class="vtag t" style="position:static">標題</span> 是課文大小標題，<span class="vtag" style="position:static">考</span> 是練習題會考的字。</p>
+ $('p-vocab').innerHTML=`<div class="sec"><div class="kid">${(L.embeds||[]).map((e,k)=>`<div class="embed"><div class="row"><b>${esc(e.t)}</b><button class="btn" data-ww="${k}">▶ 開始遊戲</button><button class="btn alt" data-wwend hidden>結束遊戲，看單字表</button></div><p class="hint">${esc(e.h||'')}</p><div class="ifr" id="ww-${k}"></div></div>`).join('')}<div class="vlist"><span class="tag">重要單字 ${V.length} 個</span><h2>Key Words</h2><p class="hint">點圖片或喇叭聽發音。<span class="vtag t" style="position:static">標題</span> 是課文大小標題，<span class="vtag" style="position:static">考</span> 是練習題會考的字。</p>
   <div class="vgrid">${V.map((v,i)=>`<div class="vc">${v[6]?`<span class="vtag ${v[6]==='T'?'t':''}">${v[6]==='T'?'標題':'考'}</span>`:''}<div class="pic" data-t="${esc(spk(v[0]))}">${v[3]}</div><div class="en">${say(spk(v[0]))}<span><b>${esc(v[0])}</b> <span class="pos">${v[1]}</span></span></div><div class="vzh zhw">${esc(v[2])}</div><div class="vex">${esc(v[4])}<span class="zhw"><br>${esc(v[5])}</span></div></div>`).join('')}</div></div>
   <div class="vcover"><div class="pic">🙈</div><b>單字小考進行中</b><p>單字表先收起來囉！<br>考完再打開來看。</p></div></div>
  <div class="guide"><span class="tag">家長手冊</span><div class="vlist"><h3>翻卡片</h3><p class="hint">先看圖和英文，請孩子說中文，再點卡片翻面。</p><div class="flash" id="flash"></div><div class="row"><button class="btn alt" id="fc-prev">上一張</button><button class="btn" id="fc-next">下一張</button><button class="btn alt" id="fc-say">念一次</button></div></div>
@@ -1619,6 +1625,8 @@ document.body.addEventListener('click',e=>{
  const r1=e.target.closest('[data-r1]');if(r1){const [n,i]=r1.dataset.r1.split('|').map(Number);clearItem(n,i);saveAns();const t=$(`${L.id}-${n}-${i}`);if(t&&t.tagName==='TEXTAREA')t.focus()}
  const wo=e.target.closest('[data-wo]');if(wo){const act=$('act-'+wo.dataset.wo);const on=act.classList.toggle('wrongonly');wo.textContent=on?'顯示全部題目':'只看錯題'}
  const wr=e.target.closest('[data-wr]');if(wr){const n=+wr.dataset.wr;const act=$('act-'+n);const bad=[...act.querySelectorAll('.isbad .mark[id^="m-"]')].map(m=>+m.id.split('-').pop());bad.forEach(i=>clearItem(n,i));saveAns();act.classList.add('wrongonly');$('wo-'+n).textContent='顯示全部題目';$(`s-${L.id}-${n}`).textContent=`再練 ${bad.length} 題錯題，寫完按「批改」`;act.scrollIntoView({block:'start',behavior:'smooth'})}
+ const ww=e.target.closest('[data-ww]');if(ww){const k=+ww.dataset.ww,em=L.embeds[k];const box=$('ww-'+k);box.innerHTML=`<iframe src="${esc(em.src)}" width="500" height="380" frameborder="0" allowfullscreen title="${esc(em.t)}"></iframe>`;$('p-vocab').classList.add('quizon','wwon');ww.hidden=true;ww.nextElementSibling.hidden=false;box.scrollIntoView({block:'center',behavior:'smooth'})}
+ if(e.target.closest('[data-wwend]')){document.querySelectorAll('#p-vocab .ifr').forEach(x=>x.innerHTML='');document.querySelectorAll('[data-ww]').forEach(x=>x.hidden=false);document.querySelectorAll('[data-wwend]').forEach(x=>x.hidden=true);$('p-vocab').classList.remove('wwon');if(!vq)$('p-vocab').classList.remove('quizon')}
  const hb=e.target.closest('[data-hint]');if(hb)$('hb-'+hb.dataset.hint).classList.toggle('on');
  const pk=e.target.closest('[data-peek]');if(pk){const b=$('pk-'+pk.dataset.peek);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),5000)}
  const sa=e.target.closest('[data-sayall]');if(sa)speak(L.acts[+sa.dataset.sayall].items.map(q=>q[0]).join(' '));
