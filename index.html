@@ -960,6 +960,103 @@ BOOK5.find(x=>x.id==='ch5').acts.push(
    ['4. Why is it helpful for an adult frog to live on land and in water?','為什麼成蛙能住在陸地也能住在水裡是有幫助的？（提示：可以去哪裡找食物、躲避危險？）',['land|food|safe|hide','water|wet|swim'],'It can find food on land and in water, and it can jump into the water to hide from predators.','牠可以在陸地和水裡找食物，遇到危險也可以跳進水裡躲起來。'],
    ['5. How are tadpoles different from adult frogs?','蝌蚪和成蛙有什麼不一樣？（提示：腳？用什麼呼吸？住哪裡？）',['legs|leg|tail','gills|lungs|breathe'],'Tadpoles have no legs and breathe with gills, but adult frogs have legs and breathe air with lungs.','蝌蚪沒有腳、用鰓呼吸；成蛙有腳、用肺呼吸空氣。']],
   gtxt:'第 1–3 題答案在學習單上；第 4、5 題要自己想。helpful＝有幫助的、different from＝和……不一樣，請先解釋。第 4、5 題比較難，排好句子後可以請孩子用中文說說看意思。'});
+
+const QZBANK=['vertebrate','gills','scales','fin','cold-blooded','tadpole','amphibian','metamorphosis','predator','habitat'];
+BOOK5.find(x=>x.id==='ch4').acts.push(
+ {tag:'老師小考｜Vocabulary',h:'Quiz 1. Vocabulary: Fill in the Blanks',zh:'老師小考第 1 大題（魚類的題目）。用字框裡的字完成句子。',type:'fill',bank:QZBANK,
+  items:[['Fish are ____ because their body temperature changes with the water around them.','魚是＿＿動物，因為牠們的體溫會跟著周圍的水改變。',['cold-blooded','cold blooded'],'cold-blooded','冷血的'],
+   ['Fish breathe underwater using ____.','魚用＿＿在水裡呼吸。',['gills'],'gills','鰓'],
+   ['The hard, slippery covering on a fish’s body is called ____.','魚身上又硬又滑的外層叫做＿＿。',['scales'],'scales','鱗片'],
+   ['A body part that helps a fish swim is called a ____.','幫助魚游泳的身體部位叫做＿＿。',['fin','fins'],'fin','鰭'],
+   ['An animal that hunts and eats other animals is called a ____.','會獵捕、吃其他動物的動物叫做＿＿。',['predator','predators'],'predator','掠食者'],
+   ['Fish, amphibians, and reptiles are all types of ____.','魚、兩棲類和爬蟲類都是＿＿。',['vertebrate','vertebrates'],'vertebrate','脊椎動物']],
+  gtxt:'字框是小考原本的 10 個字，其中 tadpole、amphibian、metamorphosis、habitat 是兩棲類那一課的答案。小考這裡錯在最後一題：孩子寫了 amphibian，正確是 vertebrate（魚、兩棲類、爬蟲類都有脊椎）。'},
+ {tag:'老師小考｜Identify the Animal',h:'Quiz 2. Identify the Animal',zh:'小考第 2 大題（魚類的部分）。小考看圖片，這裡改成看說明，選出是哪一種魚。',type:'match',opts:['tuna','whale shark','salmon','lungfish','shark','seahorse'],
+  items:[['the biggest fish in the world, with white spots','世界上最大的魚，身上有白點','whale shark'],
+   ['a fish that swims up rivers to breed','會逆流游上河流去繁殖的魚','salmon'],
+   ['the male carries the eggs in a pouch on his front','雄的把卵放在前面的育兒袋裡','seahorse'],
+   ['a big, fast ocean fish with a pointed tail and a yellow fin','又大又快的海魚，尾巴尖尖、有黃色的鰭','tuna'],
+   ['a predator fish with sharp teeth; some lay eggs in a hard egg case','有利牙的掠食性魚類，有些把卵產在硬卵鞘裡','shark'],
+   ['a fish that can breathe air with lungs','可以用肺呼吸空氣的魚','lungfish']],
+  gtxt:'小考這大題孩子錯了 3 題：把 salmon（鮭魚）寫成 tuna、把 tuna（鮪魚）寫成 lungfish、把 lungfish（肺魚）寫成 salmon。可以這樣分：鮭魚會游上河、肉是橘紅色；鮪魚又大又快、在大海裡；肺魚有肺、長得像鰻魚。'},
+ {tag:'老師小考｜True or False',h:'Quiz 3. True or False',zh:'小考第 3 大題（魚類的部分）。對的選 true，錯的選 false。',type:'choice',
+  items:[['Fish are cold-blooded.','true','false',0,'對：魚是冷血動物。'],
+   ['Most fish lay eggs.','true','false',0,'對：大多數魚會產卵。'],
+   ['Fish use lungs to breathe underwater.','true','false',1,'錯：魚用鰓（gills）在水裡呼吸。'],
+   ['Sharks are fish.','true','false',0,'對：鯊魚是魚。'],
+   ['Salmon swim to rivers to lay their eggs.','true','false',0,'對：鮭魚游回河流產卵。小考孩子這題選了 F。']],
+  gtxt:'小考孩子錯在最後一題（鮭魚游回河流產卵是對的）。'},
+ {tag:'老師小考｜Multiple Choice',h:'Quiz 4. Multiple Choice',zh:'小考第 4 大題（魚類的部分）。選出最好的答案。',type:'mix',
+  items:[['sel','What helps fish breathe underwater?','什麼幫助魚在水裡呼吸？',['lungs','gills'],'gills','鰓'],
+   ['sel','Which fish is known for swimming up rivers to breed?','哪一種魚以游上河流繁殖出名？',['tuna','salmon','seahorse','whale shark'],'salmon','鮭魚']],
+  gtxt:'這兩題孩子小考都答對了。'},
+ {tag:'老師小考｜Short Answer',h:'Quiz 5. Short Answer',zh:'小考第 5 大題第 1 題。把字卡排成參考答案。',type:'open',
+  items:[['1. Why do you think it is important for young fish, like salmon, to be born in rivers but live in the ocean as adults? Give two reasons.','為什麼小魚（像鮭魚）在河裡出生、長大後住在海裡很重要？寫兩個理由。',[],'Rivers are safe places for eggs and young fish. The ocean has more food, so the fish can grow big and strong.','河流對卵和小魚比較安全；海洋有比較多食物，魚可以長得又大又壯。']],
+  gtxt:'小考孩子寫「because they can grow more healthy」，老師扣 0.5 分，紅字提示是「to breed in a safe place」。完整答案要有兩個理由：①河流比較安全（掠食者少），適合卵和小魚；②海洋食物多，可以長大。'});
+
+BOOK5.find(x=>x.id==='ch5').acts.push(
+ {tag:'老師小考｜Vocabulary',h:'Quiz 1. Vocabulary: Fill in the Blanks',zh:'老師小考第 1 大題（兩棲類的題目）。用字框裡的字完成句子。',type:'fill',bank:QZBANK,
+  items:[['Frogs and salamanders are ____s.','青蛙和蠑螈都是＿＿。',['amphibian','amphibians'],'amphibian','兩棲類'],
+   ['A young frog is called a ____.','小青蛙叫做＿＿。',['tadpole','tadpoles'],'tadpole','蝌蚪'],
+   ['The change from a tadpole to an adult frog is called ____.','從蝌蚪變成成蛙的改變叫做＿＿。',['metamorphosis'],'metamorphosis','變態'],
+   ['The place where an animal lives is its ____.','動物住的地方是牠的＿＿。',['habitat','habitats'],'habitat','棲息地']],
+  gtxt:'小考孩子錯在第 1 題：寫了 vertebrate，正確是 amphibian。metamorphosis 拼字孩子寫得不完整，請多拼幾次：me-ta-mor-pho-sis。'},
+ {tag:'老師小考｜Identify the Animal or Stage',h:'Quiz 2. Identify the Animal or Stage',zh:'小考第 2 大題（兩棲類的部分）。看說明，選出是哪一種動物或哪一個階段。',type:'match',opts:['tadpole','adult frog','axolotl','frog'],
+  items:[['a baby frog with a tail and no legs that lives in water','有尾巴、沒有腳、住在水裡的青蛙寶寶','tadpole'],
+   ['the last stage of the frog life cycle; it has lungs and four legs','青蛙生命週期的最後一個階段，有肺和四隻腳','adult frog'],
+   ['an amphibian that keeps its gills and lives in water as an adult','長大後還留著鰓、一直住在水裡的兩棲類','axolotl'],
+   ['an amphibian that can jump and lives on land and in water','會跳、住在陸地也住在水裡的兩棲類','frog']],
+  gtxt:'這 4 題孩子小考都答對了。axolotl 是墨西哥鈍口螈（六角恐龍），長大後還住在水裡。'},
+ {tag:'老師小考｜True or False',h:'Quiz 3. True or False',zh:'小考第 3 大題（兩棲類的部分）。對的選 true，錯的選 false。',type:'choice',
+  items:[['A tadpole has legs when it first hatches.','true','false',1,'錯：蝌蚪剛孵出來沒有腳。'],
+   ['Amphibians can live on land and in water.','true','false',0,'對：兩棲類可以住在陸地和水裡。'],
+   ['Frogs breathe through gills as adults.','true','false',1,'錯：成蛙用肺（和皮膚）呼吸。'],
+   ['Some amphibians, like axolotls, live in the water as adults.','true','false',0,'對：六角恐龍長大後還住在水裡。小考孩子這題選了 F。'],
+   ['Adult frogs look the same as tadpoles.','true','false',1,'錯：成蛙和蝌蚪長得完全不一樣。']],
+  gtxt:'小考孩子錯在 axolotl 那題。提醒：大部分兩棲類長大後到陸地，但「有些」像六角恐龍一直住水裡，題目有 Some 就要想想例外。'},
+ {tag:'老師小考｜Multiple Choice',h:'Quiz 4. Multiple Choice',zh:'小考第 4 大題（兩棲類的部分）。選出最好的答案。',type:'mix',
+  items:[['sel','Which animal is an amphibian?','哪一種動物是兩棲類？',['tuna','shark','frog'],'frog','青蛙'],
+   ['sel','What happens during metamorphosis in a frog’s life cycle?','青蛙生命週期的變態時發生什麼事？',['It lays hundreds of eggs.','It changes from a tadpole to an adult frog.','It grows a new exoskeleton.','It swims to the ocean.'],'It changes from a tadpole to an adult frog.','從蝌蚪變成成蛙']],
+  gtxt:'這兩題孩子小考都答對了。'},
+ {tag:'老師小考｜Short Answer',h:'Quiz 5. Short Answer',zh:'小考第 5 大題第 2、3 題。把字卡排成參考答案。',type:'open',
+  items:[['2. Compare a tadpole and an adult frog. Give two differences.','比較蝌蚪和成蛙，寫出兩個不同。',[],'A tadpole has a tail and no legs, but an adult frog has four legs. A tadpole breathes with gills, but an adult frog breathes with lungs.','蝌蚪有尾巴、沒有腳，成蛙有四隻腳；蝌蚪用鰓呼吸，成蛙用肺呼吸。'],
+   ['3. Choose one animal from the lesson and describe how it is adapted to survive in its habitat.','選一種這課的動物，說說牠怎麼適應棲息地、活下去。',[],'A frog has strong back legs to jump and swim. It can breathe through its wet skin and its lungs.','青蛙有強壯的後腿，可以跳和游泳；牠可以用濕濕的皮膚和肺呼吸。']],
+  gtxt:'第 2 題：孩子寫了 frog have legs／tadpole don’t have legs，各扣 0.5 分（老師要的是完整比較句，用 but 連接，並注意 has/doesn’t have）。第 3 題扣 0.5 分：要說出「身體特徵＋怎麼幫牠活下去」，例如強壯的後腿可以跳、濕皮膚可以呼吸。'});
+
+BOOK5.find(x=>x.id==='ch6').acts.push(
+ {tag:'老師學習單｜Color by Number',h:'Lesson 6: Reptiles – Read the clues.',zh:'讀線索，填入答案。這張是著色學習單：每個號碼一個顏色，先在網頁做完，再照配色表著色。',type:'fill',bank:['white','scales','water','wet','tail dropping','crocodile','hunters','teeth','camouflage','land'],
+  items:[['1. This is the color of reptile eggs.','爬蟲類的蛋是什麼顏色？',['white'],'white','白色'],
+   ['2. Reptiles have dry skin covered with special ____.','爬蟲類有乾燥的皮膚，覆蓋著特別的＿＿。',['scales'],'scales','鱗片'],
+   ['3. Some reptiles, like crocodiles and turtles, live in ____.','有些爬蟲類，像鱷魚和烏龜，住在＿＿裡。',['water'],'water','水'],
+   ['4. Many reptiles lay their eggs in a warm, safe ____ place.','很多爬蟲類把卵產在溫暖、安全、＿＿的地方。',['wet','damp'],'wet','潮濕的'],
+   ['5. Reptiles can lose their tail to escape from predators. This is called ____.','爬蟲類可以斷尾逃離掠食者，這叫做＿＿。',['tail dropping','autotomy','tail loss'],'tail dropping','斷尾'],
+   ['6. A female ____ carries her babies in her mouth to keep them safe.','雌＿＿把寶寶放在嘴裡保護牠們。',['crocodile','crocodiles','nile crocodile'],'crocodile','鱷魚'],
+   ['7. Crocodiles and alligators are reptiles that are very good ____ because they hunt other animals.','鱷魚和短吻鱷是很厲害的＿＿，因為牠們獵捕其他動物。',['hunters','hunter','predators','predator'],'hunters','獵人／掠食者'],
+   ['8. These sharp parts help a crocodile catch and hold its prey.','這些尖尖的部位幫鱷魚抓住獵物。',['teeth','tooth'],'teeth','牙齒'],
+   ['9. Many reptiles use ____ to blend in with their surroundings.','很多爬蟲類用＿＿融入周圍環境。',['camouflage'],'camouflage','偽裝'],
+   ['10. Some reptiles, like lizards and snakes, live on ____.','有些爬蟲類，像蜥蜴和蛇，住在＿＿上。',['land'],'land','陸地']],
+  gtxt:'學習單沒有附字框，這裡的選項是我依課本整理的。第 4 題課本 p.25 寫 a warm, wet place，所以填 wet；第 5 題課本沒有這個名稱（只寫 break its tail off），老師可能接受 tail dropping 或其他說法，請以老師上課講的為準；第 7 題填 hunters 或 predators 都合理。'},
+ {tag:'老師學習單｜Color Key',h:'Color Key: what color is each number?',zh:'看學習單下面的配色表，選出每個號碼要塗的顏色。',type:'match',opts:['white','green','blue','gray','brown','dark green','tan','yellow','light green','dark brown'],
+  items:[['1 – eggs','1 號：蛋','white'],['2 – scales','2 號：鱗片','green'],['3 – water','3 號：水','blue'],['4 – a warm, wet place','4 號：溫暖潮濕的地方','gray'],['5 – tail dropping','5 號：斷尾','brown'],['6 – crocodile','6 號：鱷魚','dark green'],['7 – hunters','7 號：獵人','tan'],['8 – teeth','8 號：牙齒','yellow'],['9 – camouflage','9 號：偽裝','light green'],['10 – land','10 號：陸地','dark brown']],
+  gtxt:'配色：1 white 白、2 green 綠、3 blue 藍、4 gray 灰、5 brown 咖啡、6 dark green 深綠、7 tan 淺褐、8 yellow 黃、9 light green 淺綠、10 dark brown 深咖啡。'});
+
+BOOK5.find(x=>x.id==='ch7').acts.push(
+ {tag:'老師學習單｜Color by Number',h:'Lesson 7: Birds – Read the clues.',zh:'讀線索，填入答案。這張是著色學習單：每個號碼一個顏色，先在網頁做完，再照配色表著色。',type:'fill',bank:['nest','feathers','habitat','sun','high places','wings','chick','food','camouflage','grassy'],
+  items:[['1. The safe home where birds lay their eggs and keep their chicks warm is called a ____.','鳥產蛋、替雛鳥保暖的安全的家叫做＿＿。',['nest'],'nest','巢'],
+   ['2. Most birds are covered with ____.','大多數鳥身上覆蓋著＿＿。',['feathers','feather'],'feathers','羽毛'],
+   ['3. Many birds live in trees, near water, or in open areas. This is their ____.','很多鳥住在樹上、水邊或空曠的地方，這是牠們的＿＿。',['habitat','habitats'],'habitat','棲息地'],
+   ['4. Birds use the ____ to help them see and stay warm.','鳥利用＿＿幫助牠們看見東西、保持溫暖。',['sun','sunlight','sunshine'],'sun','太陽'],
+   ['5. Birds often build nests in ____ like trees, bushes, or on cliffs.','鳥常常把巢築在＿＿，像樹上、灌木叢或懸崖上。',['high places','safe places','places'],'high places','高處'],
+   ['6. Birds have ____ that help them fly.','鳥有＿＿幫助牠們飛。',['wings','wing'],'wings','翅膀'],
+   ['7. A baby bird is called a ____.','鳥寶寶叫做＿＿。',['chick','chicks'],'chick','雛鳥'],
+   ['8. Many birds eat ____ like worms, insects, and small animals.','很多鳥吃＿＿，像蟲、昆蟲和小動物。',['food','bugs','meat','small animals'],'food','食物'],
+   ['9. Birds use ____ to blend in with their surroundings.','鳥用＿＿融入周圍環境。',['camouflage'],'camouflage','偽裝'],
+   ['10. Some birds build their nests in ____ areas close to the ground.','有些鳥把巢築在靠近地面的＿＿地方。',['grassy','low','open'],'grassy','長草的'],
+  ],
+  gtxt:'學習單沒有附字框，這裡的選項是我依課本整理的。第 5 題課本 p.30 寫 high places like trees and cliffs；第 4、8、10 題課本沒有原句，sun、food、grassy 是我依圖片判斷的答案，老師也可能接受其他說法，請以老師上課講的為準。'},
+ {tag:'老師學習單｜Color Key',h:'Color Key: what color is each number?',zh:'看學習單下面的配色表，選出每個號碼要塗的顏色。',type:'match',opts:['brown','blue','sky blue','yellow','dark brown','gray','tan','pink','light green','green'],
+  items:[['1 – nest','1 號：巢','brown'],['2 – feathers','2 號：羽毛','blue'],['3 – habitat','3 號：棲息地','sky blue'],['4 – sun','4 號：太陽','yellow'],['5 – high places','5 號：高處','dark brown'],['6 – wings','6 號：翅膀','gray'],['7 – chicks','7 號：雛鳥','tan'],['8 – food','8 號：食物','pink'],['9 – camouflage','9 號：偽裝','light green'],['10 – grassy areas','10 號：長草的地方','green']],
+  gtxt:'配色：1 brown 咖啡、2 blue 藍、3 sky blue 天藍、4 yellow 黃、5 dark brown 深咖啡、6 gray 灰、7 tan 淺褐、8 pink 粉紅、9 light green 淺綠、10 green 綠。'});
 const BOOK4=[
 {id:'o0',no:1,lab:'Introduction',t:'Introduction',zt:'導論',pages:'p.3',apages:'',col:'#0369a1',art:'🌊',genre:'Ocean Life · Introduction',ready:true,
  note:'課本導論這一頁沒有練習題。（三）練習題是依照 p.3 自編的小練習，幫孩子先熟悉海洋的名字。',
@@ -1615,8 +1712,10 @@ async function recToggle(){
 /* (三) practice */
 const kw=(v,ks)=>ks.every(k=>k.split('|').some(x=>v.includes(norm(x)||x)));
 let res={};
-const bank=b=>b?`<div class="bank">${b.map(w=>w[0]==='~'?`<span><s>${esc(w.slice(1))}</s></span>`:`<span>${esc(w)}</span>`).join('')}</div>`:'';
-const sel=(id,opts)=>`<select class="fill" id="${id}"><option value="">選一個…</option>${opts.map(o=>`<option${ans[id]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
+const hsh=t=>{let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))%233280;return h};
+const mixo=(arr,key)=>{if(arr.length<3||arr.every(x=>/^\d+$/.test(x)))return arr;const r=srand(hsh(key)+1);let o=arr;for(let k=0;k<20;k++){o=arr.map(x=>[r(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);if(o.some((v,i)=>v!==arr[i])&&o[0]!==arr[0])break}return o};
+const bank=b=>b?`<div class="bank">${mixo(b,b.join('|')).map(w=>w[0]==='~'?`<span><s>${esc(w.slice(1))}</s></span>`:`<span>${esc(w)}</span>`).join('')}</div>`:'';
+const sel=(id,opts)=>`<select class="fill" id="${id}"><option value="">選一個…</option>${mixo(opts,id+opts.join('|')).map(o=>`<option${ans[id]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
 let kbOn=store.get('kb',true);
 let KBF=store.get('kbf',{});
 const useScr=(id,area)=>KBF[id]?KBF[id]==='scr':(area?false:kbOn);
