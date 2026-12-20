@@ -139,6 +139,7 @@ details.ans>summary{cursor:pointer;font-weight:700;color:var(--skyink);min-heigh
 .tile{font:600 18px Nunito,sans-serif;border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;min-height:44px;cursor:pointer}
 .tile.on{border-color:var(--leaf);background:var(--leafbg)}
 .tile.gone{opacity:.25;cursor:default}
+.tile.fm sup{color:#7c3aed;font-size:11px;margin-left:2px}.tile.fm{border-color:#c4b5fd}.tile.pu{min-width:44px;font-weight:800}.tile.fm.pu{font-size:14px;letter-spacing:1px;color:#7c3aed}.ordpick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 6px}.ordpick:empty{display:none}.ordpick .tile.pk{border-color:#7c3aed;background:#f5f3ff}
 .zhw2{font-size:17px}
 .hintbox{display:none;background:#fffbe6;color:#333;border-radius:10px;padding:10px 12px;margin:8px 0;font:500 18px/1.8 Nunito,sans-serif}
 .hintbox.on{display:block}
@@ -1495,6 +1496,7 @@ BOOK4.push(
  check:['能說出海洋的五種危險','能分類 Pollution、Fishing、Damage','能說出三種解決方法：新規定、新漁網、海洋保護區']}
 );
 const WICON={'問':'❓','選':'👉','說':'💬','先':'1️⃣','再':'2️⃣','然後':'3️⃣','最後':'4️⃣','所以':'✅','我覺得':'💭','你':'👋'};
+const WFORMS={protect:['protect','protects','protected'],baby:['baby','babies'],egg:['egg','eggs'],lay:['lay','lays','laid'],keep:['keep','keeps','kept'],choose:['choose','chooses','chose'],take:['take','takes','took'],be:['be','is','are','was'],know:['know','knows','knew'],think:['think','thinks','thought'],stay:['stay','stays','stayed'],swim:['swim','swims','swam'],hatch:['hatch','hatches','hatched'],seahorse:['seahorse','seahorses'],do:['do','does','did']};
 const W1PLAN={title:'How Fish Protect Their Babies',prompt:'Choose one fish from the lessons and describe how it protects its babies.',zh:'從學過的魚類中選一種，描述牠怎麼保護寶寶。三段，每段三到四句。',
  paras:[{t:'開頭 Introduction',icon:'🚪',col:'#0284c7',cues:[['❓','問'],['👉','選'],['💬','說']],lines:[['❓','問','Do you know how fish protect their babies?','問讀者一個問題'],['👉','選','I chose the ____.','說你選哪一種魚'],['💬','說','The ____ is a special fish because ____.','說牠為什麼特別']]},
   {t:'內容 Body',icon:'🐟',col:'#16a34a',cues:[['1️⃣','先'],['2️⃣','再'],['3️⃣','然後'],['4️⃣','最後']],lines:[['1️⃣','先','First, ____.','首先……'],['2️⃣','再','Next, ____.','接著……'],['3️⃣','然後','Then, ____.','然後……'],['4️⃣','最後','Finally, ____.','最後……（照順序說牠怎麼保護卵和寶寶）']]},
@@ -1535,16 +1537,16 @@ const BOOKW=[
    ['First, the female seahorse lays her eggs in a special pouch on the male’s front. Next, the male keeps the eggs safe inside his pouch. Then, the eggs stay there until they are ready to hatch. Finally, the baby seahorses swim out into the ocean.','首先，雌海馬把卵產在雄海馬前面的育兒袋裡。接著，雄海馬把卵安全地保護在袋子裡。然後，卵待在那裡直到孵化。最後，海馬寶寶游進大海。','第二段 內容（先・再・然後・最後）','🐴'],
    ['This is how the seahorse protects its babies. I think the seahorse is an amazing dad. Now you know how a seahorse keeps its babies safe!','這就是海馬保護寶寶的方法。我覺得海馬是很棒的爸爸。現在你知道海馬怎麼讓寶寶安全了！','第三段 結尾（所以・我覺得・你）','💜']],
   gtxt:'範文用海馬示範，資料來自課本 p.17。孩子可以選海馬、三刺魚（課本 p.19）或鯊魚（課本 p.17）。第三關和第四關會帶孩子寫三刺魚和鯊魚，寫紙本時三種挑一種就好。'},
- {tag:'寫作｜第一關：背句型',h:'Level 1: Learn the sentence patterns.',zh:'先背句型！看口訣，點字卡排出句型。____ 是空格，之後換成你選的魚。排好最後一張就會馬上批改。',type:'order',
+ {tag:'寫作｜第一關：背句型',h:'Level 1: Learn the sentence patterns.',zh:'先背句型！看口訣，點字卡排出句型。____ 是空格，之後換成你選的魚。有 ✎ 的字是原形，點了要自己判斷用哪個形態；標點符號也要自己選。排好最後一張就會馬上批改。',type:'order',judge:WFORMS,
   items:[['Do you know how fish protect their babies?','❓【問】你知道魚怎麼保護寶寶嗎？','',''],
    ['I chose the ____.','👉【選】我選了＿＿。','',''],
    ['The ____ is a special fish because ____.','💬【說】＿＿是很特別的魚，因為＿＿。','',''],
-   ['First, ____. Next, ____. Then, ____. Finally, ____.','1️⃣2️⃣3️⃣4️⃣【先・再・然後・最後】排出四個順序詞','',''],
+   ['First Next Then Finally','1️⃣2️⃣3️⃣4️⃣【先・再・然後・最後】排出四個順序詞（寫句子時，每個後面都要加逗號：First, …）','',''],
    ['This is how the ____ protects its babies.','✅【所以】這就是＿＿保護寶寶的方法。','',''],
    ['I think the ____ is ____.','💭【我覺得】我覺得＿＿是＿＿。','',''],
    ['Now you know how a ____ keeps its babies safe!','👋【你】現在你知道＿＿怎麼讓寶寶安全了！','','']],
-  gtxt:'第一關先把句型（有空格的句子）背熟，第二關再排完整的海馬範文。口訣一個字對一句話，可以請孩子看著上面三格表，指著圖示說出句子。'},
- {tag:'寫作｜第二關：排範文',h:'Level 2: Put the model sentences in order.',zh:'看口訣和中文，點字卡排出海馬範文的句子。排好最後一張就會馬上批改。',type:'order',
+  gtxt:'字卡上有 ✎ 的是原形動詞或名詞，孩子點了會跳出幾個形態（例如 protect／protects／protected、baby／babies），要自己判斷主詞是不是三單、是現在還是過去、是一個還是很多個。標點符號也拆成獨立字卡，要選 . , ? ! 哪一個。第一關先把句型（有空格的句子）背熟，第二關再排完整的海馬範文。口訣一個字對一句話，可以請孩子看著上面三格表，指著圖示說出句子。'},
+ {tag:'寫作｜第二關：排範文',h:'Level 2: Put the model sentences in order.',zh:'看口訣和中文，點字卡排出海馬範文的句子。有 ✎ 的字是原形，點了要選對的形態（三單加 s、過去式、複數）；標點也要自己選。排好最後一張就會馬上批改。',type:'order',judge:WFORMS,
   items:[['Do you know how fish protect their babies?','【問】你知道魚怎麼保護寶寶嗎？','',''],
    ['I chose the seahorse.','【選】我選了海馬。','',''],
    ['The seahorse is a special fish because the dad takes care of the eggs.','【說】海馬很特別，因為是爸爸照顧卵。','',''],
@@ -1854,12 +1856,20 @@ const toks=t=>t.split(/\s+/).filter(Boolean);
 const ctok=t=>{const w=toks(t);if(w.length<=12)return w;const per=Math.ceil(w.length/10),o=[];for(let i=0;i<w.length;i+=per)o.push(w.slice(i,i+per).join(' '));return o};
 const isSl=(a,q)=>a.type==='fill'&&/ \/ /.test(q[0]);
 const isOrd=(a,q)=>isSl(a,q)||a.type==='order'||a.type==='open'||a.type==='free'||(a.type==='mix'&&!['fill','sel','choice'].includes(q[0]));
-const ordW=(a,i)=>{const q=a.items[i];return a.type==='fill'?toks(q[3]):a.type==='order'?toks(q[0]):ctok(a.type==='open'?q[3]:a.type==='free'?q[2]:q[4])};
-const ordU=(k,len)=>{const v=ans[k]||'';if(!/^[0-9,]*$/.test(v)){delete ans[k];return[]}const u=v.split(',').filter(x=>x!=='').map(Number);if(len!==undefined&&(u.some(j=>j>=len)||new Set(u).size!==u.length)){delete ans[k];return[]}return u};
+const ordW0=(a,i)=>{const q=a.items[i];return a.type==='fill'?toks(q[3]):a.type==='order'?toks(q[0]):ctok(a.type==='open'?q[3]:a.type==='free'?q[2]:q[4])};
+const ordT=(a,i)=>{const W=ordW0(a,i);if(!a.judge)return W.map(w=>({w,s:w,o:null}));const out=[];
+ W.forEach(t=>{const m=t.match(/^(.*?)([.,?!]+)$/);const wd=m&&m[1]?m[1]:(m?'':t);const pu=m?m[2]:'';
+  if(wd){const lw=wd.toLowerCase();const base=Object.keys(a.judge).find(b=>a.judge[b].includes(lw));const cap=/^[A-Z]/.test(wd)&&wd!=='I';const C=x=>cap?x[0].toUpperCase()+x.slice(1):x;
+   out.push(base?{w:wd,s:C(base),o:a.judge[base].map(C)}:{w:wd,s:wd,o:null})}
+  if(pu)out.push({w:pu,s:'. , ? !',o:['.',',','?','!'],p:1})});return out};
+const ordW=(a,i)=>ordT(a,i).map(x=>x.w);
+const ordU=(k,len)=>{const v=ans[k]||'';if(!/^[0-9.,]*$/.test(v)){delete ans[k];return[]}const u=v.split(',').filter(x=>x!=='').map(x=>{const [j,f]=x.split('.');return{j:+j,f:f===undefined?null:+f}});if(len!==undefined&&(u.some(e=>e.j>=len)||new Set(u.map(e=>e.j)).size!==u.length)){delete ans[k];return[]}return u};
+const ordTxt=(T,e)=>e.f!=null&&T[e.j].o?T[e.j].o[e.f]:T[e.j].w;
 const bankOK=a=>a.bank&&(a.type==='fill'||a.type==='mix')&&(a.type==='fill'?a.items.every(q=>isSl(a,q)||q[2].map(norm).some(x=>a.bank.map(norm).includes(x))):a.items.every(q=>q[0]!=='fill'||q[3].map(norm).some(x=>a.bank.map(norm).includes(x))));
 function poolOrder(w,seed){const r=srand(seed);let o;for(let k=0;k<20;k++){o=w.map((_,i)=>i).sort(()=>r()-.5);if(o.some((v,i)=>v!==i))break}return o}
-function ordHTML(a,n,i){const k=`${L.id}-${n}-${i}`;const w=ordW(a,i);const used=ordU(k,w.length);
- return `<div class="ordline" id="ol-${k}">${used.length?used.map(j=>`<button class="tile on" data-ord="${k}" data-j="${j}">${esc(w[j])}</button>`).join(''):'<span class="hint">點下面的字，排成句子</span>'}</div><div class="ordpool">${poolOrder(w,n*100+i+1).map(j=>`<button class="tile${used.includes(j)?' gone':''}" data-ord="${k}" data-j="${j}"${used.includes(j)?' disabled':''}>${esc(w[j])}</button>`).join('')}</div>`}
+function ordHTML(a,n,i){const k=`${L.id}-${n}-${i}`;const T=ordT(a,i);const used=ordU(k,T.length);const uj=used.map(e=>e.j);
+ return `<div class="ordline" id="ol-${k}">${used.length?used.map(e=>`<button class="tile on${T[e.j].p?' pu':''}" data-ord="${k}" data-j="${e.j}">${esc(ordTxt(T,e))}</button>`).join(''):`<span class="hint">${a.judge?'點字卡排句子。✎ 是原形，要判斷形態；標點自己選。':'點下面的字，排成句子'}</span>`}</div><div class="ordpool">${poolOrder(T,n*100+i+1).map(j=>`<button class="tile${uj.includes(j)?' gone':''}${T[j].o?' fm':''}${T[j].p?' pu':''}" data-ord="${k}" data-j="${j}" data-pool="1"${uj.includes(j)?' disabled':''}>${esc(T[j].s)}${T[j].o&&!T[j].p?'<sup>✎</sup>':''}</button>`).join('')}</div><div class="ordpick" id="op-${k}"></div>`}
+function ordRe(k){const [lid,n,i]=k.split('-');const box=$('ol-'+k).parentNode;box.querySelector('.ordline').remove();box.querySelector('.ordpool').remove();const op=$('op-'+k);if(op)op.remove();box.querySelector('.model').insertAdjacentHTML('beforebegin',ordHTML(L.acts[+n],+n,+i));$('m-'+k).textContent='';$('md-'+k).classList.remove('on')}
 function wdiff(model,typed){const A=toks(model),B=toks(typed).map(norm),An=A.map(norm);const m=A.length,n=B.length;const D=Array.from({length:m+1},()=>new Array(n+1).fill(0));
  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)D[i][j]=An[i]===B[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
  const hit=new Array(m).fill(false);let i=0,j=0;while(i<m&&j<n){if(An[i]===B[j]){hit[i]=true;i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
@@ -1890,7 +1900,7 @@ function planHTML(P){return `<div class="plan"><div class="plh"><b>${esc(P.title
 function essayTxt(a,n){return a.paras.map((p,pi)=>a.items.map((q,i)=>[q,i]).filter(([q])=>q[0]===pi).map(([q,i])=>q[2].replace('____',ans[`${L.id}-${n}-${i}`]||'____')).join(' '))}
 function essayHTML(a,n){const ps=essayTxt(a,n);const full=ps.join(' ');return `<h3>✍️ 我的作文 My Writing ${full.includes('____')?'':say(full)}</h3><div class="estt">${esc(a.title||'')}</div>${ps.map(p=>`<p>${esc(p).replace(/____/g,'<span class="wrb">____</span>')}</p>`).join('')}<p class="hint">${full.includes('____')?'每一句選好，作文就會一句一句長出來。':'完成了！按喇叭聽整篇，再抄到紙本上。'}</p>`}
 function clearItem(n,i){const k=`${L.id}-${n}-${i}`;const a=L.acts[n];delete ans[k];const m=$('m-'+k);if(m){m.innerHTML='';m.className='mark';const c=m.closest('.q,tr');if(c)c.classList.remove('isok','isbad')}const md=$('md-'+k);if(md)md.classList.remove('on');
- if(isOrd(a,a.items[i])){const box=$('ol-'+k).parentNode;box.querySelector('.ordline').remove();box.querySelector('.ordpool').remove();md.insertAdjacentHTML('beforebegin',ordHTML(a,n,i));return}
+ if(isOrd(a,a.items[i])){ordRe(k);return}
  document.querySelectorAll(`#q-${k} .opt`).forEach(b=>b.classList.remove('pick','ok','bad'));const t=$(k);if(t&&'value' in t){t.value='';t.className='fill'}}
 function actAns(a){
  if(a.type==='model'||a.type==='order'||a.type==='recite')return `<div class="ask" style="display:block">${a.items.map(q=>`${esc(q[0])}<br><span class="hint">${esc(q[1])}</span>`).join('<br>')}</div>`;
@@ -1917,7 +1927,7 @@ function chk(n,only){const a=L.acts[n];let r=0,t=0,gained=0;const id=i=>`${L.id}
   else if(a.type==='match'){if(q[3])return;ok=ans[id(i)]===q[2]}
   else if(a.type==='essay')ok=ans[id(i)]===q[5]
   else if(a.type==='free_'){ok=(ans[id(i)]||'').trim().length>=8;$('md-'+id(i)).classList.add('on')}
-  else if(isOrd(a,q)){const w=ordW(a,i);const u=ordU(id(i));ok=u.length===w.length&&u.map(j=>w[j]).join(' ')===w.join(' ');if(!ok||a.type!=='order')$('md-'+id(i)).classList.add('on')}
+  else if(isOrd(a,q)){const T=ordT(a,i);const u=ordU(id(i),T.length);ok=u.length===T.length&&u.map(e=>ordTxt(T,e)).join(' ')===T.map(x=>x.w).join(' ');if(!ok||a.type!=='order')$('md-'+id(i)).classList.add('on')}
   else if(a.type==='recite'){const d=wdiff(q[0],ans[id(i)]||'');const pc=Math.round(d.score*100);ok=pc===100&&d.extra===0;const md=$('md-'+id(i));md.innerHTML=`<b>${ok?'過關！':'再試一次'}　背對 ${pc}%</b>${d.extra>0?`（多寫或拼錯 ${d.extra} 個字）`:''}<div class="diff">${d.A.map((w,k)=>`<span class="${d.hit[k]?'dh':'dm'}">${esc(w)}</span>`).join(' ')}</div>${ok?'':'<span class="hint">綠色是寫對的字，紅色是漏掉或寫錯的字。可以直接改，或按「重寫這句」從頭寫。</span>'}`;md.classList.add('on')}
   else if(a.type==='mix'){const t=q[0];
    if(t==='fill')ok=q[3].map(norm).includes(norm(ans[id(i)]||''));
@@ -2058,7 +2068,10 @@ document.body.addEventListener('click',e=>{
   document.querySelectorAll('#vquiz .opt').forEach(x=>{x.disabled=true;if(x.dataset.o===x.dataset.a)x.classList.add('ok')});if(!ok)vo.classList.add('bad');speak(spk(L.vocab[+vo.dataset.a][0]));vq.i++;setTimeout(()=>{if(vq)vround()},ok?1200:2200)}
  // practice
  const o=e.target.closest('.opt[data-id]');if(o){const q=o.dataset.id;ans[q]=+o.dataset.k;saveAns();document.querySelectorAll(`#q-${q} .opt`).forEach(b=>b.classList.toggle('pick',b===o));$('m-'+q).textContent=''}
- const tl=e.target.closest('.tile[data-ord]');if(tl&&!tl.disabled){const k=tl.dataset.ord,j=tl.dataset.j;let u=(ans[k]||'').split(',').filter(x=>x!=='');if(tl.classList.contains('on'))u=u.filter(x=>x!==j);else u.push(j);ans[k]=u.join(',');saveAns();const [lid,n,i]=k.split('-');const box=$('ol-'+k).parentNode;box.querySelector('.ordline').remove();box.querySelector('.ordpool').remove();box.querySelector('.model').insertAdjacentHTML('beforebegin',ordHTML(L.acts[+n],+n,+i));$('m-'+k).textContent='';$('md-'+k).classList.remove('on');const w=ordW(L.acts[+n],+i);if(!tl.classList.contains('on')&&j!==undefined)speak(w[+j].replace(/[^A-Za-z’'\-]/g,''));if(ordU(k).length===w.length)chk(+n,+i)}
+ const op1=e.target.closest('[data-ordp]');if(op1){const pk=op1;const k=pk.dataset.ordp;const [lid,n,i]=k.split('-');const T=ordT(L.acts[+n],+i);const u=ordU(k,T.length).map(e=>e.j+(e.f!=null?'.'+e.f:''));u.push(pk.dataset.j+'.'+pk.dataset.f);ans[k]=u.join(',');saveAns();ordRe(k);const t=T[+pk.dataset.j].o[+pk.dataset.f];if(/[A-Za-z]/.test(t))speak(t);if(u.length===T.length)chk(+n,+i);return}
+ const tl=e.target.closest('.tile[data-ord]');if(tl&&!tl.disabled){const k=tl.dataset.ord,j=+tl.dataset.j;const [lid,n,i]=k.split('-');const a=L.acts[+n];const T=ordT(a,+i);
+  if(!tl.classList.contains('on')&&T[j].o){const op=$('op-'+k);document.querySelectorAll('.ordpick').forEach(x=>{if(x!==op)x.innerHTML=''});op.innerHTML=`<span class="hint">${T[j].p?'選標點：':'選對的形態：'}</span>`+T[j].o.map((f,fi)=>`<button class="tile pk" data-ordp="${k}" data-j="${j}" data-f="${fi}">${esc(f)}</button>`).join('');return}
+  let u=ordU(k,T.length).map(e=>e.j+(e.f!=null?'.'+e.f:''));if(tl.classList.contains('on'))u=u.filter(x=>parseInt(x)!==j);else u.push(String(j));ans[k]=u.join(',');saveAns();ordRe(k);if(!tl.classList.contains('on'))speak(T[j].w.replace(/[^A-Za-z’'\-]/g,''));if(u.length===T.length)chk(+n,+i)}
  const c1=e.target.closest('[data-c1]');if(c1){const [n,i]=c1.dataset.c1.split('|').map(Number);chk(n,i)}
  const r1=e.target.closest('[data-r1]');if(r1){const [n,i]=r1.dataset.r1.split('|').map(Number);clearItem(n,i);saveAns();const t=$(`${L.id}-${n}-${i}`);if(t&&t.tagName==='TEXTAREA')t.focus()}
  const wo=e.target.closest('[data-wo]');if(wo){const act=$('act-'+wo.dataset.wo);const on=act.classList.toggle('wrongonly');wo.textContent=on?'顯示全部題目':'只看錯題'}
