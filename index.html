@@ -189,6 +189,11 @@ details.ans>summary{cursor:pointer;font-weight:700;color:var(--skyink);min-heigh
 .eshd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:16px 0 4px;padding:6px 10px;border-radius:10px;background:#ede9fe;color:#5b21b6}.eshd b{font-size:16px}.escue{font-weight:700;font-size:14px}
 .esrow{line-height:2.2}.esrow select.fill{display:inline-block;width:auto;max-width:100%;margin:0 4px;vertical-align:middle}.esc{display:inline-block;min-width:2.2em;text-align:center;background:#7c3aed;color:#fff;border-radius:8px;padding:0 8px;margin-right:6px;font-weight:700;font-size:14px;line-height:1.7}
 .essaybox{margin-top:16px;border:2px dashed #7c3aed;border-radius:14px;padding:12px 16px;background:#faf5ff}.essaybox h3{margin:0 0 6px;display:flex;align-items:center;gap:6px}.essaybox p{font-size:17px;line-height:1.7;text-indent:2em;margin:6px 0}.essaybox p.hint{text-indent:0;font-size:13px}.estt{text-align:center;font:600 19px Fredoka,sans-serif}.wrb{color:#7c3aed;font-weight:700}
+.plan{border:3px solid #0c4a6e;border-radius:16px;overflow:hidden;margin:10px 0 18px;background:#fff;max-width:1100px}.plh{background:#0c4a6e;color:#fff;text-align:center;padding:10px 12px}.plh b{display:block;font:600 22px Fredoka,sans-serif}.plh span{display:block;font-weight:700;font-size:15px;margin-top:2px}.plh em{display:block;font-style:normal;font-size:13px;opacity:.85}
+.plg{display:grid;grid-template-columns:repeat(3,1fr)}.plc{border-right:2px solid #bae6fd;display:flex;flex-direction:column}.plc:last-child{border-right:0}
+.plp{background:color-mix(in srgb,var(--pc) 16%,#fff);border-bottom:3px solid var(--pc);padding:8px 10px;text-align:center}.plno{display:block;font:600 13px Fredoka,sans-serif;color:var(--pc)}.plbig{display:block;font-weight:700;font-size:16px}.plcue{display:block;font-size:17px;margin-top:4px;color:var(--pc)}.plcue b{white-space:nowrap}
+.pll{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-bottom:1px dashed #e2e8f0}.pll:last-child{border-bottom:0}.pli{flex:none;font-size:26px;line-height:1.1}.plk{display:inline-block;background:var(--pc);color:#fff;border-radius:7px;padding:0 7px;margin-right:5px;font-size:14px}.ple{font-weight:700;font-size:15px;line-height:1.5}.pll .say{vertical-align:middle;margin-left:4px}.plz{font-size:12.5px;color:var(--soft)}.pbl{display:inline-block;width:2.6em;border-bottom:2px solid currentColor;margin:0 2px;vertical-align:-2px}
+@media (max-width:760px){.plg{grid-template-columns:1fr}.plc{border-right:0;border-bottom:2px solid #bae6fd}}
 .lgrid{font:600 18px/1.5 ui-monospace,Menlo,monospace;background:var(--orbg);color:var(--ink);border-radius:12px;padding:10px 14px;display:inline-block;letter-spacing:.1em;overflow-x:auto;max-width:100%}
 .ex{color:var(--soft);font-style:italic}
 .chart th{background:var(--leafbg);color:var(--leaf)}
@@ -1489,8 +1494,13 @@ BOOK4.push(
    gtxt:'孩子第 2 題寫 We can use special nets. 意思對，可以補完整：We can use new fishing nets so big animals can swim out. 第 3 題 We can stop oil and dirty water. 也可以，再加上 marine parks 更好。'}],
  check:['能說出海洋的五種危險','能分類 Pollution、Fishing、Damage','能說出三種解決方法：新規定、新漁網、海洋保護區']}
 );
+const WICON={'問':'❓','選':'👉','說':'💬','先':'1️⃣','再':'2️⃣','然後':'3️⃣','最後':'4️⃣','所以':'✅','我覺得':'💭','你':'👋'};
+const W1PLAN={title:'How Fish Protect Their Babies',prompt:'Choose one fish from the lessons and describe how it protects its babies.',zh:'從學過的魚類中選一種，描述牠怎麼保護寶寶。三段，每段三到四句。',
+ paras:[{t:'開頭 Introduction',icon:'🚪',col:'#0284c7',cues:[['❓','問'],['👉','選'],['💬','說']],lines:[['❓','問','Do you know how fish protect their babies?','問讀者一個問題'],['👉','選','I chose the ____.','說你選哪一種魚'],['💬','說','The ____ is a special fish because ____.','說牠為什麼特別']]},
+  {t:'內容 Body',icon:'🐟',col:'#16a34a',cues:[['1️⃣','先'],['2️⃣','再'],['3️⃣','然後'],['4️⃣','最後']],lines:[['1️⃣','先','First, ____.','首先……'],['2️⃣','再','Next, ____.','接著……'],['3️⃣','然後','Then, ____.','然後……'],['4️⃣','最後','Finally, ____.','最後……（照順序說牠怎麼保護卵和寶寶）']]},
+  {t:'結尾 Conclusion',icon:'🎀',col:'#c026d3',cues:[['✅','所以'],['💭','我覺得'],['👋','你']],lines:[['✅','所以','This is how the ____ protects its babies.','這就是牠的方法'],['💭','我覺得','I think the ____ is ____.','我的感想'],['👋','你','Now you know how a ____ keeps its babies safe!','對讀者說一句話']]}]};
 const BOOKW=[
-{id:'w1',no:1,lab:'Writing 1',t:'How Fish Protect Their Babies',zt:'魚怎麼保護寶寶',pages:'第五冊 Lesson 5 Fish',apages:'老師寫作作業',col:'#7c3aed',art:'🐟',genre:'Writing · 第五冊 Lesson 5 Fish',ready:true,
+{id:'w1',no:1,lab:'Writing 1',t:'How Fish Protect Their Babies',zt:'魚怎麼保護寶寶',pages:'第五冊 Lesson 5 Fish',apages:'老師寫作作業',col:'#7c3aed',art:'🐟',genre:'Writing · 第五冊 Lesson 5 Fish',ready:true,plan:W1PLAN,
  note:'老師的題目：Choose one fish from the lessons and describe how it protects its babies.（從學過的魚類中選一種，描述牠怎麼保護寶寶。）三段，每段三到四句。',
  voc:{'protect':'保護','pouch':'育兒袋','nest':'巢','egg case':'卵鞘','hatch':'孵化','safe':'安全的','female':'雌性','male':'雄性','special':'特別的'},
  vocab:[['protect','v.','保護','🛡️','How do fish protect their babies?','魚怎麼保護牠們的寶寶？','Q'],
@@ -1516,7 +1526,7 @@ const BOOKW=[
   g:{key:'結尾三句：「所以」這就是牠保護寶寶的方法；「我覺得」說出自己的感想；最後對讀「你」說一句話。',gram:['This is how the ____ protects its babies.「這就是＿＿保護寶寶的方法。」','I think the ____ is ____.「我覺得＿＿是＿＿。」','Now you know how ….「現在你知道……了！」'],tip:'protects 的 s 不要漏掉（the seahorse 是一隻，要加 s）。'},
   paras:[['This is how the seahorse protects its babies. I think the seahorse is an amazing dad. Now you know how a seahorse keeps its babies safe!','這就是海馬保護寶寶的方法。我覺得海馬是很棒的爸爸。現在你知道海馬怎麼讓寶寶安全了！',[['What does the writer think about the seahorse?','作者覺得海馬怎麼樣？','It is an amazing dad.']]]]}],
  acts:[
- {tag:'寫作｜題目與範文',h:'How Fish Protect Their Babies',zh:'先和家長一起讀題目、口訣和範文，聽一聽、念一念。接下來有三關。',type:'model',
+ {tag:'寫作｜題目與範文',h:'How Fish Protect Their Babies',zh:'先和家長一起看上面的三格口訣表，再讀範文，聽一聽、念一念。接下來有四關。',type:'model',plan:W1PLAN,
   prompt:['Choose one fish from the lessons and describe how it protects its babies.','從學過的魚類中選一種，描述牠怎麼保護寶寶。'],
   def:[['Paragraph 1 口訣：問・選・說　Do you know how …? / I chose the ____. / The ____ is a special fish because ____.','第一段：問讀者一個問題 → 說你選哪一種魚 → 說牠為什麼特別'],
    ['Paragraph 2 口訣：先・再・然後・最後　First, … / Next, … / Then, … / Finally, …','第二段：用四個順序詞，照順序說牠怎麼保護卵和寶寶'],
@@ -1524,8 +1534,17 @@ const BOOKW=[
   items:[['Do you know how fish protect their babies? I chose the seahorse. The seahorse is a special fish because the dad takes care of the eggs.','你知道魚怎麼保護寶寶嗎？我選了海馬。海馬很特別，因為是爸爸照顧卵。','第一段 開頭（問・選・說）','❓'],
    ['First, the female seahorse lays her eggs in a special pouch on the male’s front. Next, the male keeps the eggs safe inside his pouch. Then, the eggs stay there until they are ready to hatch. Finally, the baby seahorses swim out into the ocean.','首先，雌海馬把卵產在雄海馬前面的育兒袋裡。接著，雄海馬把卵安全地保護在袋子裡。然後，卵待在那裡直到孵化。最後，海馬寶寶游進大海。','第二段 內容（先・再・然後・最後）','🐴'],
    ['This is how the seahorse protects its babies. I think the seahorse is an amazing dad. Now you know how a seahorse keeps its babies safe!','這就是海馬保護寶寶的方法。我覺得海馬是很棒的爸爸。現在你知道海馬怎麼讓寶寶安全了！','第三段 結尾（所以・我覺得・你）','💜']],
-  gtxt:'範文用海馬示範，資料來自課本 p.17。孩子可以選海馬、三刺魚（課本 p.19）或鯊魚（課本 p.17）。第二關和第三關會帶孩子寫三刺魚和鯊魚，寫紙本時三種挑一種就好。'},
- {tag:'寫作｜第一關：背句型',h:'Level 1: Put the words in order.',zh:'看口訣和中文，點字卡排出範文的句子。排好最後一張就會馬上批改。',type:'order',
+  gtxt:'範文用海馬示範，資料來自課本 p.17。孩子可以選海馬、三刺魚（課本 p.19）或鯊魚（課本 p.17）。第三關和第四關會帶孩子寫三刺魚和鯊魚，寫紙本時三種挑一種就好。'},
+ {tag:'寫作｜第一關：背句型',h:'Level 1: Learn the sentence patterns.',zh:'先背句型！看口訣，點字卡排出句型。____ 是空格，之後換成你選的魚。排好最後一張就會馬上批改。',type:'order',
+  items:[['Do you know how fish protect their babies?','❓【問】你知道魚怎麼保護寶寶嗎？','',''],
+   ['I chose the ____.','👉【選】我選了＿＿。','',''],
+   ['The ____ is a special fish because ____.','💬【說】＿＿是很特別的魚，因為＿＿。','',''],
+   ['First, ____. Next, ____. Then, ____. Finally, ____.','1️⃣2️⃣3️⃣4️⃣【先・再・然後・最後】排出四個順序詞','',''],
+   ['This is how the ____ protects its babies.','✅【所以】這就是＿＿保護寶寶的方法。','',''],
+   ['I think the ____ is ____.','💭【我覺得】我覺得＿＿是＿＿。','',''],
+   ['Now you know how a ____ keeps its babies safe!','👋【你】現在你知道＿＿怎麼讓寶寶安全了！','','']],
+  gtxt:'第一關先把句型（有空格的句子）背熟，第二關再排完整的海馬範文。口訣一個字對一句話，可以請孩子看著上面三格表，指著圖示說出句子。'},
+ {tag:'寫作｜第二關：排範文',h:'Level 2: Put the model sentences in order.',zh:'看口訣和中文，點字卡排出海馬範文的句子。排好最後一張就會馬上批改。',type:'order',
   items:[['Do you know how fish protect their babies?','【問】你知道魚怎麼保護寶寶嗎？','',''],
    ['I chose the seahorse.','【選】我選了海馬。','',''],
    ['The seahorse is a special fish because the dad takes care of the eggs.','【說】海馬很特別，因為是爸爸照顧卵。','',''],
@@ -1536,8 +1555,8 @@ const BOOKW=[
    ['This is how the seahorse protects its babies.','【所以】這就是海馬保護寶寶的方法。','',''],
    ['I think the seahorse is an amazing dad.','【我覺得】我覺得海馬是很棒的爸爸。','',''],
    ['Now you know how a seahorse keeps its babies safe!','【你】現在你知道海馬怎麼讓寶寶安全了！','','']],
-  gtxt:'第一關把十句句型排熟，第二、三關就是把這些句型換成別的魚。小技巧：大寫字母開頭的字放第一個，有句點或問號的字放最後。'},
- {tag:'寫作｜第二關：寫三刺魚',h:'Level 2: Write about the stickleback.',zh:'照著口訣，每一句選一個最合適的字。選好的句子會在下面組成一篇作文。',type:'essay',title:'How the Stickleback Protects Its Babies',
+  gtxt:'這一關把句型換成海馬，排出完整範文。第三、四關就是把句型換成別的魚。小技巧：大寫字母開頭的字放第一個，有句點或問號的字放最後。'},
+ {tag:'寫作｜第三關：寫三刺魚',h:'Level 3: Write about the stickleback.',icons:WICON,zh:'照著口訣，每一句選一個最合適的字。選好的句子會在下面組成一篇作文。',type:'essay',title:'How the Stickleback Protects Its Babies',
   paras:[['第一段 開頭','問・選・說'],['第二段 內容','先・再・然後・最後'],['第三段 結尾','所以・我覺得・你']],
   items:[[0,'問','Do you know how ____ protect their babies?','你知道魚怎麼保護寶寶嗎？',['fish','birds','insects'],'fish',''],
    [0,'選','I chose the ____.','我選了三刺魚。',['three-spined stickleback','seahorse','tuna fish'],'three-spined stickleback','這一篇寫三刺魚。'],
@@ -1550,7 +1569,7 @@ const BOOKW=[
    [2,'我覺得','I think the stickleback is a ____ dad.','我覺得三刺魚是很棒的爸爸。',['great','lazy','scary'],'great','紙本上可以換成自己的感想，例如 hard-working、kind。'],
    [2,'你','Now you know how a stickleback keeps its babies ____!','現在你知道三刺魚怎麼讓寶寶安全了！',['safe','hungry','cold'],'safe','']],
   gtxt:'每一句都只有一個空格，選錯的選項是別的魚的特徵，可以順便複習。全部選對後，下面就是一篇完整的三段作文，可以按喇叭聽，再請孩子抄到紙本。'},
- {tag:'寫作｜第三關：寫鯊魚',h:'Level 3: Write about the shark.',zh:'換一種魚，用同樣的口訣再寫一篇。這次是鯊魚媽媽。',type:'essay',title:'How the Shark Protects Its Babies',
+ {tag:'寫作｜第四關：寫鯊魚',h:'Level 4: Write about the shark.',icons:WICON,zh:'換一種魚，用同樣的口訣再寫一篇。這次是鯊魚媽媽。',type:'essay',title:'How the Shark Protects Its Babies',
   paras:[['第一段 開頭','問・選・說'],['第二段 內容','先・再・然後・最後'],['第三段 結尾','所以・我覺得・你']],
   items:[[0,'問','Do you know how ____ protect their babies?','你知道魚怎麼保護寶寶嗎？',['fish','frogs','birds'],'fish',''],
    [0,'選','I chose the ____.','我選了鯊魚。',['shark','salmon','whale shark'],'shark',''],
@@ -1836,17 +1855,17 @@ const ctok=t=>{const w=toks(t);if(w.length<=12)return w;const per=Math.ceil(w.le
 const isSl=(a,q)=>a.type==='fill'&&/ \/ /.test(q[0]);
 const isOrd=(a,q)=>isSl(a,q)||a.type==='order'||a.type==='open'||a.type==='free'||(a.type==='mix'&&!['fill','sel','choice'].includes(q[0]));
 const ordW=(a,i)=>{const q=a.items[i];return a.type==='fill'?toks(q[3]):a.type==='order'?toks(q[0]):ctok(a.type==='open'?q[3]:a.type==='free'?q[2]:q[4])};
-const ordU=k=>{const v=ans[k]||'';if(!/^[0-9,]*$/.test(v)){delete ans[k];return[]}return v.split(',').filter(x=>x!=='').map(Number)};
+const ordU=(k,len)=>{const v=ans[k]||'';if(!/^[0-9,]*$/.test(v)){delete ans[k];return[]}const u=v.split(',').filter(x=>x!=='').map(Number);if(len!==undefined&&(u.some(j=>j>=len)||new Set(u).size!==u.length)){delete ans[k];return[]}return u};
 const bankOK=a=>a.bank&&(a.type==='fill'||a.type==='mix')&&(a.type==='fill'?a.items.every(q=>isSl(a,q)||q[2].map(norm).some(x=>a.bank.map(norm).includes(x))):a.items.every(q=>q[0]!=='fill'||q[3].map(norm).some(x=>a.bank.map(norm).includes(x))));
 function poolOrder(w,seed){const r=srand(seed);let o;for(let k=0;k<20;k++){o=w.map((_,i)=>i).sort(()=>r()-.5);if(o.some((v,i)=>v!==i))break}return o}
-function ordHTML(a,n,i){const k=`${L.id}-${n}-${i}`;const w=ordW(a,i);const used=ordU(k);
+function ordHTML(a,n,i){const k=`${L.id}-${n}-${i}`;const w=ordW(a,i);const used=ordU(k,w.length);
  return `<div class="ordline" id="ol-${k}">${used.length?used.map(j=>`<button class="tile on" data-ord="${k}" data-j="${j}">${esc(w[j])}</button>`).join(''):'<span class="hint">點下面的字，排成句子</span>'}</div><div class="ordpool">${poolOrder(w,n*100+i+1).map(j=>`<button class="tile${used.includes(j)?' gone':''}" data-ord="${k}" data-j="${j}"${used.includes(j)?' disabled':''}>${esc(w[j])}</button>`).join('')}</div>`}
 function wdiff(model,typed){const A=toks(model),B=toks(typed).map(norm),An=A.map(norm);const m=A.length,n=B.length;const D=Array.from({length:m+1},()=>new Array(n+1).fill(0));
  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)D[i][j]=An[i]===B[j]?D[i+1][j+1]+1:Math.max(D[i+1][j],D[i][j+1]);
  const hit=new Array(m).fill(false);let i=0,j=0;while(i<m&&j<n){if(An[i]===B[j]){hit[i]=true;i++;j++}else if(D[i+1][j]>=D[i][j+1])i++;else j++}
  return{hit,A,score:m?D[0][0]/m:0,extra:n-D[0][0]}}
 function actKid(a,n){const id=i=>`${L.id}-${n}-${i}`;let h='';
- if(a.type==='model'){return `<div class="kid" id="act-${n}"><span class="tag">${a.tag}</span><h2>${a.h}</h2><p class="zh">${a.zh}</p><div class="topic"><b>${esc(a.prompt[0])}</b><span class="zhw">${esc(a.prompt[1])}</span></div><div class="defbox">${a.def.map(d=>`<p><b>${esc(d[0])}</b><br><span class="zhw">${esc(d[1])}</span></p>`).join('')}</div><h3>範文 Model</h3>${a.items.map((q,i)=>`${q[2]?`<div class="plab">${esc(q[2])}</div>`:''}<div class="p wp">${q[3]?`<div class="wpic">${q[3]}</div>`:''}<div><div class="en">${say(q[0])}<span>${esc(q[0])}</span></div><div class="zh">${esc(q[1])}</div></div></div>`).join('')}<div class="row"><button class="btn alt" data-sayall="${n}">▶ 念整篇</button></div></div>`}
+ if(a.type==='model'){return `<div class="kid" id="act-${n}"><span class="tag">${a.tag}</span><h2>${a.h}</h2><p class="zh">${a.zh}</p><div class="topic"><b>${esc(a.prompt[0])}</b><span class="zhw">${esc(a.prompt[1])}</span></div>${a.plan?'':`<div class="defbox">${a.def.map(d=>`<p><b>${esc(d[0])}</b><br><span class="zhw">${esc(d[1])}</span></p>`).join('')}</div>`}<h3>範文 Model</h3>${a.items.map((q,i)=>`${q[2]?`<div class="plab">${esc(q[2])}</div>`:''}<div class="p wp">${q[3]?`<div class="wpic">${q[3]}</div>`:''}<div><div class="en">${say(q[0])}<span>${esc(q[0])}</span></div><div class="zh">${esc(q[1])}</div></div></div>`).join('')}<div class="row"><button class="btn alt" data-sayall="${n}">▶ 念整篇</button></div></div>`}
  if(a.type==='order')h=a.items.map((q,i)=>`<div class="q"><div class="wp"><span class="n">${i+1}.</span>${q[3]?`<div class="wpic">${q[3]}</div>`:''}<span class="zhw2">${esc(q[1])}</span> <span class="mark" id="m-${id(i)}"></span></div>${ordHTML(a,n,i)}<div class="model" id="md-${id(i)}">正確：<b>${esc(q[0])}</b></div><div class="row"><button class="mini go" data-c1="${n}|${i}">✔ 批改這題</button><button class="mini" data-r1="${n}|${i}">↺ 重排這題</button></div></div>`).join('');
  if(a.type==='recite')h=`<p class="hint">看圖片，一句一句寫。每寫完一句就按「批改這句」。</p>`+a.items.map((q,i)=>{const k=id(i);if(ans[k]&&ans[k].length>q[0].length*3)delete ans[k];return `<div class="q"><div class="wp"><span class="n">${i+1}.</span><div class="wpic">${q[3]||''}</div><span class="mark" id="m-${k}"></span></div><div class="hintbox" id="hb-${k}">${esc(toks(q[0]).map(w=>w.replace(/^([“"(]?[A-Za-z])[A-Za-z’'\-]*/,'$1＿')).join(' '))}</div><div class="hintbox" id="pk-${k}">${esc(q[0])}</div>${txt(k,1)}<div class="model" id="md-${k}"></div><div class="row"><button class="mini go" data-c1="${n}|${i}">✔ 批改這句</button><button class="mini" data-r1="${n}|${i}">↺ 重寫這句</button><button class="mini" data-hint="${k}">💡 第一個字母</button><button class="mini" data-peek="${k}">👀 偷看 5 秒</button></div></div>`}).join('');
 
@@ -1863,9 +1882,11 @@ function actKid(a,n){const id=i=>`${L.id}-${n}-${i}`;let h='';
   if(t==='sel')return `<div class="q">${lab}${sel(id(i),q[3])}<span class="mark" id="m-${id(i)}"></span></div>`;
   if(t==='choice')return `<div class="q" id="q-${id(i)}">${lab}${[0,1].map(k=>`<button class="opt${ans[id(i)]===k?' pick':''}" data-id="${id(i)}" data-k="${k}">${esc(q[k+3])}</button>`).join('')}<span class="mark" id="m-${id(i)}"></span></div>`;
   return `<div class="q">${lab}<span class="mark" id="m-${id(i)}"></span>${ordHTML(a,n,i)}<div class="model" id="md-${id(i)}">參考答案：<b>${esc(q[4])}</b><br><span class="hint">${esc(q[5])}</span></div><div class="row"><button class="mini go" data-c1="${n}|${i}">✔ 批改這題</button><button class="mini" data-r1="${n}|${i}">↺ 重排這題</button></div></div>`}).join('');
- if(a.type==='essay'){let lp=-1;h=a.items.map((q,i)=>{const hd=q[0]!==lp?`<div class="eshd"><b>${esc(a.paras[q[0]][0])}</b><span class="escue">口訣：${esc(a.paras[q[0]][1])}</span></div>`:'';lp=q[0];const parts=q[2].split('____');return hd+`<div class="q"><div class="esrow"><span class="esc">${esc(q[1])}</span><span>${esc(parts[0])}${parts.length>1?sel(id(i),q[4])+esc(parts[1]):''}</span> <span class="mark" id="m-${id(i)}"></span></div><div class="zh">${esc(q[3])}</div></div>`}).join('')+`<div class="essaybox" id="eb-${n}">${essayHTML(a,n)}</div>`}
+ if(a.type==='essay'){let lp=-1;h=a.items.map((q,i)=>{const hd=q[0]!==lp?`<div class="eshd"><b>${esc(a.paras[q[0]][0])}</b><span class="escue">口訣：${esc(a.paras[q[0]][1])}</span></div>`:'';lp=q[0];const parts=q[2].split('____');return hd+`<div class="q"><div class="esrow"><span class="esc">${(a.icons&&a.icons[q[1]])||''}${esc(q[1])}</span><span>${esc(parts[0])}${parts.length>1?sel(id(i),q[4])+esc(parts[1]):''}</span> <span class="mark" id="m-${id(i)}"></span></div><div class="zh">${esc(q[3])}</div></div>`}).join('')+`<div class="essaybox" id="eb-${n}">${essayHTML(a,n)}</div>`}
  const grid=a.grid?`<pre class="lgrid">${a.grid.map(esc).join('\n')}</pre>`:'';
  return `<div class="kid" id="act-${n}"><span class="tag">${a.tag}</span><h2>${a.h}</h2><p class="zh">${a.zh}</p>${bank(a.bank)}${grid}${exl(a.ex)}${h}<div class="row"><button class="btn" data-chk="${n}">批改</button><button class="btn alt" data-redo="${n}">重新練習</button><button class="btn alt" id="wo-${n}" data-wo="${n}" hidden>只看錯題</button><button class="btn warn2" id="wr-${n}" data-wr="${n}" hidden>↺ 只練錯題</button><span class="score" id="s-${L.id}-${n}"></span></div></div>`}
+const blk=t=>esc(t).replace(/____/g,'<span class="pbl"></span>');
+function planHTML(P){return `<div class="plan"><div class="plh"><b>${esc(P.title)}</b><span>${esc(P.prompt)}</span><em>${esc(P.zh)}</em></div><div class="plg">${P.paras.map((p,i)=>`<div class="plc" style="--pc:${p.col}"><div class="plp"><span class="plno">Paragraph ${i+1}</span><span class="plbig">${p.icon} ${esc(p.t)}</span><span class="plcue">口訣：${p.cues.map(c=>`<b>${c[0]}${esc(c[1])}</b>`).join('・')}</span></div>${p.lines.map(l=>`<div class="pll"><span class="pli">${l[0]}</span><div><b class="plk">${esc(l[1])}</b><span class="ple">${blk(l[2])}</span><div class="plz">${esc(l[3])}</div></div></div>`).join('')}</div>`).join('')}</div></div>`}
 function essayTxt(a,n){return a.paras.map((p,pi)=>a.items.map((q,i)=>[q,i]).filter(([q])=>q[0]===pi).map(([q,i])=>q[2].replace('____',ans[`${L.id}-${n}-${i}`]||'____')).join(' '))}
 function essayHTML(a,n){const ps=essayTxt(a,n);const full=ps.join(' ');return `<h3>✍️ 我的作文 My Writing ${full.includes('____')?'':say(full)}</h3><div class="estt">${esc(a.title||'')}</div>${ps.map(p=>`<p>${esc(p).replace(/____/g,'<span class="wrb">____</span>')}</p>`).join('')}<p class="hint">${full.includes('____')?'每一句選好，作文就會一句一句長出來。':'完成了！按喇叭聽整篇，再抄到紙本上。'}</p>`}
 function clearItem(n,i){const k=`${L.id}-${n}-${i}`;const a=L.acts[n];delete ans[k];const m=$('m-'+k);if(m){m.innerHTML='';m.className='mark';const c=m.closest('.q,tr');if(c)c.classList.remove('isok','isbad')}const md=$('md-'+k);if(md)md.classList.remove('on');
@@ -1882,7 +1903,7 @@ function actAns(a){
  if(a.type==='match')return `<ul>${a.items.map((q,i)=>`<li><b>${i+1}. ${esc(q[2])}</b>：${esc(q[1])}</li>`).join('')}</ul>`;
  return a.items.map((q,i)=>`<div class="ask" style="display:block"><b>${i+(a.ex?2:1)}. ${esc(q[3])}</b><br>${esc(q[4])}</div>`).join('')}
 function drawPrac(){
- $('p-prac').innerHTML=(L.note?`<div class="warn">${esc(L.note)}</div>`:'')+L.acts.map((a,n)=>`<div class="sec">${actKid(a,n)}<div class="guide"><span class="tag">家長手冊</span><h3>${esc(a.tag.split('｜')[1])} 答案與講解</h3><p>${esc(a.gtxt)}</p><details class="ans"><summary>顯示答案（請先讓孩子自己寫）</summary>${actAns(a)}</details>${n===0&&L.workbook?L.workbook:''}${n===L.acts.length-1?`<h3 style="margin-top:16px">考前檢查表</h3><ul>${L.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div></div>`).join('')+
+ $('p-prac').innerHTML=(L.note?`<div class="warn">${esc(L.note)}</div>`:'')+(L.plan?planHTML(L.plan):'')+L.acts.map((a,n)=>`<div class="sec">${actKid(a,n)}<div class="guide"><span class="tag">家長手冊</span><h3>${esc(a.tag.split('｜')[1])} 答案與講解</h3><p>${esc(a.gtxt)}</p><details class="ans"><summary>顯示答案（請先讓孩子自己寫）</summary>${actAns(a)}</details>${n===0&&L.workbook?L.workbook:''}${n===L.acts.length-1?`<h3 style="margin-top:16px">考前檢查表</h3><ul>${L.check.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div></div>`).join('')+
   `<div class="row" style="justify-content:flex-end"><span class="score" id="tot"></span><button class="btn alt" id="reset">全部清除，整課重新練習</button></div><p class="hint" style="text-align:right">清除只會擦掉作答，星星和學習紀錄都會保留。</p>`}
 const saveAns=()=>store.set('ans-'+L.id,ans);
 const setM=(id,ok,cor)=>{const m=$('m-'+id);if(m){m.innerHTML=ok?'✓':'✗'+(cor?`<span class="fixans">正確答案：<b>${esc(cor)}</b></span>`:'');m.className='mark '+(ok?'ok':'bad');const c=m.closest('.q,tr');if(c){c.classList.toggle('isok',!!ok);c.classList.toggle('isbad',!ok)}}const el=$(id);if(el&&el.classList.contains('fill'))el.className='fill '+(ok?'ok':'bad')};
