@@ -186,6 +186,9 @@ details.ans>summary{cursor:pointer;font-weight:700;color:var(--skyink);min-heigh
 .bank span{background:var(--orbg);color:var(--or);border-radius:8px;padding:2px 10px;font-weight:700}
 .bank s{opacity:.6}
 .bank span{overflow-wrap:anywhere}
+.eshd{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:16px 0 4px;padding:6px 10px;border-radius:10px;background:#ede9fe;color:#5b21b6}.eshd b{font-size:16px}.escue{font-weight:700;font-size:14px}
+.esrow{line-height:2.2}.esrow select.fill{display:inline-block;width:auto;max-width:100%;margin:0 4px;vertical-align:middle}.esc{display:inline-block;min-width:2.2em;text-align:center;background:#7c3aed;color:#fff;border-radius:8px;padding:0 8px;margin-right:6px;font-weight:700;font-size:14px;line-height:1.7}
+.essaybox{margin-top:16px;border:2px dashed #7c3aed;border-radius:14px;padding:12px 16px;background:#faf5ff}.essaybox h3{margin:0 0 6px;display:flex;align-items:center;gap:6px}.essaybox p{font-size:17px;line-height:1.7;text-indent:2em;margin:6px 0}.essaybox p.hint{text-indent:0;font-size:13px}.estt{text-align:center;font:600 19px Fredoka,sans-serif}.wrb{color:#7c3aed;font-weight:700}
 .lgrid{font:600 18px/1.5 ui-monospace,Menlo,monospace;background:var(--orbg);color:var(--ink);border-radius:12px;padding:10px 14px;display:inline-block;letter-spacing:.1em;overflow-x:auto;max-width:100%}
 .ex{color:var(--soft);font-style:italic}
 .chart th{background:var(--leafbg);color:var(--leaf)}
@@ -1486,6 +1489,82 @@ BOOK4.push(
    gtxt:'孩子第 2 題寫 We can use special nets. 意思對，可以補完整：We can use new fishing nets so big animals can swim out. 第 3 題 We can stop oil and dirty water. 也可以，再加上 marine parks 更好。'}],
  check:['能說出海洋的五種危險','能分類 Pollution、Fishing、Damage','能說出三種解決方法：新規定、新漁網、海洋保護區']}
 );
+const BOOKW=[
+{id:'w1',no:1,lab:'Writing 1',t:'How Fish Protect Their Babies',zt:'魚怎麼保護寶寶',pages:'第五冊 Lesson 5 Fish',apages:'老師寫作作業',col:'#7c3aed',art:'🐟',genre:'Writing · 第五冊 Lesson 5 Fish',ready:true,
+ note:'老師的題目：Choose one fish from the lessons and describe how it protects its babies.（從學過的魚類中選一種，描述牠怎麼保護寶寶。）三段，每段三到四句。',
+ voc:{'protect':'保護','pouch':'育兒袋','nest':'巢','egg case':'卵鞘','hatch':'孵化','safe':'安全的','female':'雌性','male':'雄性','special':'特別的'},
+ vocab:[['protect','v.','保護','🛡️','How do fish protect their babies?','魚怎麼保護牠們的寶寶？','Q'],
+  ['babies','n.','寶寶（複數）','👶','Fish protect their babies.','魚保護牠們的寶寶。','Q'],
+  ['special','adj.','特別的','⭐','The seahorse is a special fish.','海馬是一種特別的魚。','Q'],
+  ['female','n.','雌性','♀️','The female lays her eggs.','雌的產卵。','Q'],
+  ['male','n.','雄性','♂️','The male keeps the eggs safe.','雄的保護卵的安全。','Q'],
+  ['pouch','n.','育兒袋','👝','a special pouch on the male’s front','雄海馬前面的特別育兒袋','Q'],
+  ['nest','n.','巢','🪺','The male stickleback builds a nest.','雄三刺魚築巢。','Q'],
+  ['egg case','n.','卵鞘','🫙','Some sharks lay their eggs in a hard egg case.','有些鯊魚把卵產在硬卵鞘裡。','Q'],
+  ['hatch','v.','孵化','🐣','The eggs stay safe until they hatch.','卵一直很安全，直到孵化。','Q'],
+  ['safe','adj.','安全的','✅','keeps its babies safe','讓寶寶安全','Q'],
+  ['First, Next, Then, Finally','phr.','首先、接著、然後、最後','🔢','First, … Next, … Then, … Finally, …','第二段用這四個字把步驟排好',''],
+  ['I think …','phr.','我覺得……','💭','I think the seahorse is an amazing dad.','我覺得海馬是很棒的爸爸。','']],
+ read:[
+ {page:'範文',title:'Paragraph 1: Introduction',zt:'第一段 開頭｜口訣：問・選・說',
+  g:{key:'開頭三句：先「問」讀者一個問題，再說你「選」哪一種魚，最後「說」牠為什麼特別。',gram:['Do you know how …?「你知道……怎麼……嗎？」','I chose the ____.「我選了＿＿。」','The ____ is a special fish because ____.「＿＿是很特別的魚，因為＿＿。」'],tip:'口訣「問・選・說」，三個字對三句話。'},
+  paras:[['Do you know how fish protect their babies? I chose the seahorse. The seahorse is a special fish because the dad takes care of the eggs.','你知道魚怎麼保護牠們的寶寶嗎？我選了海馬。海馬是一種很特別的魚，因為是爸爸照顧卵。',[['Which fish did the writer choose?','作者選了哪一種魚？','The seahorse.'],['Why is the seahorse special?','海馬為什麼特別？','The dad takes care of the eggs.']]]]},
+ {page:'範文',title:'Paragraph 2: Body',zt:'第二段 內容｜口訣：先・再・然後・最後',
+  g:{key:'中間四句用 First、Next、Then、Finally 把保護寶寶的步驟照順序說出來。',gram:['First, ….「首先……」','Next, ….「接著……」','Then, ….「然後……」','Finally, ….「最後……」'],tip:'每一句開頭的順序詞後面都要加逗號。資料來源：課本 p.17。'},
+  paras:[['First, the female seahorse lays her eggs in a special pouch on the male’s front. Next, the male keeps the eggs safe inside his pouch. Then, the eggs stay there until they are ready to hatch. Finally, the baby seahorses swim out into the ocean.','首先，雌海馬把卵產在雄海馬前面一個特別的育兒袋裡。接著，雄海馬把卵安全地保護在育兒袋裡。然後，卵一直待在那裡，直到準備好孵化。最後，海馬寶寶游出來，游進大海。',[['Where does the female lay her eggs?','雌海馬把卵產在哪裡？','In a special pouch on the male’s front.'],['Who keeps the eggs safe?','誰保護卵的安全？','The male (the dad).']]]]},
+ {page:'範文',title:'Paragraph 3: Conclusion',zt:'第三段 結尾｜口訣：所以・我覺得・你',
+  g:{key:'結尾三句：「所以」這就是牠保護寶寶的方法；「我覺得」說出自己的感想；最後對讀「你」說一句話。',gram:['This is how the ____ protects its babies.「這就是＿＿保護寶寶的方法。」','I think the ____ is ____.「我覺得＿＿是＿＿。」','Now you know how ….「現在你知道……了！」'],tip:'protects 的 s 不要漏掉（the seahorse 是一隻，要加 s）。'},
+  paras:[['This is how the seahorse protects its babies. I think the seahorse is an amazing dad. Now you know how a seahorse keeps its babies safe!','這就是海馬保護寶寶的方法。我覺得海馬是很棒的爸爸。現在你知道海馬怎麼讓寶寶安全了！',[['What does the writer think about the seahorse?','作者覺得海馬怎麼樣？','It is an amazing dad.']]]]}],
+ acts:[
+ {tag:'寫作｜題目與範文',h:'How Fish Protect Their Babies',zh:'先和家長一起讀題目、口訣和範文，聽一聽、念一念。接下來有三關。',type:'model',
+  prompt:['Choose one fish from the lessons and describe how it protects its babies.','從學過的魚類中選一種，描述牠怎麼保護寶寶。'],
+  def:[['Paragraph 1 口訣：問・選・說　Do you know how …? / I chose the ____. / The ____ is a special fish because ____.','第一段：問讀者一個問題 → 說你選哪一種魚 → 說牠為什麼特別'],
+   ['Paragraph 2 口訣：先・再・然後・最後　First, … / Next, … / Then, … / Finally, …','第二段：用四個順序詞，照順序說牠怎麼保護卵和寶寶'],
+   ['Paragraph 3 口訣：所以・我覺得・你　This is how … / I think … / Now you know …','第三段：這就是牠的方法 → 我的感想 → 對讀者說一句話']],
+  items:[['Do you know how fish protect their babies? I chose the seahorse. The seahorse is a special fish because the dad takes care of the eggs.','你知道魚怎麼保護寶寶嗎？我選了海馬。海馬很特別，因為是爸爸照顧卵。','第一段 開頭（問・選・說）','❓'],
+   ['First, the female seahorse lays her eggs in a special pouch on the male’s front. Next, the male keeps the eggs safe inside his pouch. Then, the eggs stay there until they are ready to hatch. Finally, the baby seahorses swim out into the ocean.','首先，雌海馬把卵產在雄海馬前面的育兒袋裡。接著，雄海馬把卵安全地保護在袋子裡。然後，卵待在那裡直到孵化。最後，海馬寶寶游進大海。','第二段 內容（先・再・然後・最後）','🐴'],
+   ['This is how the seahorse protects its babies. I think the seahorse is an amazing dad. Now you know how a seahorse keeps its babies safe!','這就是海馬保護寶寶的方法。我覺得海馬是很棒的爸爸。現在你知道海馬怎麼讓寶寶安全了！','第三段 結尾（所以・我覺得・你）','💜']],
+  gtxt:'範文用海馬示範，資料來自課本 p.17。孩子可以選海馬、三刺魚（課本 p.19）或鯊魚（課本 p.17）。第二關和第三關會帶孩子寫三刺魚和鯊魚，寫紙本時三種挑一種就好。'},
+ {tag:'寫作｜第一關：背句型',h:'Level 1: Put the words in order.',zh:'看口訣和中文，點字卡排出範文的句子。排好最後一張就會馬上批改。',type:'order',
+  items:[['Do you know how fish protect their babies?','【問】你知道魚怎麼保護寶寶嗎？','',''],
+   ['I chose the seahorse.','【選】我選了海馬。','',''],
+   ['The seahorse is a special fish because the dad takes care of the eggs.','【說】海馬很特別，因為是爸爸照顧卵。','',''],
+   ['First, the female seahorse lays her eggs in a special pouch.','【先】首先，雌海馬把卵產在特別的育兒袋裡。','',''],
+   ['Next, the male keeps the eggs safe inside his pouch.','【再】接著，雄海馬把卵安全地保護在袋子裡。','',''],
+   ['Then, the eggs stay there until they are ready to hatch.','【然後】然後，卵待在那裡直到準備好孵化。','',''],
+   ['Finally, the baby seahorses swim out into the ocean.','【最後】最後，海馬寶寶游進大海。','',''],
+   ['This is how the seahorse protects its babies.','【所以】這就是海馬保護寶寶的方法。','',''],
+   ['I think the seahorse is an amazing dad.','【我覺得】我覺得海馬是很棒的爸爸。','',''],
+   ['Now you know how a seahorse keeps its babies safe!','【你】現在你知道海馬怎麼讓寶寶安全了！','','']],
+  gtxt:'第一關把十句句型排熟，第二、三關就是把這些句型換成別的魚。小技巧：大寫字母開頭的字放第一個，有句點或問號的字放最後。'},
+ {tag:'寫作｜第二關：寫三刺魚',h:'Level 2: Write about the stickleback.',zh:'照著口訣，每一句選一個最合適的字。選好的句子會在下面組成一篇作文。',type:'essay',title:'How the Stickleback Protects Its Babies',
+  paras:[['第一段 開頭','問・選・說'],['第二段 內容','先・再・然後・最後'],['第三段 結尾','所以・我覺得・你']],
+  items:[[0,'問','Do you know how ____ protect their babies?','你知道魚怎麼保護寶寶嗎？',['fish','birds','insects'],'fish',''],
+   [0,'選','I chose the ____.','我選了三刺魚。',['three-spined stickleback','seahorse','tuna fish'],'three-spined stickleback','這一篇寫三刺魚。'],
+   [0,'說','The stickleback is a special fish because ____.','三刺魚很特別，因為爸爸會替卵築巢。',['the dad builds a nest for the eggs','it is the biggest fish','it lays six million eggs'],'the dad builds a nest for the eggs','課本 p.19'],
+   [1,'先','First, the male builds a ____.','首先，雄三刺魚築一個巢。',['nest','pouch','egg case'],'nest','p.19'],
+   [1,'再','Next, part of his body changes to a ____ color.','接著，牠身體的一部分變成紅色。',['red','blue','silver'],'red','p.19'],
+   [1,'然後','Then, the females see his bright colors and lay their eggs in his ____.','然後，雌魚看到牠鮮豔的顏色，把卵產在牠的巢裡。',['nest','mouth','pouch'],'nest','p.19'],
+   [1,'最後','Finally, the nest keeps the eggs ____ until they hatch.','最後，巢保護卵的安全，直到孵化。',['safe','cold','dry'],'safe',''],
+   [2,'所以','This is how the stickleback ____ its babies.','這就是三刺魚保護寶寶的方法。',['protects','eats','finds'],'protects','protects 要加 s'],
+   [2,'我覺得','I think the stickleback is a ____ dad.','我覺得三刺魚是很棒的爸爸。',['great','lazy','scary'],'great','紙本上可以換成自己的感想，例如 hard-working、kind。'],
+   [2,'你','Now you know how a stickleback keeps its babies ____!','現在你知道三刺魚怎麼讓寶寶安全了！',['safe','hungry','cold'],'safe','']],
+  gtxt:'每一句都只有一個空格，選錯的選項是別的魚的特徵，可以順便複習。全部選對後，下面就是一篇完整的三段作文，可以按喇叭聽，再請孩子抄到紙本。'},
+ {tag:'寫作｜第三關：寫鯊魚',h:'Level 3: Write about the shark.',zh:'換一種魚，用同樣的口訣再寫一篇。這次是鯊魚媽媽。',type:'essay',title:'How the Shark Protects Its Babies',
+  paras:[['第一段 開頭','問・選・說'],['第二段 內容','先・再・然後・最後'],['第三段 結尾','所以・我覺得・你']],
+  items:[[0,'問','Do you know how ____ protect their babies?','你知道魚怎麼保護寶寶嗎？',['fish','frogs','birds'],'fish',''],
+   [0,'選','I chose the ____.','我選了鯊魚。',['shark','salmon','whale shark'],'shark',''],
+   [0,'說','The shark is a special fish because ____.','鯊魚很特別，因為牠的卵在硬硬的卵鞘裡長大。',['its eggs grow in a hard egg case','the dad carries the eggs','it swims up waterfalls'],'its eggs grow in a hard egg case','課本 p.17'],
+   [1,'先','First, the female shark lays her eggs in a hard ____.','首先，雌鯊魚把卵產在硬硬的卵鞘裡。',['egg case','nest','pouch'],'egg case','p.17'],
+   [1,'再','Next, the egg case keeps the eggs ____.','接著，卵鞘保護卵的安全。',['safe','hot','dry'],'safe','p.17'],
+   [1,'然後','Then, the baby shark eats the ____ inside the egg.','然後，鯊魚寶寶吃卵裡面的卵黃。',['yolk','plants','insects'],'yolk','p.16：每顆卵裡都有卵黃'],
+   [1,'最後','Finally, the baby shark ____ out of the egg case.','最後，鯊魚寶寶從卵鞘孵出來。',['hatches','flies','jumps'],'hatches','the baby shark 是一隻，hatch 要加 es'],
+   [2,'所以','This is how the shark ____ its babies.','這就是鯊魚保護寶寶的方法。',['protects','eats','finds'],'protects',''],
+   [2,'我覺得','I think the shark is a ____ mom.','我覺得鯊魚是很聰明的媽媽。',['smart','lazy','tiny'],'smart','紙本上可以換成自己的感想。'],
+   [2,'你','Now you know how a shark keeps its babies ____!','現在你知道鯊魚怎麼讓寶寶安全了！',['safe','hungry','cold'],'safe','']],
+  gtxt:'寫紙本時，孩子從海馬、三刺魚、鯊魚選一種，照「問・選・說／先・再・然後・最後／所以・我覺得・你」三段寫，每段三、四句。第三段的「我覺得」鼓勵孩子換成自己的形容詞。'}],
+ check:['能說出三段的口訣：問・選・說／先・再・然後・最後／所以・我覺得・你','能用 First, Next, Then, Finally 把步驟排順序','能說出海馬、三刺魚、鯊魚各怎麼保護卵','句子開頭大寫、結尾有句點；protects、hatches 這類動詞要加 s/es']}
+];
 const MIND={
 intro:{c:['Life Cycle','生命週期','🔄'],n:[['Animals are born.','動物出生','🐣'],['They grow up.','長大','📈'],['They find a mate.','找配偶','💕'],['They have babies or lay eggs.','生寶寶或產卵','🥚'],['The babies grow up.','寶寶長大','🐥'],['The cycle starts again.','週期重新開始','🔁']]},
 ch1:{c:['Animal Groups','動物的分類','🐾'],n:[['Invertebrates have no backbone (95%).','無脊椎動物：沒有脊椎（95%）','🐛'],['Arthropods are the biggest group.','節肢動物是最大的一群','🕷️'],['Vertebrates have a backbone.','脊椎動物：有脊椎','🦴'],['Fish, amphibians, reptiles, birds, mammals','脊椎動物五大類','🐟🐸🦎🐦🐘'],['Carnivores, herbivores, omnivores','肉食、草食、雜食動物','🍖🌿'],['Males make sperm. Females make eggs.','雄性製造精子，雌性製造卵子','♂️♀️'],['Fertilization: sperm joins an egg.','受精：精子和卵結合','➕']]},
@@ -1560,8 +1639,10 @@ const ZY={"導論、介紹":[["導","ㄉㄠˇ"],["論","ㄌㄨㄣˋ"],["、",""]
 Object.assign(ZY,{"海洋生物":[["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"],["生","ㄕㄥ"],["物","ㄨˋ"]],"鹹水的":[["鹹","ㄒㄧㄢˊ"],["水","ㄕㄨㄟˇ"],["的","˙ㄉㄜ"]],"地球":[["地","ㄉㄧˋ"],["球","ㄑㄧㄡˊ"]],"覆蓋":[["覆","ㄈㄨˋ"],["蓋","ㄍㄞˋ"]],"植物":[["植","ㄓˊ"],["物","ㄨˋ"]],"鯨魚":[["鯨","ㄐㄧㄥ"],["魚","ㄩˊ"]],"哺乳動物":[["哺","ㄅㄨˇ"],["乳","ㄖㄨˇ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"結冰的、冰冷的":[["結","ㄐㄧㄝˊ"],["冰","ㄅㄧㄥ"],["的","˙ㄉㄜ"],["、",""],["冰","ㄅㄧㄥ"],["冷","ㄌㄥˇ"],["的","˙ㄉㄜ"]],"北極":[["北","ㄅㄟˇ"],["極","ㄐㄧˊ"]],"南極":[["南","ㄋㄢˊ"],["極","ㄐㄧˊ"]],"熱帶地區":[["熱","ㄖㄜˋ"],["帶","ㄉㄞˋ"],["地","ㄉㄧˋ"],["區","ㄑㄩ"]],"北冰洋":[["北","ㄅㄟˇ"],["冰","ㄅㄧㄥ"],["洋","ㄧㄤˊ"]],"大西洋":[["大","ㄉㄚˋ"],["西","ㄒㄧ"],["洋","ㄧㄤˊ"]],"太平洋":[["太","ㄊㄞˋ"],["平","ㄆㄧㄥˊ"],["洋","ㄧㄤˊ"]],"印度洋":[["印","ㄧㄣˋ"],["度","ㄉㄨˋ"],["洋","ㄧㄤˊ"]],"南冰洋（南大洋）":[["南","ㄋㄢˊ"],["冰","ㄅㄧㄥ"],["洋","ㄧㄤˊ"],["（",""],["南","ㄋㄢˊ"],["大","ㄉㄚˋ"],["洋","ㄧㄤˊ"],["）",""]],"世界的海洋":[["世","ㄕˋ"],["界","ㄐㄧㄝˋ"],["的","˙ㄉㄜ"],["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"]],"五":[["五","ㄨˇ"]],"百分之":[["百","ㄅㄞˇ"],["分","ㄈㄣ"],["之","ㄓ"]],"海岸、海邊":[["海","ㄏㄞˇ"],["岸","ㄢˋ"],["、",""],["海","ㄏㄞˇ"],["邊","ㄅㄧㄢ"]],"冰":[["冰","ㄅㄧㄥ"]],"冬天":[["冬","ㄉㄨㄥ"],["天","ㄊㄧㄢ"]],"溫暖的":[["溫","ㄨㄣ"],["暖","ㄋㄨㄢˇ"],["的","˙ㄉㄜ"]],"熱帶的":[["熱","ㄖㄜˋ"],["帶","ㄉㄞˋ"],["的","˙ㄉㄜ"]],"色彩繽紛的":[["色","ㄙㄜˋ"],["彩","ㄘㄞˇ"],["繽","ㄅㄧㄣ"],["紛","ㄈㄣ"],["的","˙ㄉㄜ"]],"珊瑚礁":[["珊","ㄕㄢ"],["瑚","ㄏㄨˊ"],["礁","ㄐㄧㄠ"]],"波浪":[["波","ㄅㄛ"],["浪","ㄌㄤˋ"]],"風":[["風","ㄈㄥ"]],"吹":[["吹","ㄔㄨㄟ"]],"洋流":[["洋","ㄧㄤˊ"],["流","ㄌㄧㄡˊ"]],"潮汐":[["潮","ㄔㄠˊ"],["汐","ㄒㄧˋ"]],"漲潮／退潮":[["漲","ㄓㄤˇ"],["潮","ㄔㄠˊ"],["／",""],["退","ㄊㄨㄟˋ"],["潮","ㄔㄠˊ"]],"移動、運動":[["移","ㄧˊ"],["動","ㄉㄨㄥˋ"],["、",""],["運","ㄩㄣˋ"],["動","ㄉㄨㄥˋ"]],"保護自己安全":[["保","ㄅㄠˇ"],["護","ㄏㄨˋ"],["自","ㄗˋ"],["己","ㄐㄧˇ"],["安","ㄢ"],["全","ㄑㄩㄢˊ"]],"公尺":[["公","ㄍㄨㄥ"],["尺","ㄔˇ"]],"托住、撐起":[["托","ㄊㄨㄛ"],["住","ㄓㄨˋ"],["、",""],["撐","ㄔㄥ"],["起","ㄑㄧˇ"]],"誰吃什麼？":[["誰","ㄕㄨㄟˊ"],["吃","ㄔ"],["什","ㄕㄣˊ"],["麼","˙ㄇㄜ"],["？",""]],"浮游生物":[["浮","ㄈㄨˊ"],["游","ㄧㄡˊ"],["生","ㄕㄥ"],["物","ㄨˋ"]],"植物性浮游生物":[["植","ㄓˊ"],["物","ㄨˋ"],["性","ㄒㄧㄥˋ"],["浮","ㄈㄨˊ"],["游","ㄧㄡˊ"],["生","ㄕㄥ"],["物","ㄨˋ"]],"動物性浮游生物":[["動","ㄉㄨㄥˋ"],["物","ㄨˋ"],["性","ㄒㄧㄥˋ"],["浮","ㄈㄨˊ"],["游","ㄧㄡˊ"],["生","ㄕㄥ"],["物","ㄨˋ"]],"陽光":[["陽","ㄧㄤˊ"],["光","ㄍㄨㄤ"]],"靠近上層":[["靠","ㄎㄠˋ"],["近","ㄐㄧㄣˋ"],["上","ㄕㄤˋ"],["層","ㄘㄥˊ"]],"重要的":[["重","ㄓㄨㄥˋ"],["要","ㄧㄠˋ"],["的","˙ㄉㄜ"]],"食物鏈":[["食","ㄕˊ"],["物","ㄨˋ"],["鏈","ㄌㄧㄢˋ"]],"海豚":[["海","ㄏㄞˇ"],["豚","ㄊㄨㄣˊ"]],"大白鯊":[["大","ㄉㄚˋ"],["白","ㄅㄞˊ"],["鯊","ㄕㄚ"]],"獵物":[["獵","ㄌㄧㄝˋ"],["物","ㄨˋ"]],"抓":[["抓","ㄓㄨㄚ"]],"公車":[["公","ㄍㄨㄥ"],["車","ㄔㄜ"]],"牙齒（複數）":[["牙","ㄧㄚˊ"],["齒","ㄔˇ"],["（",""],["複","ㄈㄨˋ"],["數","ㄕㄨˋ"],["）",""]],"蝦子":[["蝦","ㄒㄧㄚ"],["子","˙ㄗ"]],"海藻":[["海","ㄏㄞˇ"],["藻","ㄗㄠˇ"]],"巨藻、海帶":[["巨","ㄐㄩˋ"],["藻","ㄗㄠˇ"],["、",""],["海","ㄏㄞˇ"],["帶","ㄉㄞˋ"]],"海膽":[["海","ㄏㄞˇ"],["膽","ㄉㄢˇ"]],"海獺":[["海","ㄏㄞˇ"],["獺","ㄊㄚˋ"]],"足夠的":[["足","ㄗㄨˊ"],["夠","ㄍㄡˋ"],["的","˙ㄉㄜ"]],"海岸":[["海","ㄏㄞˇ"],["岸","ㄢˋ"]],"充滿":[["充","ㄔㄨㄥ"],["滿","ㄇㄢˇ"]],"鳥":[["鳥","ㄋㄧㄠˇ"]],"貝類、有殼的海洋動物":[["貝","ㄅㄟˋ"],["類","ㄌㄟˋ"],["、",""],["有","ㄧㄡˇ"],["殼","ㄎㄜˊ"],["的","˙ㄉㄜ"],["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"]],"進食、覓食":[["進","ㄐㄧㄣˋ"],["食","ㄕˊ"],["、",""],["覓","ㄇㄧˋ"],["食","ㄕˊ"]],"安全的":[["安","ㄢ"],["全","ㄑㄩㄢˊ"],["的","˙ㄉㄜ"]],"丟、拋":[["丟","ㄉㄧㄡ"],["、",""],["拋","ㄆㄠ"]],"岩石":[["岩","ㄧㄢˊ"],["石","ㄕˊ"]],"帶走、捲走":[["帶","ㄉㄞˋ"],["走","ㄗㄡˇ"],["、",""],["捲","ㄐㄩㄢˇ"],["走","ㄗㄡˇ"]],"退潮":[["退","ㄊㄨㄟˋ"],["潮","ㄔㄠˊ"]],"變乾、乾掉":[["變","ㄅㄧㄢˋ"],["乾","ㄍㄢ"],["、",""],["乾","ㄍㄢ"],["掉","ㄉㄧㄠˋ"]],"笠螺（帽貝）":[["笠","ㄌㄧˋ"],["螺","ㄌㄨㄛˊ"],["（",""],["帽","ㄇㄠˋ"],["貝","ㄅㄟˋ"],["）",""]],"腳（軟體動物的腹足）":[["腳","ㄐㄧㄠˇ"],["（",""],["軟","ㄖㄨㄢˇ"],["體","ㄊㄧˇ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"],["的","˙ㄉㄜ"],["腹","ㄈㄨˋ"],["足","ㄗㄨˊ"],["）",""]],"緊緊抓住":[["緊","ㄐㄧㄣˇ"],["緊","ㄐㄧㄣˇ"],["抓","ㄓㄨㄚ"],["住","ㄓㄨˋ"]],"殼":[["殼","ㄎㄜˊ"]],"鹹的":[["鹹","ㄒㄧㄢˊ"],["的","˙ㄉㄜ"]],"紅樹林（紅樹）":[["紅","ㄏㄨㄥˊ"],["樹","ㄕㄨˋ"],["林","ㄌㄧㄣˊ"],["（",""],["紅","ㄏㄨㄥˊ"],["樹","ㄕㄨˋ"],["）",""]],"根":[["根","ㄍㄣ"]],"鹹水、海水":[["鹹","ㄒㄧㄢˊ"],["水","ㄕㄨㄟˇ"],["、",""],["海","ㄏㄞˇ"],["水","ㄕㄨㄟˇ"]],"海葵":[["海","ㄏㄞˇ"],["葵","ㄎㄨㄟˊ"]],"觸手":[["觸","ㄔㄨˋ"],["手","ㄕㄡˇ"]],"螫、刺":[["螫","ㄕˋ"],["、",""],["刺","ㄘˋ"]],"縮回來":[["縮","ㄙㄨㄛ"],["回","ㄏㄨㄟˊ"],["來","ㄌㄞˊ"]],"哺乳動物和鳥類":[["哺","ㄅㄨˇ"],["乳","ㄖㄨˇ"],["動","ㄉㄨㄥˋ"],["物","ㄨˋ"],["和","ㄏㄜˊ"],["鳥","ㄋㄧㄠˇ"],["類","ㄌㄟˋ"]],"媽媽":[["媽","ㄇㄚ"],["媽","˙ㄇㄚ"]],"空氣":[["空","ㄎㄨㄥ"],["氣","ㄑㄧˋ"]],"陸地":[["陸","ㄌㄨˋ"],["地","ㄉㄧˋ"]],"進食":[["進","ㄐㄧㄣˋ"],["食","ㄕˊ"]],"和……不同":[["和","ㄏㄜˊ"],["…",""],["…",""],["不","ㄅㄨˋ"],["同","ㄊㄨㄥˊ"]],"海獅":[["海","ㄏㄞˇ"],["獅","ㄕ"]],"形狀":[["形","ㄒㄧㄥˊ"],["狀","ㄓㄨㄤˋ"]],"前腳":[["前","ㄑㄧㄢˊ"],["腳","ㄐㄧㄠˇ"]],"鰭狀肢（鰭）":[["鰭","ㄑㄧˊ"],["狀","ㄓㄨㄤˋ"],["肢","ㄓ"],["（",""],["鰭","ㄑㄧˊ"],["）",""]],"拉":[["拉","ㄌㄚ"]],"珊瑚":[["珊","ㄕㄢ"],["瑚","ㄏㄨˊ"]],"堅硬的外殼":[["堅","ㄐㄧㄢ"],["硬","ㄧㄥˋ"],["的","˙ㄉㄜ"],["外","ㄨㄞˋ"],["殼","ㄎㄜˊ"]],"顏色":[["顏","ㄧㄢˊ"],["色","ㄙㄜˋ"]],"美麗的":[["美","ㄇㄟˇ"],["麗","ㄌㄧˋ"],["的","˙ㄉㄜ"]],"水面下的":[["水","ㄕㄨㄟˇ"],["面","ㄇㄧㄢˋ"],["下","ㄒㄧㄚˋ"],["的","˙ㄉㄜ"]],"偽裝的、保護色的":[["偽","ㄨㄟˋ"],["裝","ㄓㄨㄤ"],["的","˙ㄉㄜ"],["、",""],["保","ㄅㄠˇ"],["護","ㄏㄨˋ"],["色","ㄙㄜˋ"],["的","˙ㄉㄜ"]],"小丑魚":[["小","ㄒㄧㄠˇ"],["丑","ㄔㄡˇ"],["魚","ㄩˊ"]],"獅子魚":[["獅","ㄕ"],["子","˙ㄗ"],["魚","ㄩˊ"]],"棘刺":[["棘","ㄐㄧˊ"],["刺","ㄘˋ"]],"殺死":[["殺","ㄕㄚ"],["死","ㄙˇ"]],"清潔魚（裂唇魚）":[["清","ㄑㄧㄥ"],["潔","ㄐㄧㄝˊ"],["魚","ㄩˊ"],["（",""],["裂","ㄌㄧㄝˋ"],["唇","ㄔㄨㄣˊ"],["魚","ㄩˊ"],["）",""]],"清潔":[["清","ㄑㄧㄥ"],["潔","ㄐㄧㄝˊ"]],"魚群":[["魚","ㄩˊ"],["群","ㄑㄩㄣˊ"]],"群、組":[["群","ㄑㄩㄣˊ"],["、",""],["組","ㄗㄨˇ"]],"留意、注意看":[["留","ㄌㄧㄡˊ"],["意","ㄧˋ"],["、",""],["注","ㄓㄨˋ"],["意","ㄧˋ"],["看","ㄎㄢˋ"]],"幸運的":[["幸","ㄒㄧㄥˋ"],["運","ㄩㄣˋ"],["的","˙ㄉㄜ"]],"葉海龍":[["葉","ㄧㄝˋ"],["海","ㄏㄞˇ"],["龍","ㄌㄨㄥˊ"]],"躲藏":[["躲","ㄉㄨㄛˇ"],["藏","ㄘㄤˊ"]],"海星":[["海","ㄏㄞˇ"],["星","ㄒㄧㄥ"]],"手臂、腕":[["手","ㄕㄡˇ"],["臂","ㄅㄧˋ"],["、",""],["腕","ㄨㄢˋ"]],"生長":[["生","ㄕㄥ"],["長","ㄓㄤˇ"]],"變成":[["變","ㄅㄧㄢˋ"],["成","ㄔㄥˊ"]],"害怕的":[["害","ㄏㄞˋ"],["怕","ㄆㄚˋ"],["的","˙ㄉㄜ"]],"一團（雲）":[["一","ㄧ"],["團","ㄊㄨㄢˊ"],["（",""],["雲","ㄩㄣˊ"],["）",""]],"墨汁":[["墨","ㄇㄛˋ"],["汁","ㄓ"]],"使嚇一跳":[["使","ㄕˇ"],["嚇","ㄒㄧㄚˋ"],["一","ㄧ"],["跳","ㄊㄧㄠˋ"]],"刺魨（刺河豚）":[["刺","ㄘˋ"],["魨","ㄊㄨㄣˊ"],["（",""],["刺","ㄘˋ"],["河","ㄏㄜˊ"],["豚","ㄊㄨㄣˊ"],["）",""]],"圓的":[["圓","ㄩㄢˊ"],["的","˙ㄉㄜ"]],"豎起來":[["豎","ㄕㄨˋ"],["起","ㄑㄧˇ"],["來","ㄌㄞˊ"]],"捕捉獵物":[["捕","ㄅㄨˇ"],["捉","ㄓㄨㄛ"],["獵","ㄌㄧㄝˋ"],["物","ㄨˋ"]],"聞":[["聞","ㄨㄣˊ"]],"看見":[["看","ㄎㄢˋ"],["見","ㄐㄧㄢˋ"]],"雙髻鯊（槌頭鯊）":[["雙","ㄕㄨㄤ"],["髻","ㄐㄧˋ"],["鯊","ㄕㄚ"],["（",""],["槌","ㄔㄨㄟˊ"],["頭","ㄊㄡˊ"],["鯊","ㄕㄚ"],["）",""]],"鼻孔":[["鼻","ㄅㄧˊ"],["孔","ㄎㄨㄥˇ"]],"眼睛":[["眼","ㄧㄢˇ"],["睛","ㄐㄧㄥ"]],"頭":[["頭","ㄊㄡˊ"]],"四面八方":[["四","ㄙˋ"],["面","ㄇㄧㄢˋ"],["八","ㄅㄚ"],["方","ㄈㄤ"]],"電鰩":[["電","ㄉㄧㄢˋ"],["鰩","ㄧㄠˊ"]],"電擊":[["電","ㄉㄧㄢˋ"],["擊","ㄐㄧˊ"]],"電":[["電","ㄉㄧㄢˋ"]],"電視":[["電","ㄉㄧㄢˋ"],["視","ㄕˋ"]],"水母":[["水","ㄕㄨㄟˇ"],["母","ㄇㄨˇ"]],"螫":[["螫","ㄕˋ"]],"鮟鱇魚":[["鮟","ㄢ"],["鱇","ㄎㄤ"],["魚","ㄩˊ"]],"深的":[["深","ㄕㄣ"],["的","˙ㄉㄜ"]],"黑暗的":[["黑","ㄏㄟ"],["暗","ㄢˋ"],["的","˙ㄉㄜ"]],"光、燈":[["光","ㄍㄨㄤ"],["、",""],["燈","ㄉㄥ"]],"牙齒":[["牙","ㄧㄚˊ"],["齒","ㄔˇ"]],"冰冷的海洋":[["冰","ㄅㄧㄥ"],["冷","ㄌㄥˇ"],["的","˙ㄉㄜ"],["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"]],"冰山":[["冰","ㄅㄧㄥ"],["山","ㄕㄢ"]],"夏天":[["夏","ㄒㄧㄚˋ"],["天","ㄊㄧㄢ"]],"融化":[["融","ㄖㄨㄥˊ"],["化","ㄏㄨㄚˋ"]],"一片、一塊":[["一","ㄧ"],["片","ㄆㄧㄢˋ"],["、",""],["一","ㄧ"],["塊","ㄎㄨㄞˋ"]],"北極地區":[["北","ㄅㄟˇ"],["極","ㄐㄧˊ"],["地","ㄉㄧˋ"],["區","ㄑㄩ"]],"洞":[["洞","ㄉㄨㄥˋ"]],"幼崽（小熊）":[["幼","ㄧㄡˋ"],["崽","ㄗㄞˇ"],["（",""],["小","ㄒㄧㄠˇ"],["熊","ㄒㄩㄥˊ"],["）",""]],"企鵝":[["企","ㄑㄧˋ"],["鵝","ㄜˊ"]],"潛水、跳入水中":[["潛","ㄑㄧㄢˊ"],["水","ㄕㄨㄟˇ"],["、",""],["跳","ㄊㄧㄠˋ"],["入","ㄖㄨˋ"],["水","ㄕㄨㄟˇ"],["中","ㄓㄨㄥ"]],"蛋":[["蛋","ㄉㄢˋ"]],"腳（複數）":[["腳","ㄐㄧㄠˇ"],["（",""],["複","ㄈㄨˋ"],["數","ㄕㄨˋ"],["）",""]],"海洋養殖":[["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"],["養","ㄧㄤˇ"],["殖","ㄓˊ"]],"捕魚":[["捕","ㄅㄨˇ"],["魚","ㄩˊ"]],"漁夫":[["漁","ㄩˊ"],["夫","ㄈㄨ"]],"船":[["船","ㄔㄨㄢˊ"]],"太多":[["太","ㄊㄞˋ"],["多","ㄉㄨㄛ"]],"養殖；農場":[["養","ㄧㄤˇ"],["殖","ㄓˊ"],["；",""],["農","ㄋㄨㄥˊ"],["場","ㄔㄤˇ"]],"農夫、養殖戶":[["農","ㄋㄨㄥˊ"],["夫","ㄈㄨ"],["、",""],["養","ㄧㄤˇ"],["殖","ㄓˊ"],["戶","ㄏㄨˋ"]],"很快地":[["很","ㄏㄣˇ"],["快","ㄎㄨㄞˋ"],["地","˙ㄉㄜ"]],"容易的":[["容","ㄖㄨㄥˊ"],["易","ㄧˋ"],["的","˙ㄉㄜ"]],"收集、採收":[["收","ㄕㄡ"],["集","ㄐㄧˊ"],["、",""],["採","ㄘㄞˇ"],["收","ㄕㄡ"]],"把……弄乾":[["把","ㄅㄚˇ"],["…",""],["…",""],["弄","ㄋㄨㄥˋ"],["乾","ㄍㄢ"]],"賣":[["賣","ㄇㄞˋ"]],"田地":[["田","ㄊㄧㄢˊ"],["地","ㄉㄧˋ"]],"冰淇淋":[["冰","ㄅㄧㄥ"],["淇","ㄑㄧˊ"],["淋","ㄌㄧㄣˊ"]],"珍珠":[["珍","ㄓㄣ"],["珠","ㄓㄨ"]],"牡蠣（蚵）":[["牡","ㄇㄨˇ"],["蠣","ㄌㄧˋ"],["（",""],["蚵","ㄜˊ"],["）",""]],"貝殼":[["貝","ㄅㄟˋ"],["殼","ㄎㄜˊ"]],"繩子":[["繩","ㄕㄥˊ"],["子","˙ㄗ"]],"閃亮的":[["閃","ㄕㄢˇ"],["亮","ㄌㄧㄤˋ"],["的","˙ㄉㄜ"]],"錢":[["錢","ㄑㄧㄢˊ"]],"危險中的海洋":[["危","ㄨㄟˊ"],["險","ㄒㄧㄢˇ"],["中","ㄓㄨㄥ"],["的","˙ㄉㄜ"],["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"]],"危險":[["危","ㄨㄟˊ"],["險","ㄒㄧㄢˇ"]],"油（石油）":[["油","ㄧㄡˊ"],["（",""],["石","ㄕˊ"],["油","ㄧㄡˊ"],["）",""]],"運送、攜帶":[["運","ㄩㄣˋ"],["送","ㄙㄨㄥˋ"],["、",""],["攜","ㄒㄧ"],["帶","ㄉㄞˋ"]],"髒的":[["髒","ㄗㄤ"],["的","˙ㄉㄜ"]],"化學物質":[["化","ㄏㄨㄚˋ"],["學","ㄒㄩㄝˊ"],["物","ㄨˋ"],["質","ㄓˊ"]],"馬桶、廁所":[["馬","ㄇㄚˇ"],["桶","ㄊㄨㄥˇ"],["、",""],["廁","ㄘㄜˋ"],["所","ㄙㄨㄛˇ"]],"工廠":[["工","ㄍㄨㄥ"],["廠","ㄔㄤˇ"]],"農場":[["農","ㄋㄨㄥˊ"],["場","ㄔㄤˇ"]],"傷害":[["傷","ㄕㄤ"],["害","ㄏㄞˋ"]],"塑膠袋":[["塑","ㄙㄨˋ"],["膠","ㄐㄧㄠ"],["袋","ㄉㄞˋ"]],"海龜":[["海","ㄏㄞˇ"],["龜","ㄍㄨㄟ"]],"漁網":[["漁","ㄩˊ"],["網","ㄨㄤˇ"]],"弄斷、弄壞":[["弄","ㄋㄨㄥˋ"],["斷","ㄉㄨㄢˋ"],["、",""],["弄","ㄋㄨㄥˋ"],["壞","ㄏㄨㄞˋ"]],"乾淨的":[["乾","ㄍㄢ"],["淨","ㄐㄧㄥˋ"],["的","˙ㄉㄜ"]],"規定":[["規","ㄍㄨㄟ"],["定","ㄉㄧㄥˋ"]],"海洋公園（海洋保護區）":[["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"],["公","ㄍㄨㄥ"],["園","ㄩㄢˊ"],["（",""],["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"],["保","ㄅㄠˇ"],["護","ㄏㄨˋ"],["區","ㄑㄩ"],["）",""]],"破壞":[["破","ㄆㄛˋ"],["壞","ㄏㄨㄞˋ"]],"問題":[["問","ㄨㄣˋ"],["題","ㄊㄧˊ"]],"解決方法":[["解","ㄐㄧㄝˇ"],["決","ㄐㄩㄝˊ"],["方","ㄈㄤ"],["法","ㄈㄚˇ"]]});
 Object.assign(ZY,{"和……不一樣":[["和","ㄏㄜˊ"],["…",""],["…",""],["不","ㄅㄨˋ"],["一","ㄧ"],["樣","ㄧㄤˋ"]],"不同的地方、差異":[["不","ㄅㄨˋ"],["同","ㄊㄨㄥˊ"],["的","˙ㄉㄜ"],["地","ㄉㄧˋ"],["方","ㄈㄤ"],["、",""],["差","ㄔㄚ"],["異","ㄧˋ"]]});
 
+Object.assign(ZY,{"保護": [["保", "ㄅㄠˇ"], ["護", "ㄏㄨˋ"]], "寶寶（複數）": [["寶", "ㄅㄠˇ"], ["寶", "ㄅㄠˇ"], ["（", ""], ["複", "ㄈㄨˋ"], ["數", "ㄕㄨˋ"], ["）", ""]], "特別的": [["特", "ㄊㄜˋ"], ["別", "ㄅㄧㄝˊ"], ["的", "˙ㄉㄜ"]], "雌性": [["雌", "ㄘˊ"], ["性", "ㄒㄧㄥˋ"]], "雄性": [["雄", "ㄒㄩㄥˊ"], ["性", "ㄒㄧㄥˋ"]], "育兒袋": [["育", "ㄩˋ"], ["兒", "ㄦˊ"], ["袋", "ㄉㄞˋ"]], "巢": [["巢", "ㄔㄠˊ"]], "卵鞘": [["卵", "ㄌㄨㄢˇ"], ["鞘", "ㄑㄧㄠˋ"]], "孵化": [["孵", "ㄈㄨ"], ["化", "ㄏㄨㄚˋ"]], "安全的": [["安", "ㄢ"], ["全", "ㄑㄩㄢˊ"], ["的", "˙ㄉㄜ"]], "首先、接著、然後、最後": [["首", "ㄕㄡˇ"], ["先", "ㄒㄧㄢ"], ["、", ""], ["接", "ㄐㄧㄝ"], ["著", "ㄓㄨˋ"], ["、", ""], ["然", "ㄖㄢˊ"], ["後", "ㄏㄡˋ"], ["、", ""], ["最", "ㄗㄨㄟˋ"], ["後", "ㄏㄡˋ"]], "我覺得……": [["我", "ㄨㄛˇ"], ["覺", "ㄐㄩㄝˊ"], ["得", "ㄉㄜˊ"], ["…", ""], ["…", ""]]});
+
 {
-const BOOKS=[{id:'book4',no:4,name:'第四冊',t:'Ocean Life',zt:'海洋生物',art:'🐋',col:'#0369a1',unit:'課',arr:typeof BOOK4!=='undefined'?BOOK4:[]},{id:'book5',no:5,name:'第五冊',t:'Animal Life Cycles',zt:'動物的生命週期',art:'🐣',col:'#2e7d32',unit:'課',arr:BOOK5}];
+const BOOKS=[{id:'book4',no:4,name:'第四冊',t:'Ocean Life',zt:'海洋生物',art:'🐋',col:'#0369a1',unit:'課',arr:typeof BOOK4!=='undefined'?BOOK4:[]},{id:'book5',no:5,name:'第五冊',t:'Animal Life Cycles',zt:'動物的生命週期',art:'🐣',col:'#2e7d32',unit:'課',arr:BOOK5},{id:'bookw',no:6,name:'寫作本',t:'Writing',zt:'老師的寫作作業',art:'✍️',col:'#7c3aed',unit:'篇',arr:typeof BOOKW!=='undefined'?BOOKW:[]}];
 BOOKS.forEach(b=>b.arr.forEach(l=>l.bk=b));const ALLL=BOOKS.flatMap(b=>b.arr);
 const lab=x=>x.lab||`Lesson ${x.no}`;
 const labt=x=>lab(x)===x.t?esc(x.t):lab(x)+" "+esc(x.t);
@@ -1752,10 +1833,11 @@ const exl=e=>e?`<p class="ex">Example：${esc(e[0])}<span class="zhw">（${esc(e
 function srand(seed){let x=seed*9301+49297;return()=>(x=(x*9301+49297)%233280)/233280}
 const toks=t=>t.split(/\s+/).filter(Boolean);
 const ctok=t=>{const w=toks(t);if(w.length<=12)return w;const per=Math.ceil(w.length/10),o=[];for(let i=0;i<w.length;i+=per)o.push(w.slice(i,i+per).join(' '));return o};
-const isOrd=(a,q)=>a.type==='order'||a.type==='open'||a.type==='free'||(a.type==='mix'&&!['fill','sel','choice'].includes(q[0]));
-const ordW=(a,i)=>{const q=a.items[i];return a.type==='order'?toks(q[0]):ctok(a.type==='open'?q[3]:a.type==='free'?q[2]:q[4])};
+const isSl=(a,q)=>a.type==='fill'&&/ \/ /.test(q[0]);
+const isOrd=(a,q)=>isSl(a,q)||a.type==='order'||a.type==='open'||a.type==='free'||(a.type==='mix'&&!['fill','sel','choice'].includes(q[0]));
+const ordW=(a,i)=>{const q=a.items[i];return a.type==='fill'?toks(q[3]):a.type==='order'?toks(q[0]):ctok(a.type==='open'?q[3]:a.type==='free'?q[2]:q[4])};
 const ordU=k=>{const v=ans[k]||'';if(!/^[0-9,]*$/.test(v)){delete ans[k];return[]}return v.split(',').filter(x=>x!=='').map(Number)};
-const bankOK=a=>a.bank&&(a.type==='fill'||a.type==='mix')&&(a.type==='fill'?a.items.every(q=>q[2].map(norm).some(x=>a.bank.map(norm).includes(x))):a.items.every(q=>q[0]!=='fill'||q[3].map(norm).some(x=>a.bank.map(norm).includes(x))));
+const bankOK=a=>a.bank&&(a.type==='fill'||a.type==='mix')&&(a.type==='fill'?a.items.every(q=>isSl(a,q)||q[2].map(norm).some(x=>a.bank.map(norm).includes(x))):a.items.every(q=>q[0]!=='fill'||q[3].map(norm).some(x=>a.bank.map(norm).includes(x))));
 function poolOrder(w,seed){const r=srand(seed);let o;for(let k=0;k<20;k++){o=w.map((_,i)=>i).sort(()=>r()-.5);if(o.some((v,i)=>v!==i))break}return o}
 function ordHTML(a,n,i){const k=`${L.id}-${n}-${i}`;const w=ordW(a,i);const used=ordU(k);
  return `<div class="ordline" id="ol-${k}">${used.length?used.map(j=>`<button class="tile on" data-ord="${k}" data-j="${j}">${esc(w[j])}</button>`).join(''):'<span class="hint">點下面的字，排成句子</span>'}</div><div class="ordpool">${poolOrder(w,n*100+i+1).map(j=>`<button class="tile${used.includes(j)?' gone':''}" data-ord="${k}" data-j="${j}"${used.includes(j)?' disabled':''}>${esc(w[j])}</button>`).join('')}</div>`}
@@ -1769,7 +1851,7 @@ function actKid(a,n){const id=i=>`${L.id}-${n}-${i}`;let h='';
  if(a.type==='recite')h=`<p class="hint">看圖片，一句一句寫。每寫完一句就按「批改這句」。</p>`+a.items.map((q,i)=>{const k=id(i);if(ans[k]&&ans[k].length>q[0].length*3)delete ans[k];return `<div class="q"><div class="wp"><span class="n">${i+1}.</span><div class="wpic">${q[3]||''}</div><span class="mark" id="m-${k}"></span></div><div class="hintbox" id="hb-${k}">${esc(toks(q[0]).map(w=>w.replace(/^([“"(]?[A-Za-z])[A-Za-z’'\-]*/,'$1＿')).join(' '))}</div><div class="hintbox" id="pk-${k}">${esc(q[0])}</div>${txt(k,1)}<div class="model" id="md-${k}"></div><div class="row"><button class="mini go" data-c1="${n}|${i}">✔ 批改這句</button><button class="mini" data-r1="${n}|${i}">↺ 重寫這句</button><button class="mini" data-hint="${k}">💡 第一個字母</button><button class="mini" data-peek="${k}">👀 偷看 5 秒</button></div></div>`}).join('');
 
  const bk=bankOK(a)?a.bank:null;
- if(a.type==='fill')h=a.items.map((q,i)=>`<div class="q"><div><span class="n">${i+(a.ex?2:1)}.</span>${esc(q[0])}</div><div class="zh">${esc(q[1])}</div>${bk?sel(id(i),bk):txt(id(i))}<span class="mark" id="m-${id(i)}"></span></div>`).join('');
+ if(a.type==='fill')h=a.items.map((q,i)=>isSl(a,q)?`<div class="q"><div><span class="n">${i+(a.ex?2:1)}.</span><span class="zhw2">${esc(q[1])}</span> <span class="mark" id="m-${id(i)}"></span></div>${ordHTML(a,n,i)}<div class="model" id="md-${id(i)}">正確：<b>${esc(q[3])}</b></div><div class="row"><button class="mini go" data-c1="${n}|${i}">✔ 批改這題</button><button class="mini" data-r1="${n}|${i}">↺ 重排這題</button></div></div>`:`<div class="q"><div><span class="n">${i+(a.ex?2:1)}.</span>${esc(q[0])}</div><div class="zh">${esc(q[1])}</div>${bk?sel(id(i),bk):txt(id(i))}<span class="mark" id="m-${id(i)}"></span></div>`).join('');
  if(a.type==='choice')h=a.items.map((q,i)=>`<div class="q" id="q-${id(i)}"><span class="n">${i+1}.</span>${esc(q[0])} ${[0,1].map(k=>`<button class="opt${ans[id(i)]===k?' pick':''}" data-id="${id(i)}" data-k="${k}">${esc(q[k+1])}</button>`).join('')}<span class="mark" id="m-${id(i)}"></span></div>`).join('');
  if(a.type==='chart'){const words=a.bank.filter(w=>w[0]!=='~');let last='';
   h=`<div class="scroll"><table class="chart"><tbody>${a.rows.map((r,i)=>{const head=r[0]!==last?`<tr><th colspan="2">${r[0]}</th></tr>`:'';last=r[0];const cell=c=>c[0]==='*'?`${sel(id(i),words)}<span class="mark" id="m-${id(i)}"></span>`:esc(c);return head+`<tr><td>${cell(r[1])}</td><td>${cell(r[2])}</td></tr>`}).join('')}</tbody></table></div>`}
@@ -1781,8 +1863,11 @@ function actKid(a,n){const id=i=>`${L.id}-${n}-${i}`;let h='';
   if(t==='sel')return `<div class="q">${lab}${sel(id(i),q[3])}<span class="mark" id="m-${id(i)}"></span></div>`;
   if(t==='choice')return `<div class="q" id="q-${id(i)}">${lab}${[0,1].map(k=>`<button class="opt${ans[id(i)]===k?' pick':''}" data-id="${id(i)}" data-k="${k}">${esc(q[k+3])}</button>`).join('')}<span class="mark" id="m-${id(i)}"></span></div>`;
   return `<div class="q">${lab}<span class="mark" id="m-${id(i)}"></span>${ordHTML(a,n,i)}<div class="model" id="md-${id(i)}">參考答案：<b>${esc(q[4])}</b><br><span class="hint">${esc(q[5])}</span></div><div class="row"><button class="mini go" data-c1="${n}|${i}">✔ 批改這題</button><button class="mini" data-r1="${n}|${i}">↺ 重排這題</button></div></div>`}).join('');
+ if(a.type==='essay'){let lp=-1;h=a.items.map((q,i)=>{const hd=q[0]!==lp?`<div class="eshd"><b>${esc(a.paras[q[0]][0])}</b><span class="escue">口訣：${esc(a.paras[q[0]][1])}</span></div>`:'';lp=q[0];const parts=q[2].split('____');return hd+`<div class="q"><div class="esrow"><span class="esc">${esc(q[1])}</span><span>${esc(parts[0])}${parts.length>1?sel(id(i),q[4])+esc(parts[1]):''}</span> <span class="mark" id="m-${id(i)}"></span></div><div class="zh">${esc(q[3])}</div></div>`}).join('')+`<div class="essaybox" id="eb-${n}">${essayHTML(a,n)}</div>`}
  const grid=a.grid?`<pre class="lgrid">${a.grid.map(esc).join('\n')}</pre>`:'';
  return `<div class="kid" id="act-${n}"><span class="tag">${a.tag}</span><h2>${a.h}</h2><p class="zh">${a.zh}</p>${bank(a.bank)}${grid}${exl(a.ex)}${h}<div class="row"><button class="btn" data-chk="${n}">批改</button><button class="btn alt" data-redo="${n}">重新練習</button><button class="btn alt" id="wo-${n}" data-wo="${n}" hidden>只看錯題</button><button class="btn warn2" id="wr-${n}" data-wr="${n}" hidden>↺ 只練錯題</button><span class="score" id="s-${L.id}-${n}"></span></div></div>`}
+function essayTxt(a,n){return a.paras.map((p,pi)=>a.items.map((q,i)=>[q,i]).filter(([q])=>q[0]===pi).map(([q,i])=>q[2].replace('____',ans[`${L.id}-${n}-${i}`]||'____')).join(' '))}
+function essayHTML(a,n){const ps=essayTxt(a,n);const full=ps.join(' ');return `<h3>✍️ 我的作文 My Writing ${full.includes('____')?'':say(full)}</h3><div class="estt">${esc(a.title||'')}</div>${ps.map(p=>`<p>${esc(p).replace(/____/g,'<span class="wrb">____</span>')}</p>`).join('')}<p class="hint">${full.includes('____')?'每一句選好，作文就會一句一句長出來。':'完成了！按喇叭聽整篇，再抄到紙本上。'}</p>`}
 function clearItem(n,i){const k=`${L.id}-${n}-${i}`;const a=L.acts[n];delete ans[k];const m=$('m-'+k);if(m){m.innerHTML='';m.className='mark';const c=m.closest('.q,tr');if(c)c.classList.remove('isok','isbad')}const md=$('md-'+k);if(md)md.classList.remove('on');
  if(isOrd(a,a.items[i])){const box=$('ol-'+k).parentNode;box.querySelector('.ordline').remove();box.querySelector('.ordpool').remove();md.insertAdjacentHTML('beforebegin',ordHTML(a,n,i));return}
  document.querySelectorAll(`#q-${k} .opt`).forEach(b=>b.classList.remove('pick','ok','bad'));const t=$(k);if(t&&'value' in t){t.value='';t.className='fill'}}
@@ -1790,6 +1875,7 @@ function actAns(a){
  if(a.type==='model'||a.type==='order'||a.type==='recite')return `<div class="ask" style="display:block">${a.items.map(q=>`${esc(q[0])}<br><span class="hint">${esc(q[1])}</span>`).join('<br>')}</div>`;
  if(a.type==='free')return a.items.map(q=>`<div class="ask" style="display:block"><b>${esc(q[0])}</b> ${esc(q[2])}<br>${esc(q[3])}</div>`).join('');
  if(a.type==='mix')return `<ul>${a.items.map(q=>{const t=q[0];const an=t==='choice'?q[q[5]+3]:q[4];const nt=t==='choice'?q[6]:q[5];return `<li>${esc(q[1])} → <b>${esc(an)}</b>　${esc(nt||'')}</li>`}).join('')}</ul>`;
+ if(a.type==='essay')return `<ul>${a.items.map(q=>`<li>${esc(q[2].replace('____',q[5]))}　<span class="hint">${esc(q[6]||'')}</span></li>`).join('')}</ul>`;
  if(a.type==='fill')return `<ul>${a.items.map((q,i)=>`<li><b>${i+(a.ex?2:1)}. ${esc(q[3])}</b>：${esc(q[4])}</li>`).join('')}</ul>`;
  if(a.type==='choice')return `<ul>${a.items.map((q,i)=>`<li><b>${i+1}. ${esc(q[q[3]+1])}</b>：${esc(q[4])}</li>`).join('')}</ul>`;
  if(a.type==='chart')return `<ul>${a.rows.filter(r=>r.join().includes('*')).map(r=>`<li>${esc(r[1].replace('*',''))} — ${esc(r[2].replace('*',''))}</li>`).join('')}</ul>`;
@@ -1804,10 +1890,11 @@ function chk(n,only){const a=L.acts[n];let r=0,t=0,gained=0;const id=i=>`${L.id}
  if(a.type==='model')return;
  const items=a.type==='chart'?a.rows:a.items;
  items.forEach((q,i)=>{if(only!==undefined&&i!==only)return;let ok;
-  if(a.type==='fill')ok=q[2].map(norm).includes(norm(ans[id(i)]||''));
+  if(a.type==='fill'&&!isSl(a,q))ok=q[2].map(norm).includes(norm(ans[id(i)]||''));
   else if(a.type==='choice'){ok=ans[id(i)]===q[3];document.querySelectorAll(`#q-${id(i)} .opt`).forEach(b=>{b.classList.remove('ok','bad');if(+b.dataset.k===ans[id(i)])b.classList.add(ok?'ok':'bad')})}
   else if(a.type==='chart'){const c=[q[1],q[2]].find(x=>x[0]==='*');if(!c)return;ok=ans[id(i)]===c.slice(1)}
   else if(a.type==='match'){if(q[3])return;ok=ans[id(i)]===q[2]}
+  else if(a.type==='essay')ok=ans[id(i)]===q[5]
   else if(a.type==='free_'){ok=(ans[id(i)]||'').trim().length>=8;$('md-'+id(i)).classList.add('on')}
   else if(isOrd(a,q)){const w=ordW(a,i);const u=ordU(id(i));ok=u.length===w.length&&u.map(j=>w[j]).join(' ')===w.join(' ');if(!ok||a.type!=='order')$('md-'+id(i)).classList.add('on')}
   else if(a.type==='recite'){const d=wdiff(q[0],ans[id(i)]||'');const pc=Math.round(d.score*100);ok=pc===100&&d.extra===0;const md=$('md-'+id(i));md.innerHTML=`<b>${ok?'過關！':'再試一次'}　背對 ${pc}%</b>${d.extra>0?`（多寫或拼錯 ${d.extra} 個字）`:''}<div class="diff">${d.A.map((w,k)=>`<span class="${d.hit[k]?'dh':'dm'}">${esc(w)}</span>`).join(' ')}</div>${ok?'':'<span class="hint">綠色是寫對的字，紅色是漏掉或寫錯的字。可以直接改，或按「重寫這句」從頭寫。</span>'}`;md.classList.add('on')}
@@ -1817,7 +1904,7 @@ function chk(n,only){const a=L.acts[n];let r=0,t=0,gained=0;const id=i=>`${L.id}
    else if(t==='choice'){ok=ans[id(i)]===q[5];document.querySelectorAll(`#q-${id(i)} .opt`).forEach(b=>{b.classList.remove('ok','bad');if(+b.dataset.k===ans[id(i)])b.classList.add(ok?'ok':'bad')})}
    else{const v=norm(ans[id(i)]||'');ok=v.length>0&&kw(v,q[3]);$('md-'+id(i)).classList.add('on')}}
   else{const v=norm(ans[id(i)]||'');ok=v.split(' ').length>=3&&kw(v,q[2]);$('md-'+id(i)).classList.add('on')}
-  let cor='';if(a.type==='fill')cor=q[3];else if(a.type==='choice')cor=q[q[3]+1];else if(a.type==='chart'){const c=[q[1],q[2]].find(x=>x[0]==='*');cor=c?c.slice(1):''}else if(a.type==='match')cor=q[2];else if(a.type==='mix'){if(q[0]==='fill'||q[0]==='sel')cor=q[4];else if(q[0]==='choice')cor=q[q[5]+3]}
+  let cor='';if(a.type==='fill')cor=q[3];else if(a.type==='choice')cor=q[q[3]+1];else if(a.type==='chart'){const c=[q[1],q[2]].find(x=>x[0]==='*');cor=c?c.slice(1):''}else if(a.type==='match')cor=q[2];else if(a.type==='essay')cor=q[5];else if(a.type==='mix'){if(q[0]==='fill'||q[0]==='sel')cor=q[4];else if(q[0]==='choice')cor=q[q[5]+3]}
   setM(id(i),ok,cor);r+=ok;t++;if(ok&&earn('p|'+id(i)))gained++});
  if(only!==undefined){$(`s-${L.id}-${n}`).textContent=r?'這題答對了！'+(gained?'　+1 ★':''):'這題還沒對，看看正確答案再試一次。';return}
  res[n]=[r,t];logScore(n,r,t);{const wo=$('wo-'+n),wr=$('wr-'+n);if(wo){wo.hidden=wr.hidden=r===t;if(r===t){$('act-'+n).classList.remove('wrongonly');wo.textContent='只看錯題'}}}
@@ -1845,7 +1932,7 @@ function dueText(st){if(!st.next)return '還沒開始';const d=Math.round((st.ne
 function drawLog(){
  const st=lessonStat(L.id);
  const others=L.bk.arr.filter(x=>x.ready&&x!==L).map(x=>{const s=lessonStat(x.id);return `<tr><td>${labt(x)}</td><td class="num">${s.days.length}</td><td class="num">${Math.round(s.total/60)}</td><td class="num">${s.pct===null?'—':s.pct+'%'}</td><td>${dueText(s)}</td></tr>`}).join('');
- const rows=LOG.s.filter(x=>tot(x)>=30).slice().reverse().slice(0,60).map(x=>{const ls=ALLL.filter(l=>x.sec[l.id]).map(l=>(l.bk.no===4?'四':'五')+'-'+(l.lab?l.lab.replace('Chapter ','Ch').replace('Introduction','導論'):'L'+l.no)).join('、');const q=LOG.q.filter(y=>y.t>=x.start&&y.t<=x.end+20000);return `<tr><td>${dkey(x.start).slice(5).replace('-','/')}</td><td>${hm(x.start)}–${hm(x.end)}</td><td class="num">${tot(x)<60?'<1':Math.round(tot(x)/60)} 分</td><td>${ls}</td><td class="num">${q.length?q.length+' 次':'—'}</td></tr>`}).join('');
+ const rows=LOG.s.filter(x=>tot(x)>=30).slice().reverse().slice(0,60).map(x=>{const ls=ALLL.filter(l=>x.sec[l.id]).map(l=>(l.bk.no===4?'四':l.bk.no===5?'五':'寫')+'-'+(l.lab?l.lab.replace('Chapter ','Ch').replace('Introduction','導論'):'L'+l.no)).join('、');const q=LOG.q.filter(y=>y.t>=x.start&&y.t<=x.end+20000);return `<tr><td>${dkey(x.start).slice(5).replace('-','/')}</td><td>${hm(x.start)}–${hm(x.end)}</td><td class="num">${tot(x)<60?'<1':Math.round(tot(x)/60)} 分</td><td>${ls}</td><td class="num">${q.length?q.length+' 次':'—'}</td></tr>`}).join('');
  $('p-log').innerHTML=`<div class="sec"><div><div class="kid" style="margin-bottom:16px"><h2>${labt(L)} 的紀錄</h2><div class="stats">
   <div class="stat"><b>${st.days.length}</b>複習天數</div><div class="stat"><b>${Math.round(st.total/60)}</b>累計分鐘</div>
   <div class="stat"><b>${st.pct===null?'—':st.pct+'%'}</b>最近練習正確率</div><div class="stat"><b class="due" style="font-size:19px">${dueText(st)}</b>建議下次複習</div></div>
@@ -1978,7 +2065,7 @@ document.body.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{if(SZ&&part==='fun'&&/^[0-9]$/.test(e.key)&&+e.key<=SZ.n)sudInput(+e.key)});
 document.addEventListener('input',e=>{if(L&&e.target.closest('#p-prac')&&e.target.id){ans[e.target.id]=e.target.value;saveAns()}});
-document.addEventListener('change',e=>{if(L&&e.target.tagName==='SELECT'&&e.target.closest('#p-prac')){ans[e.target.id]=e.target.value;saveAns()}});
+document.addEventListener('change',e=>{if(L&&e.target.tagName==='SELECT'&&e.target.closest('#p-prac')){ans[e.target.id]=e.target.value;saveAns();const k=e.target.closest('.kid');const eb=k&&k.querySelector('.essaybox');if(eb){const n=+k.id.slice(4);eb.innerHTML=essayHTML(L.acts[n],n)}}});
 $('home').onclick=()=>go('shelf');$('b-shelf').onclick=()=>go('shelf');
 $('b-toc').onclick=()=>go(L?L.id+'-cover':'shelf');
 const sb=$('b-slow');const drawSlow=()=>{sb.classList.toggle('on',slow);sb.setAttribute('aria-pressed',slow)};drawSlow();
