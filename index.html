@@ -1586,6 +1586,78 @@ const BOOKW=[
   gtxt:'寫紙本時，孩子從海馬、三刺魚、鯊魚選一種，照「問・選・說／先・再・然後・最後／所以・我覺得・你」三段寫，每段三、四句。第三段的「我覺得」鼓勵孩子換成自己的形容詞。'}],
  check:['能說出三段的口訣：問・選・說／先・再・然後・最後／所以・我覺得・你','能用 First, Next, Then, Finally 把步驟排順序','能說出海馬、三刺魚、鯊魚各怎麼保護卵','句子開頭大寫、結尾有句點；protects、hatches 這類動詞要加 s/es']}
 ];
+
+Object.assign(WFORMS,{grow:['grow','grows','grew'],break:['break','breaks','broke'],come:['come','comes','came'],become:['become','becomes','became'],molt:['molt','molts','molted'],need:['need','needs','needed'],have:['have','has','had'],lobster:['lobster','lobsters'],invertebrate:['invertebrate','invertebrates'],adult:['adult','adults'],time:['time','times'],spider:['spider','spiders'],insect:['insect','insects']});
+const W2PLAN={title:'Exoskeletons and Molting',prompt:'What is an exoskeleton? Why do some invertebrates need to molt when they grow?',zh:'什麼是外骨骼？為什麼有些無脊椎動物在成長過程中需要蛻皮？三段，每段三到四句。',
+ paras:[{t:'開頭 Introduction',icon:'🚪',col:'#0284c7',cues:[['❓','問'],['💡','答'],['🛡️','保護']],lines:[['❓','問','Do you know what an exoskeleton is?','問讀者一個問題'],['💡','答','An exoskeleton is ____.','回答：外骨骼是什麼'],['🛡️','保護','It protects ____.','說它保護什麼']]},
+  {t:'內容 Body',icon:'🦗',col:'#16a34a',cues:[['1️⃣','先'],['2️⃣','再'],['3️⃣','然後'],['4️⃣','最後']],lines:[['1️⃣','先','First, ____.','動物長大，外骨骼不會長大'],['2️⃣','再','Next, ____.','新的外骨骼在舊的下面長出來'],['3️⃣','然後','Then, ____.','舊的太小，裂開脫掉'],['4️⃣','最後','Finally, ____.','動物有了新的、更大的外骨骼']]},
+  {t:'結尾 Conclusion',icon:'🎀',col:'#c026d3',cues:[['🦞','例如'],['✅','所以'],['👋','你']],lines:[['🦞','例如','For example, ____.','舉一種動物當例子'],['✅','所以','This is why ____.','這就是牠們要蛻皮的原因'],['👋','你','Now you know ____!','對讀者說一句話']]}]};
+BOOKW.push({id:'w2',no:2,lab:'Writing 2',t:'Exoskeletons and Molting',zt:'外骨骼與蛻皮',pages:'第五冊 Lesson 3 Insects、Lesson 4 Other Invertebrates',apages:'老師寫作作業',col:'#7c3aed',art:'🦗',genre:'Writing · 第五冊 Lesson 3–4',ready:true,plan:W2PLAN,
+ note:'老師的題目：完成 Writing 作業，請用中文簡單說明：什麼是外骨骼？為什麼有些無脊椎動物在成長過程中需要蛻皮？這裡帶孩子用英文三段寫；如果老師要中文，家長手冊有中文版可以參考。',
+ voc:{'exoskeleton':'外骨骼','molt':'蛻皮','invertebrates':'無脊椎動物','protects':'保護','hard':'硬的','cover':'外殼、覆蓋物','soft':'柔軟的','breaks':'裂開'},
+ vocab:[['exoskeleton','n.','外骨骼','🦗','An exoskeleton is a hard cover on the outside of the body.','外骨骼是身體外面的硬殼。','Q'],
+  ['invertebrate','n.','無脊椎動物','🐛','Some invertebrates need to molt.','有些無脊椎動物需要蛻皮。','Q'],
+  ['molt','v.','蛻皮','🔃','Lobsters molt about 25 times.','龍蝦大約蛻皮 25 次。','Q'],
+  ['hard','adj.','硬的','🪨','a hard cover','硬硬的外殼','Q'],
+  ['cover','n.','外殼、覆蓋物','🛡️','a hard cover on the outside','外面的硬殼','Q'],
+  ['outside','n.','外面','↗️','on the outside of the body','在身體外面',''],
+  ['soft','adj.','柔軟的','🧽','It protects the soft body.','它保護柔軟的身體。','Q'],
+  ['protect','v.','保護','🛡️','It protects the soft body.','它保護柔軟的身體。','Q'],
+  ['grow','v.','長大、生長','📏','A new exoskeleton grows under the old one.','新的外骨骼在舊的下面長出來。','Q'],
+  ['break open','phr.','裂開','💥','It breaks open and comes off.','它裂開、脫落。','Q'],
+  ['come off','phr.','脫落','👋','The old exoskeleton comes off.','舊的外骨骼脫落了。','']],
+ read:[
+ {page:'範文',title:'Paragraph 1: Introduction',zt:'第一段 開頭｜口訣：問・答・保護',
+  g:{key:'先問讀者「你知道外骨骼是什麼嗎？」，再回答它是什麼，最後說它保護什麼。',gram:['Do you know what … is?「你知道……是什麼嗎？」','An exoskeleton is ….「外骨骼是……」','It protects ….「它保護……」（it 是三單，protect 要加 s）'],tip:'課本 p.8：It has a hard cover, called an exoskeleton.'},
+  paras:[['Do you know what an exoskeleton is? An exoskeleton is a hard cover on the outside of the body. It protects the soft body of insects, spiders, and lobsters.','你知道外骨骼是什麼嗎？外骨骼是長在身體外面的硬殼。它保護昆蟲、蜘蛛和龍蝦柔軟的身體。',[['What is an exoskeleton?','外骨骼是什麼？','A hard cover on the outside of the body.']]]]},
+ {page:'範文',title:'Paragraph 2: Body',zt:'第二段 內容｜口訣：先・再・然後・最後',
+  g:{key:'用四個順序詞，說明蛻皮的過程：長大 → 新殼長出來 → 舊殼裂開脫掉 → 有了更大的新殼。',gram:['does not grow「不會長大」（does not 後面用原形）','A new exoskeleton grows under the old one.「新的在舊的下面長出來」','so it breaks open「所以它裂開」'],tip:'課本 p.10：When the exoskeleton is too small for the young insect, it breaks open and comes off. A new exoskeleton grows under the old one.'},
+  paras:[['First, the young animal grows, but its exoskeleton does not grow. Next, a new exoskeleton grows under the old one. Then, the old exoskeleton becomes too small, so it breaks open and comes off. Finally, the animal has a new, bigger exoskeleton.','首先，小動物長大了，但牠的外骨骼不會長大。接著，新的外骨骼在舊的下面長出來。然後，舊的外骨骼變得太小，所以裂開、脫落。最後，動物有了新的、更大的外骨骼。',[['Why does the old exoskeleton come off?','舊的外骨骼為什麼會脫落？','It becomes too small.']]]]},
+ {page:'範文',title:'Paragraph 3: Conclusion',zt:'第三段 結尾｜口訣：例如・所以・你',
+  g:{key:'舉一個動物當例子，再說「這就是為什麼要蛻皮」，最後對讀者說一句話。',gram:['For example, ….「例如……」','This is why ….「這就是為什麼……」','Now you know ….「現在你知道……了！」'],tip:'課本 p.15：龍蝦變成成體前蛻皮大約 25 次；p.14：小蜘蛛會蛻皮幾次。'},
+  paras:[['For example, lobsters molt about 25 times before they become adults. This is why some invertebrates need to molt. Now you know how invertebrates grow bigger!','例如，龍蝦在變成成體前蛻皮大約 25 次。這就是為什麼有些無脊椎動物需要蛻皮。現在你知道無脊椎動物怎麼長大了！',[['How many times do lobsters molt?','龍蝦蛻皮幾次？','About 25 times.']]]]}],
+ acts:[
+ {tag:'寫作｜題目與範文',h:'Exoskeletons and Molting',zh:'先和家長一起看上面的三格口訣表，再讀範文，聽一聽、念一念。接下來有三關。',type:'model',plan:W2PLAN,
+  prompt:['What is an exoskeleton? Why do some invertebrates need to molt when they grow?','什麼是外骨骼？為什麼有些無脊椎動物在成長過程中需要蛻皮？'],def:[],
+  items:[['Do you know what an exoskeleton is? An exoskeleton is a hard cover on the outside of the body. It protects the soft body of insects, spiders, and lobsters.','你知道外骨骼是什麼嗎？外骨骼是長在身體外面的硬殼。它保護昆蟲、蜘蛛和龍蝦柔軟的身體。','第一段 開頭（問・答・保護）','❓'],
+   ['First, the young animal grows, but its exoskeleton does not grow. Next, a new exoskeleton grows under the old one. Then, the old exoskeleton becomes too small, so it breaks open and comes off. Finally, the animal has a new, bigger exoskeleton.','首先，小動物長大了，但外骨骼不會長大。接著，新的外骨骼在舊的下面長出來。然後，舊的變得太小，裂開、脫落。最後，動物有了新的、更大的外骨骼。','第二段 內容（先・再・然後・最後）','🦗'],
+   ['For example, lobsters molt about 25 times before they become adults. This is why some invertebrates need to molt. Now you know how invertebrates grow bigger!','例如，龍蝦變成成體前蛻皮大約 25 次。這就是為什麼有些無脊椎動物需要蛻皮。現在你知道無脊椎動物怎麼長大了！','第三段 結尾（例如・所以・你）','🦞']],
+  gtxt:'老師的題目寫「用中文簡單說明」。這裡用英文三段帶孩子練句型；如果老師要中文，可以照這段寫：外骨骼是長在動物身體外面的硬殼，可以保護裡面柔軟的身體，昆蟲、蜘蛛、龍蝦都有外骨骼。外骨骼不會跟著身體長大，所以動物長大時，新的外骨骼會在舊的下面長出來，舊的變得太小就會裂開、脫掉，這就叫蛻皮。例如龍蝦一生要蛻皮大約 25 次。資料：課本 p.8、p.10、p.14、p.15。'},
+ {tag:'寫作｜第一關：背句型',h:'Level 1: Learn the sentence patterns.',zh:'先背句型！看口訣，點字卡排出句型。有 ✎ 的字是原形，點了要自己判斷用哪個形態；標點符號也要自己選。排好最後一張就會馬上批改。',type:'order',judge:WFORMS,
+  items:[['Do you know what an exoskeleton is?','❓【問】你知道外骨骼是什麼嗎？','',''],
+   ['An exoskeleton is ____.','💡【答】外骨骼是＿＿。','',''],
+   ['It protects ____.','🛡️【保護】它保護＿＿。','',''],
+   ['First Next Then Finally','1️⃣2️⃣3️⃣4️⃣【先・再・然後・最後】排出四個順序詞（寫句子時，每個後面都要加逗號：First, …）','',''],
+   ['For example, ____.','🦞【例如】例如，＿＿。','',''],
+   ['This is why ____.','✅【所以】這就是為什麼＿＿。','',''],
+   ['Now you know ____!','👋【你】現在你知道＿＿了！','','']],
+  gtxt:'有 ✎ 的字卡是原形，點了要選形態：it 是三單，所以 protect 要用 protects；an exoskeleton 是一個，be 要用 is。標點也拆成字卡：問句用 ?，Now you know 那句用 !，For example 後面要逗號。'},
+ {tag:'寫作｜第二關：排範文',h:'Level 2: Put the model sentences in order.',zh:'看口訣和中文，點字卡排出範文的句子。有 ✎ 的字是原形，點了要選對的形態（三單加 s、過去式、複數）；標點也要自己選。',type:'order',judge:WFORMS,
+  items:[['Do you know what an exoskeleton is?','❓【問】你知道外骨骼是什麼嗎？','',''],
+   ['An exoskeleton is a hard cover on the outside of the body.','💡【答】外骨骼是身體外面的硬殼。','',''],
+   ['It protects the soft body of insects, spiders, and lobsters.','🛡️【保護】它保護昆蟲、蜘蛛和龍蝦柔軟的身體。','',''],
+   ['First, the young animal grows, but its exoskeleton does not grow.','1️⃣【先】首先，小動物長大了，但外骨骼不會長大。','',''],
+   ['Next, a new exoskeleton grows under the old one.','2️⃣【再】接著，新的外骨骼在舊的下面長出來。','',''],
+   ['Then, the old exoskeleton becomes too small, so it breaks open.','3️⃣【然後】然後，舊的外骨骼變得太小，所以裂開了。','',''],
+   ['Finally, the animal has a new, bigger exoskeleton.','4️⃣【最後】最後，動物有了新的、更大的外骨骼。','',''],
+   ['For example, lobsters molt about 25 times.','🦞【例如】例如，龍蝦大約蛻皮 25 次。','',''],
+   ['This is why some invertebrates need to molt.','✅【所以】這就是為什麼有些無脊椎動物需要蛻皮。','',''],
+   ['Now you know how invertebrates grow bigger!','👋【你】現在你知道無脊椎動物怎麼長大了！','','']],
+  gtxt:'容易錯的地方：the young animal、a new exoskeleton、it 都是三單，所以 grows、becomes、breaks、has；does not 後面用原形 grow；lobsters、invertebrates 是複數，所以 molt、need 不加 s。'},
+ {tag:'寫作｜第三關：自己寫一篇',h:'Level 3: Write your own.',zh:'照著口訣，每一句選一個最合適的字。這次例子換成小蜘蛛。選好的句子會在下面組成一篇作文。',type:'essay',icons:WICON,title:'Exoskeletons and Molting',
+  paras:[['第一段 開頭','問・答・保護'],['第二段 內容','先・再・然後・最後'],['第三段 結尾','例如・所以・你']],
+  items:[[0,'問','Do you know what an ____ is?','你知道外骨骼是什麼嗎？',['exoskeleton','egg case','pouch'],'exoskeleton',''],
+   [0,'答','An exoskeleton is a hard ____ on the outside of the body.','外骨骼是身體外面的硬殼。',['cover','bone','feather'],'cover','課本 p.8'],
+   [0,'保護','It ____ the soft body of insects, spiders, and lobsters.','它保護昆蟲、蜘蛛和龍蝦柔軟的身體。',['protects','protect','protected'],'protects','it 是三單，加 s'],
+   [1,'先','First, the young animal grows, but its exoskeleton does not ____.','首先，小動物長大了，但外骨骼不會長大。',['grow','grows','grew'],'grow','does not 後面用原形'],
+   [1,'再','Next, a new exoskeleton ____ under the old one.','接著，新的外骨骼在舊的下面長出來。',['grows','grow','grew'],'grows','a new exoskeleton 是三單'],
+   [1,'然後','Then, the old exoskeleton becomes too ____, so it breaks open.','然後，舊的外骨骼變得太小，所以裂開了。',['small','big','soft'],'small','課本 p.10'],
+   [1,'最後','Finally, the animal ____ a new, bigger exoskeleton.','最後，動物有了新的、更大的外骨骼。',['has','have','had'],'has','the animal 是三單，have 要變 has'],
+   [2,'例如','For example, baby spiders ____ a few times.','例如，小蜘蛛會蛻皮幾次。',['molt','molts','molted'],'molt','baby spiders 是複數，不加 s；課本 p.14'],
+   [2,'所以','This is why some ____ need to molt.','這就是為什麼有些無脊椎動物需要蛻皮。',['invertebrates','vertebrates','mammals'],'invertebrates',''],
+   [2,'你','Now you know how invertebrates grow ____!','現在你知道無脊椎動物怎麼長大了！',['bigger','smaller','slower'],'bigger','']],
+  gtxt:'這一關的選項除了內容，也考文法：protects／protect／protected、grows／grow、has／have，要看主詞是不是三單。全部選對後，下面就是完整的三段作文，可以按喇叭聽，再抄到紙本。'}],
+ check:['能用中文和英文說出什麼是外骨骼','能照順序說出蛻皮的過程：長大 → 新殼長出來 → 舊殼裂開脫落 → 有更大的新殼','能說出三段口訣：問・答・保護／先・再・然後・最後／例如・所以・你','三單主詞（it、the animal）動詞要加 s；does not 後面用原形']});
 const MIND={
 intro:{c:['Life Cycle','生命週期','🔄'],n:[['Animals are born.','動物出生','🐣'],['They grow up.','長大','📈'],['They find a mate.','找配偶','💕'],['They have babies or lay eggs.','生寶寶或產卵','🥚'],['The babies grow up.','寶寶長大','🐥'],['The cycle starts again.','週期重新開始','🔁']]},
 ch1:{c:['Animal Groups','動物的分類','🐾'],n:[['Invertebrates have no backbone (95%).','無脊椎動物：沒有脊椎（95%）','🐛'],['Arthropods are the biggest group.','節肢動物是最大的一群','🕷️'],['Vertebrates have a backbone.','脊椎動物：有脊椎','🦴'],['Fish, amphibians, reptiles, birds, mammals','脊椎動物五大類','🐟🐸🦎🐦🐘'],['Carnivores, herbivores, omnivores','肉食、草食、雜食動物','🍖🌿'],['Males make sperm. Females make eggs.','雄性製造精子，雌性製造卵子','♂️♀️'],['Fertilization: sperm joins an egg.','受精：精子和卵結合','➕']]},
@@ -1661,6 +1733,8 @@ Object.assign(ZY,{"海洋生物":[["海","ㄏㄞˇ"],["洋","ㄧㄤˊ"],["生","
 Object.assign(ZY,{"和……不一樣":[["和","ㄏㄜˊ"],["…",""],["…",""],["不","ㄅㄨˋ"],["一","ㄧ"],["樣","ㄧㄤˋ"]],"不同的地方、差異":[["不","ㄅㄨˋ"],["同","ㄊㄨㄥˊ"],["的","˙ㄉㄜ"],["地","ㄉㄧˋ"],["方","ㄈㄤ"],["、",""],["差","ㄔㄚ"],["異","ㄧˋ"]]});
 
 Object.assign(ZY,{"保護": [["保", "ㄅㄠˇ"], ["護", "ㄏㄨˋ"]], "寶寶（複數）": [["寶", "ㄅㄠˇ"], ["寶", "ㄅㄠˇ"], ["（", ""], ["複", "ㄈㄨˋ"], ["數", "ㄕㄨˋ"], ["）", ""]], "特別的": [["特", "ㄊㄜˋ"], ["別", "ㄅㄧㄝˊ"], ["的", "˙ㄉㄜ"]], "雌性": [["雌", "ㄘˊ"], ["性", "ㄒㄧㄥˋ"]], "雄性": [["雄", "ㄒㄩㄥˊ"], ["性", "ㄒㄧㄥˋ"]], "育兒袋": [["育", "ㄩˋ"], ["兒", "ㄦˊ"], ["袋", "ㄉㄞˋ"]], "巢": [["巢", "ㄔㄠˊ"]], "卵鞘": [["卵", "ㄌㄨㄢˇ"], ["鞘", "ㄑㄧㄠˋ"]], "孵化": [["孵", "ㄈㄨ"], ["化", "ㄏㄨㄚˋ"]], "安全的": [["安", "ㄢ"], ["全", "ㄑㄩㄢˊ"], ["的", "˙ㄉㄜ"]], "首先、接著、然後、最後": [["首", "ㄕㄡˇ"], ["先", "ㄒㄧㄢ"], ["、", ""], ["接", "ㄐㄧㄝ"], ["著", "ㄓㄨˋ"], ["、", ""], ["然", "ㄖㄢˊ"], ["後", "ㄏㄡˋ"], ["、", ""], ["最", "ㄗㄨㄟˋ"], ["後", "ㄏㄡˋ"]], "我覺得……": [["我", "ㄨㄛˇ"], ["覺", "ㄐㄩㄝˊ"], ["得", "ㄉㄜˊ"], ["…", ""], ["…", ""]]});
+
+Object.assign(ZY,{"外骨骼": [["外", "ㄨㄞˋ"], ["骨", "ㄍㄨˇ"], ["骼", "ㄍㄜˊ"]], "無脊椎動物": [["無", "ㄨˊ"], ["脊", "ㄐㄧˊ"], ["椎", "ㄔㄨㄟˊ"], ["動", "ㄉㄨㄥˋ"], ["物", "ㄨˋ"]], "蛻皮": [["蛻", "ㄊㄨㄟˋ"], ["皮", "ㄆㄧˊ"]], "硬的": [["硬", "ㄧㄥˋ"], ["的", "˙ㄉㄜ"]], "外殼、覆蓋物": [["外", "ㄨㄞˋ"], ["殼", "ㄎㄜˊ"], ["、", ""], ["覆", "ㄈㄨˋ"], ["蓋", "ㄍㄞˋ"], ["物", "ㄨˋ"]], "外面": [["外", "ㄨㄞˋ"], ["面", "ㄇㄧㄢˋ"]], "柔軟的": [["柔", "ㄖㄡˊ"], ["軟", "ㄖㄨㄢˇ"], ["的", "˙ㄉㄜ"]], "保護": [["保", "ㄅㄠˇ"], ["護", "ㄏㄨˋ"]], "長大、生長": [["長", "ㄓㄤˇ"], ["大", "ㄉㄚˋ"], ["、", ""], ["生", "ㄕㄥ"], ["長", "ㄓㄤˇ"]], "裂開": [["裂", "ㄌㄧㄝˋ"], ["開", "ㄎㄞ"]], "脫落": [["脫", "ㄊㄨㄛ"], ["落", "ㄌㄨㄛˋ"]]});
 
 {
 const BOOKS=[{id:'book4',no:4,name:'第四冊',t:'Ocean Life',zt:'海洋生物',art:'🐋',col:'#0369a1',unit:'課',arr:typeof BOOK4!=='undefined'?BOOK4:[]},{id:'book5',no:5,name:'第五冊',t:'Animal Life Cycles',zt:'動物的生命週期',art:'🐣',col:'#2e7d32',unit:'課',arr:BOOK5},{id:'bookw',no:6,name:'寫作本',t:'Writing',zt:'老師的寫作作業',art:'✍️',col:'#7c3aed',unit:'篇',arr:typeof BOOKW!=='undefined'?BOOKW:[]}];
